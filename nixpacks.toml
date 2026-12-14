@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 Mathias Broutin (NatureEnLigne)
+# SPDX-License-Identifier: AGPL-3.0-only
+
+# Coolify construit les instances avec Nixpacks 1.41 (image coolify-helper 1.0.19), qui n'est plus
+# développé. Son archive nixpkgs par défaut (23f9169c) fournit nodejs_24 en 24.10.0, sous le
+# plancher de jsdom 31 (engines de package.json) et en retard de six publications de sécurité.
+# L'archive épinglée, une tête du canal nixos-26.05, fournit nodejs_24 en 24.22.3
+# (nodejs_22 en 22.23.5). Garde : src/lib/__tests__/versionNodeAncree.test.ts.
+
+# La majeure vient de la variable NIXPACKS_NODE_VERSION de chaque application (cochée « au moment
+# de la construction »), qui l'emporte sur .nvmrc et engines : elle vaut 24. Oubliée à 22,
+# l'instance reste sur Node 22 sans erreur. Jamais 26 : Nixpacks 1.41 rend alors nodejs_18 sans
+# erreur ; Node 26 attend le passage des instances au Dockerfile. Seul `node -v` dans le conteneur
+# servi prouve le Node d'une instance.
+
+# À rafraîchir à chaque publication de sécurité de Node 24 (rien ne rougit sinon) : relire la tête
+# du canal (https://channels.nixos.org/nixos-26.05/git-revision), lire `version` dans
+# pkgs/development/web/nodejs/v24.nix à ce SHA, le remplacer ici, redéployer une application avant
+# les autres (l'archive change aussi les bibliothèques système). Le canal est en fin de vie un mois
+# après la sortie de nixos-26.11 : passer alors au suivant.
+[phases.setup]
+nixpkgsArchive = "0dc498bfe49baeb18b0f9891e800b53bb2603193"
+
+# La commande de construction est imposée ici, pas dans l'écran de chaque application : build:prod
+# enchaîne le contrôle du worker de la carte, la garde du correctif de Next et lint:style, que
+# `npm run build` saute sans rien dire. Le champ « Build Command » de Coolify, rempli, passerait
+# avant ce fichier : il reste vide. Garde : src/lib/__tests__/nixpacksBuildProd.test.ts.
+[phases.build]
+cmds = ["npm run build:prod"]

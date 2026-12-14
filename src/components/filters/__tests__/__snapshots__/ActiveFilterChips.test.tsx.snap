@@ -1,0 +1,51 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ActiveFilterChips > snapshot (markup + classes du chip) 1`] = `
+<div
+  class="flex flex-wrap gap-2 flex-1"
+>
+  <div
+    class="inline-flex items-center gap-1 backdrop-blur-sm border border-white/30 rounded-lg px-2 py-1 text-xs text-white max-w-[280px] overflow-hidden"
+    style="background: color-mix(in srgb, var(--color-primary) 100%, var(--color-accent)); opacity: 0.9;"
+  >
+    <span
+      class="font-medium shrink-0"
+    >
+      Mois
+       :
+    </span>
+    <span
+      class="opacity-90 truncate min-w-0 flex-1"
+      title="Mars, Juin"
+    >
+      Mars, Juin
+    </span>
+    <button
+      aria-label="Retirer le filtre mois"
+      class="ml-1 shrink-0 rounded survol-voile text-white/80 hover:text-white transition-colors"
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="lucide lucide-x"
+        fill="none"
+        height="12"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="12"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M18 6 6 18"
+        />
+        <path
+          d="m6 6 12 12"
+        />
+      </svg>
+    </button>
+  </div>
+</div>
+`;

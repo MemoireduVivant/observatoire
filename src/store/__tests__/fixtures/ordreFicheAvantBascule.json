@@ -1,0 +1,183 @@
+{
+  "out": {
+    "espèce fraîche, lien sans ordre": {
+      "statsOrder": [
+        "fiche.kpi",
+        "fiche.statutsDetail",
+        "phenologie",
+        "radialBarPheno",
+        "fiche.accumulationObs",
+        "observationsAnnuelles",
+        "calendarObs",
+        "fiche.map"
+      ],
+      "search": ""
+    },
+    "espèce, retrait d’une clé": {
+      "statsOrder": [
+        "fiche.kpi",
+        "fiche.statutsDetail",
+        "phenologie",
+        "radialBarPheno",
+        "fiche.accumulationObs",
+        "observationsAnnuelles",
+        "fiche.map"
+      ],
+      "search": "?stats=fiche.kpi%2Cfiche.statutsDetail%2Cphenologie%2CradialBarPheno%2Cfiche.accumulationObs%2CobservationsAnnuelles%2Cfiche.map"
+    },
+    "espèce, ajout d’un half rangé à sa place admin": {
+      "statsOrder": [
+        "fiche.kpi",
+        "fiche.statutsDetail",
+        "phenologie",
+        "fiche.accumulationObs",
+        "observationsAnnuelles",
+        "calendarObs",
+        "fiche.map"
+      ],
+      "search": "?stats=fiche.kpi%2Cfiche.statutsDetail%2Cphenologie%2Cfiche.accumulationObs%2CobservationsAnnuelles%2CcalendarObs%2Cfiche.map"
+    },
+    "espèce, tout effacer": {
+      "statsOrder": [],
+      "search": ""
+    },
+    "espèce, tout effacer puis trois clics": {
+      "statsOrder": [
+        "phenologie",
+        "radialBarPheno",
+        "fiche.map"
+      ],
+      "search": "?stats=phenologie%2CradialBarPheno%2Cfiche.map"
+    },
+    "espèce, retrait d’un half d’une paire": {
+      "statsOrder": [
+        "fiche.kpi",
+        "fiche.statutsDetail",
+        "fiche.accumulationObs",
+        "observationsAnnuelles",
+        "calendarObs",
+        "fiche.map"
+      ],
+      "search": "?stats=fiche.kpi%2Cfiche.statutsDetail%2Cfiche.accumulationObs%2CobservationsAnnuelles%2CcalendarObs%2Cfiche.map"
+    },
+    "taxon composé, lien sans ordre": {
+      "statsOrder": [
+        "fiche.kpi",
+        "groupes",
+        "fiche.map",
+        "phenologie"
+      ],
+      "search": ""
+    },
+    "taxon frais, ajout d’un half": {
+      "statsOrder": [
+        "fiche.kpi",
+        "fiche.especes",
+        "phenologie",
+        "radialBarPheno",
+        "fiche.accumulationObs",
+        "observationsAnnuelles",
+        "richesseAnnuelle",
+        "calendarObs",
+        "fiche.map",
+        "effortRichesse",
+        "decouvertesAnnuelles",
+        "funnelFraicheur",
+        "topEspeces"
+      ],
+      "search": "?stats=fiche.kpi%2Cfiche.especes%2Cphenologie%2CradialBarPheno%2Cfiche.accumulationObs%2CobservationsAnnuelles%2CrichesseAnnuelle%2CcalendarObs%2Cfiche.map%2CeffortRichesse%2CdecouvertesAnnuelles%2CfunnelFraicheur%2CtopEspeces"
+    },
+    "taxon, retrait d’un half puis ajout d’un autre": {
+      "statsOrder": [
+        "fiche.kpi",
+        "fiche.especes",
+        "radialBarPheno",
+        "decouvertesAnnuelles",
+        "fiche.accumulationObs",
+        "observationsAnnuelles",
+        "richesseAnnuelle",
+        "calendarObs",
+        "fiche.map",
+        "effortRichesse",
+        "funnelFraicheur",
+        "groupes"
+      ],
+      "search": "?stats=fiche.kpi%2Cfiche.especes%2CradialBarPheno%2CdecouvertesAnnuelles%2Cfiche.accumulationObs%2CobservationsAnnuelles%2CrichesseAnnuelle%2CcalendarObs%2Cfiche.map%2CeffortRichesse%2CfunnelFraicheur%2Cgroupes"
+    },
+    "espèce restaurée, half non appariés": {
+      "statsOrder": [
+        "phenologie",
+        "calendarObs",
+        "radialBarPheno"
+      ],
+      "search": "?stats=phenologie%2CcalendarObs%2CradialBarPheno"
+    },
+    "espèce restaurée, clé hors contexte écartée": {
+      "statsOrder": [
+        "fiche.map",
+        "phenologie"
+      ],
+      "search": "?stats=fiche.map%2Cphenologie"
+    },
+    "espèce restaurée puis un clic": {
+      "statsOrder": [
+        "phenologie",
+        "radialBarPheno",
+        "calendarObs"
+      ],
+      "search": "?stats=phenologie%2CradialBarPheno%2CcalendarObs"
+    },
+    "taxon composé puis un retrait": {
+      "statsOrder": [
+        "fiche.kpi",
+        "groupes",
+        "phenologie"
+      ],
+      "search": "?stats=fiche.kpi%2Cgroupes%2Cphenologie"
+    }
+  },
+  "sommaire": {
+    "espece": [
+      "fiche.positionTaxo",
+      "fiche.apropos",
+      "fiche.galeriePhotos",
+      "fiche.repartitionMonde",
+      "fiche.kpi",
+      "fiche.statutsDetail",
+      "phenologie",
+      "radialBarPheno",
+      "fiche.accumulationObs",
+      "observationsAnnuelles",
+      "calendarObs",
+      "fiche.map"
+    ],
+    "taxon": [
+      "fiche.positionTaxo",
+      "fiche.apropos",
+      "fiche.galeriePhotos",
+      "fiche.repartitionMonde",
+      "fiche.kpi",
+      "fiche.repartitionLr",
+      "fiche.especes",
+      "phenologie",
+      "radialBarPheno",
+      "fiche.accumulationObs",
+      "observationsAnnuelles",
+      "richesseAnnuelle",
+      "calendarObs",
+      "heatmapGroupe",
+      "fiche.map",
+      "sunburstTaxo",
+      "treemapTaxo",
+      "listesRouges",
+      "statutsReglementaires",
+      "waffleStatuts",
+      "sankeyGroupesStatuts",
+      "bumpStatutsLR",
+      "effortRichesse",
+      "decouvertesAnnuelles",
+      "funnelFraicheur",
+      "topEspeces"
+    ]
+  }
+}

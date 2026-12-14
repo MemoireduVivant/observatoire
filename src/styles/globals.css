@@ -1,0 +1,2202 @@
+/* SPDX-FileCopyrightText: 2026 Mathias Broutin (NatureEnLigne) */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+
+@import 'tailwindcss' source(none);
+
+/* MapLibre CSS */
+@import 'maplibre-gl/dist/maplibre-gl.css' layer(utilities);
+
+/* Sources scannées : le code du produit, rien d'autre. `source(none)` coupe la détection
+   automatique, qui lisait aussi la doc, `e2e/` et les tests, et prenait les exemples écrits
+   dans leurs commentaires pour des classes : règles invalides dans la feuille, et sous le
+   serveur de développement de Turbopack, toute page en erreur. */
+@source "../../src/**/*.{ts,tsx,js,jsx}";
+@source not "../../src/**/__tests__/**";
+
+/* Theme — équivalent du tailwind.config.ts (extends conservés uniquement si utilisés) */
+@theme {
+  /* Animation custom utilisée par Toaster.tsx (`animate-slide-in-right`) */
+  --animate-slide-in-right: slideInRight 0.3s ease-out;
+  /* Entrée de l'écran suivant d'une feuille (`FeuilleEcranSuivant`, backlog-smartphone-3 D6).
+     ⛔ Sans `fill-mode` : une fois finie, l'animation ne laisse AUCUN `transform`, qui ferait de
+     l'écran le bloc conteneur de ses descendants `fixed`. */
+  --animate-ecran-suivant: ecranSuivant 0.22s ease-out;
+
+  /* Scale primary (vert forêt) — exposé aux utilities Tailwind v4 :
+     bg-primary-{50..950}, ring-primary-{50..950}, text-primary-{50..950}, etc.
+     Le --color-primary (sans suffixe) reste défini ci-dessous (`@layer utilities :root`)
+     pour la rétro-compatibilité avec les CSS rules custom de globals.css. */
+  --color-primary-50:  #f1f6ec;
+  --color-primary-100: #ddeacc;
+  --color-primary-200: #bdd6a0;
+  --color-primary-300: #9bbf73;
+  --color-primary-400: #7fa852;
+  --color-primary-500: #648a3a;
+  --color-primary-600: #4f6f2d;
+  --color-primary-700: #3d5824;
+  --color-primary-800: #2d5016; /* = --color-primary (point ancrage du scale) */
+  --color-primary-900: #1f3a0f;
+  --color-primary-950: #0f1f07;
+
+  /* Les deux jetons d'espacement des cadres (story `backlog-mobile-4-rythme-vertical-fiches`).
+     Valeur du gabarit PETIT ici ; moyen et large redéfinissent la VARIABLE plus bas (`@layer
+     base`, aux deux seules bornes que la garde R6 accepte). Tailwind en tire `gap-espace-cadre`
+     et `p-marge-cadre`, qui émettent `var(--spacing-…)` : la classe suit la variable.
+       espace-cadre : l'écart ENTRE deux cadres empilés, 12 / 16 / 24. Il appartient au
+                      conteneur (`flex flex-col gap-espace-cadre`), jamais à la marge d'un cadre.
+       marge-cadre  : la marge INTÉRIEURE d'un cadre, 16 / 24 / 24, la valeur historique de
+                      `.modern-card`, qui la lit désormais sans bouger d'un pixel.
+     ⛔ Invariant : marge ≥ écart à chaque gabarit (garde `jetonsEspacement.test.ts`). Pas de
+     20 en moyen (D2) : `.modern-card` habille aussi les accueils et les modales. */
+  --spacing-espace-cadre: 0.75rem;
+  --spacing-marge-cadre: 1rem;
+
+  /* Couleurs d'interface (lot des stories backlog-admin-20, 18, 19, puis 34) : défauts ÉGAUX à la table
+     `COULEURS_INTERFACE` de `src/lib/themeResolve.ts` (garde `themeDefautsCss.test.ts`). Le noyau
+     ne pose la variable sur <html> que si l'admin l'a réglée ; sinon, ce défaut s'applique.
+     ⚠️ Tailwind n'émet une variable de `@theme` que si une source la lit : `ChipsetSections.tsx`
+     écrit `var(--color-stat-inactive)` en clair, `Spinner.tsx` l'utilitaire `border-spinner`, les
+     champs l'utilitaire `border-field-border/NN`, les textes d'appoint `text-muted-text` : ne jamais les construire par concaténation.
+       field-border  : contour des champs et déclencheurs de filtres, le doré clair (ambre 200)
+                       d'avant la story 19. Couleur pleine : chaque classe garde son alpha. Doit
+                       rester un UTILITAIRE (couche `utilities`) pour l'emporter sur la bordure de
+                       `.sidebar-overlay-solid` (couche `components`), cf. `Sidebar.tsx`.
+       spinner       : roues de chargement (`<Spinner>`), l'ambre d'avant la story 18 à l'identique.
+       stat-inactive : fond des statistiques non affichées, gris (libellé blanc à 4,83:1).
+       muted-text    : texte secondaire du site public (phrases d'aide, sources, crédits), le
+                       gris 400 d'avant la story 34 à l'identique. */
+  --color-field-border: var(--color-amber-200);
+  --color-spinner: var(--color-amber-600);
+  --color-stat-inactive: #6b7280;
+  --color-muted-text: var(--color-gray-400);
+
+  /* Jetons du sommaire (stories backlog-sommaire-3a et 3b) : défauts ÉGAUX aux deux dernières lignes
+     de `COULEURS_INTERFACE` (`src/lib/themeResolve.ts`), qui ne les émet que si l'admin a réglé
+     `toc_text_color` ou `toc_accent_color`. Chacun suit une encre du site déjà posée sur
+     <html> : déclaré sur `:root`, le `var()` y prend l'encre du tenant (et celle du preview).
+     ⛔ Lus par les seules classes `.sommaire-*` (plus bas, `@layer components`), jamais par un
+     utilitaire : `bg-toc-accent/12` compilerait un repli opaque, la couleur pleine, pour les
+     navigateurs sans `color-mix` (mesuré sur Tailwind 4.2.4, `docs/admin-config/theme.md`).
+       toc-text   : texte du sommaire (libellés, titre, chiffre des pastilles), 4,5:1 ;
+                    défaut : l'encre primaire du site.
+       toc-accent : icônes, barre de la ligne courante, contours, séparateur, anneau de focus et
+                    fonds teintés, 3:1 ; défaut : l'encre d'accent du site. */
+  --color-toc-text: var(--color-primary-ink-site);
+  --color-toc-accent: var(--color-accent-ink-site);
+}
+
+@layer utilities {
+  /* Variables CSS pour le thème nature vert-marron */
+  :root {
+    /* Défauts des variables du thème (story backlog-admin-07, AC6) : ÉGAUX à la sortie du noyau
+       `src/lib/themeResolve.ts` sur le défaut (garde `themeDefautsCss.test.ts`). `layout.tsx` les
+       pose inline sur <html> ; ces valeurs ne servent qu'à un rendu hors layout. Ici et non dans
+       `@theme` : une entrée de `@theme` générerait un utilitaire Tailwind (`text-accent`…). */
+    --color-primary: #2d5016; /* Vert forêt foncé */
+    --color-primary-light: #3d6b20; /* 2ᵉ cran de la rampe primaire par défaut */
+    --color-primary-end: #8fbc8f; /* Extrémité claire de la rampe primaire */
+    --color-secondary: #8fbc8f; /* Vert sauge */
+    --color-accent: #a76528; /* Brun doré */
+    --color-icon: #a76528; /* = accent tant que l'icône n'est pas réglée */
+    --color-bg-gradient-start: #a76528; /* mode auto : l'accent */
+    --color-bg-gradient-end: #4a7c59; /* mode auto : milieu de la rampe primaire */
+    --color-chart-1: #1a7a43; /* rampe des graphiques = DEFAULT_RAMP (useChartRamp.ts) */
+    --color-chart-2: #12a074;
+    --color-chart-3: #1f8fb0;
+    --color-chart-4: #8a4f9c;
+    --color-chart-5: #c9512a;
+    --color-chart-6: #d99514;
+    --color-chart-7: #6ba32b;
+    /* Encres (story backlog-admin-08) : variables EN PLUS des couleurs brutes, lues par l'admin
+       seul. Calculées par `inkFor` sur la surface #f7f7f6, cible 4,5:1 ; l'accent par défaut
+       (4,32:1) y reçoit une encre un peu plus foncée. */
+    --color-accent-ink: #a46225;
+    --color-primary-ink: #2d5016;
+    --color-on-accent: #ffffff;
+    --color-on-primary: #ffffff;
+    --color-on-degrade: #ffffff;
+    /* Encres du site public (story backlog-admin-24) : calculées par `inkFor` sur le fond du `body`
+       (#f3f4f6), cible 3:1. Au thème par défaut, chacune vaut sa couleur brute (4,21:1 pour l'accent). */
+    --color-accent-ink-site: #a76528;
+    --color-primary-ink-site: #2d5016;
+    --color-icon-ink-site: #a76528;
+    --color-success: #228b22; /* Vert prairie */
+    --color-warning: #daa520; /* Or foncé */
+    --color-error: #8b4513; /* Brun rouille */
+    --color-surface: rgba(255, 255, 255, 0.85);
+    --color-surface-dark: rgba(45, 80, 22, 0.9);
+    --shadow-soft: 0 0px 1px rgba(45, 80, 22, 0.005);
+    --shadow-medium: 0 0px 1px rgba(45, 80, 22, 0.008);
+    --shadow-large: 0 1px 2px rgba(45, 80, 22, 0.01);
+    --border-radius: 16px;
+    --border-radius-large: 24px;
+    /* prep-postepic17-4 (AC1) — TOKEN UNIQUE de transition coordonnée des fiches
+       explorables. Quand un filtre re-dérive les surfaces (KPI + cartes), toutes
+       transitionnent à l'unisson avec CETTE durée/easing partagés (« orchestration,
+       pas sapin de Noël ») : aucune durée hardcodée par composant. Coupé à
+       l'état final par le @media (prefers-reduced-motion: reduce) global ci-dessous
+       (qui force transition-duration: 0.01ms !important sur *). */
+    --fiche-transition-duration: 200ms;
+    --fiche-transition-easing: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  /* Jetons d'espacement des cadres, gabarits moyen et large (valeur petite dans `@theme`). */
+  @media (min-width: 640px) {
+    :root {
+      --spacing-espace-cadre: 1rem;
+      --spacing-marge-cadre: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    :root {
+      --spacing-espace-cadre: 1.5rem;
+    }
+  }
+
+  /* Bas du déclencheur flottant du Sommaire (`SectionTOC`), lu par le déclencheur ; et la RÉSERVE
+     (bas, cible de 44 px, respiration), lue par l'espaceur de fin de page ET par la remontée des
+     toasts (story backlog-sommaire-12, AC10) : une seule valeur par mesure, jamais recopiée. */
+  :root {
+    --sommaire-flottant-bas: calc(1rem + env(safe-area-inset-bottom));
+    --sommaire-flottant-reserve: calc(var(--sommaire-flottant-bas) + 2.75rem + 0.5rem);
+  }
+
+  html {
+    height: 100%;
+    font-family: var(--font-sora), 'Sora', sans-serif, system-ui, -apple-system;
+  }
+
+  body {
+    height: 100%;
+    margin: 0;
+    background: #f3f4f6;
+    position: relative;
+    overflow-x: hidden;
+    font-family: var(--font-sora), 'Sora', sans-serif, system-ui, -apple-system;
+  }
+
+  /* Typographie globale Sora */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sora), 'Sora', sans-serif, system-ui, -apple-system;
+    font-weight: 700;
+  }
+
+  p, span, div, button, input, select, textarea {
+    font-family: var(--font-sora), 'Sora', sans-serif, system-ui, -apple-system;
+  }
+
+  /* Affordance des cliquables (story backlog-cliquables-1, `docs/accessibility.md` §5.1 bis). Tailwind 4
+     a retiré du preflight le `cursor: pointer` que la v3 posait sur `button` : sans cette règle, le
+     navigateur rend `default`. La main revient ici sur les contrôles natifs et les rôles ARIA
+     cliquables, sans classe à se rappeler ; désactivé (`:disabled` ou `aria-disabled="true"`) :
+     `not-allowed`. Les deux listes sont les mêmes (garde `curseurSocleCompilation.test.ts`).
+     ⚠️ En couche `base` et sous `:where()` (spécificité nulle) : tout utilitaire `cursor-*` posé sur
+     l'élément l'emporte (`cursor-grab` des poignées, `cursor-default` de `ListeSommaire`), et la
+     règle du désactivé gagne par l'ordre.
+     ⛔ Aucune déclaration `cursor` hors couche dans ce fichier : elle battrait les utilitaires. */
+  :where(
+    button,
+    summary,
+    select,
+    label:has(input:is([type="checkbox"], [type="radio"])),
+    input:is([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"], [type="submit"], [type="reset"], [type="button"], [type="image"]),
+    [role="button"],
+    [role="tab"],
+    [role="option"],
+    [role="menuitem"],
+    [role="menuitemcheckbox"],
+    [role="menuitemradio"],
+    [role="switch"],
+    [role="radio"],
+    [role="checkbox"],
+    [role="treeitem"]
+  ):where(:not(:disabled, [aria-disabled="true"])) {
+    cursor: pointer;
+  }
+
+  /* Un pseudo-élément dans une liste de sélecteurs l'invaliderait tout entière là où il est inconnu :
+     le bouton de fichier a ses deux règles à part (Lightning CSS les sépare de lui-même). */
+  ::file-selector-button {
+    cursor: pointer;
+  }
+
+  :where(input:disabled)::file-selector-button {
+    cursor: not-allowed;
+  }
+
+  :where(
+    button,
+    summary,
+    select,
+    label:has(input:is([type="checkbox"], [type="radio"])),
+    input:is([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"], [type="submit"], [type="reset"], [type="button"], [type="image"]),
+    [role="button"],
+    [role="tab"],
+    [role="option"],
+    [role="menuitem"],
+    [role="menuitemcheckbox"],
+    [role="menuitemradio"],
+    [role="switch"],
+    [role="radio"],
+    [role="checkbox"],
+    [role="treeitem"]
+  ):where(:disabled, [aria-disabled="true"]),
+  :where(label:has(input:is([type="checkbox"], [type="radio"]):disabled)) {
+    cursor: not-allowed;
+  }
+
+  /* Tache centrale — fondu subtil depuis les deux couleurs de fond */
+  #__next::before {
+    content: '';
+    position: fixed;
+    bottom: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle,
+      color-mix(in srgb, var(--color-bg-gradient-start, #77a54e) 20%, transparent) 0%,
+      color-mix(in srgb, var(--color-bg-gradient-start, #77a54e) 10%, transparent) 50%,
+      transparent 100%);
+    filter: blur(150px);
+    z-index: -2;
+    pointer-events: none;
+  }
+
+  /* Tache supérieure équilibrante */
+  #__next::after {
+    content: '';
+    position: fixed;
+    top: -300px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1000px;
+    height: 600px;
+    background: radial-gradient(ellipse,
+      color-mix(in srgb, var(--color-bg-gradient-end, #9ca3af) 15%, transparent) 0%,
+      color-mix(in srgb, var(--color-bg-gradient-end, #9ca3af) 8%, transparent) 60%,
+      transparent 100%);
+    filter: blur(100px);
+    z-index: -2;
+    pointer-events: none;
+  }
+
+  /* Tache bas-gauche — couleur chaude */
+  body::before {
+    content: '';
+    position: fixed;
+    bottom: -400px;
+    left: -400px;
+    width: 1200px;
+    height: 1200px;
+    background: radial-gradient(circle,
+      color-mix(in srgb, var(--color-bg-gradient-start, #a76528) 35%, transparent) 0%,
+      color-mix(in srgb, var(--color-bg-gradient-start, #a76528) 18%, transparent) 40%,
+      color-mix(in srgb, var(--color-bg-gradient-start, #a76528) 8%, transparent) 70%,
+      transparent 100%);
+    filter: blur(120px);
+    z-index: -3;
+    pointer-events: none;
+  }
+
+  /* Tache bas-droite — couleur froide */
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -400px;
+    right: -400px;
+    width: 1200px;
+    height: 1200px;
+    background: radial-gradient(circle,
+      color-mix(in srgb, var(--color-bg-gradient-end, #22c55e) 35%, transparent) 0%,
+      color-mix(in srgb, var(--color-bg-gradient-end, #22c55e) 18%, transparent) 40%,
+      color-mix(in srgb, var(--color-bg-gradient-end, #22c55e) 8%, transparent) 70%,
+      transparent 100%);
+    filter: blur(120px);
+    z-index: -3;
+    pointer-events: none;
+  }
+  
+  #__next {
+    height: 100%;
+  }
+
+  /* Améliorations responsive.
+     ⚠️ `639px` et non `640px` : le gabarit `petit` s'arrête à `PETIT_MAX = 639`
+     (`src/lib/responsive/breakpoints.ts`), et `sm:` commence à 640. À `640px` pile, les
+     deux régimes s'appliquaient donc ENSEMBLE — un pixel de chevauchement, invisible
+     parce qu'il ne touchait que des halos décoratifs. */
+  @media (max-width: 639px) {
+    body::before,
+    body::after {
+      width: 800px;
+      height: 800px;
+      filter: blur(80px);
+    }
+    
+    #__next::before {
+      width: 600px;
+      height: 600px;
+      filter: blur(100px);
+    }
+    
+    #__next::after {
+      width: 700px;
+      height: 400px;
+      filter: blur(60px);
+    }
+  }
+
+  /* Scrollbar personnalisée nature */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(45deg, var(--color-primary), var(--color-accent));
+    border-radius: 10px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(45deg, var(--color-secondary), var(--color-accent));
+  }
+
+  /* Contrôles natifs de l'admin (spec `spec-admin-controles-couleur-accent`, décision
+     du 2026-10-20) : une case, un radio ou un curseur coché prend l'ENCRE d'accent du tenant,
+     jamais le bleu du navigateur. SEULE source de la couleur des cases : aucune classe `accent-*`
+     dans l'admin (garde `controlesCouleurAccent.test.ts`). `.admin-encres` est l'enveloppe posée
+     par `src/app/admin/layout.tsx` autour de chaque rendu de l'admin (aucun portail dans l'admin) :
+     le site public n'est pas touché, ni son aperçu dans la page Couleurs (`[data-apercu-site]`,
+     même exclusion que le relais du dégradé, story backlog-admin-25 : il peint le site tel qu'il
+     sera). En `@layer base`, sous les utilitaires. La variable est lue sur le contrôle lui-même :
+     sous le conteneur de l'aperçu de Couleurs, elle suit l'encre du brouillon posée en style en
+     ligne. */
+  .admin-encres :is(input[type=checkbox], input[type=radio], input[type=range]):not([data-apercu-site] *) {
+    accent-color: var(--color-accent-ink);
+  }
+
+  /* Tooltips Nivo — clamp sur mobile pour éviter le débordement du viewport */
+  @media (max-width: 639px) {
+    div[style*="pointer-events"],
+    div[style*="position: absolute"] > div[style*="pointer-events"] {
+      max-width: calc(100vw - 2rem) !important;
+      overflow-wrap: break-word;
+    }
+  }
+}
+
+@layer components {
+  .desktop-only-inline-flex {
+    @apply hidden sm:inline-flex;
+  }
+
+  /* Style glassmorphique nature */
+  .glass {
+    background: var(--color-surface);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(139, 195, 74, 0.2);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 1;
+  }
+  
+  .glass:hover {
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: var(--shadow-medium);
+    z-index: 10;
+  }
+  
+  .glass-dark {
+    background: var(--color-surface-dark);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(139, 195, 74, 0.1);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-soft);
+  }
+
+  /* Cartes modernes nature - Style glass inspiré */
+  .modern-card {
+    --blur: 12px;
+    --glass-primary: rgba(45, 80, 22, 0.6);     /* Vert foncé */
+    --glass-secondary: rgba(34, 197, 94, 0.5);  /* Vert clair */
+    --glass-accent: rgba(205, 133, 63, 0.3);    /* Marron doré */
+    --glass-white: rgba(255, 255, 255, 0.2);
+    --glass-white-light: rgba(255, 255, 255, 0.05);
+    
+    background: linear-gradient(90deg, var(--glass-white), var(--glass-white-light));
+    -webkit-backdrop-filter: blur(var(--blur));
+    backdrop-filter: blur(var(--blur));
+    border-radius: var(--border-radius-large);
+    box-shadow: var(--shadow-soft);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 1;
+    /* Jeton `marge-cadre` (16 / 24 / 24) : ex-littéraux `1rem` ici et `1.5rem` sous 640 px. */
+    padding: var(--spacing-marge-cadre);
+  }
+
+  /* prep-postepic17-4 (AC1) — transition coordonnée des surfaces re-dérivées de la
+     fiche explorable (conteneurs de cartes promues + valeurs KPI). Durée/easing lus
+     du TOKEN UNIQUE (`--fiche-transition-*`) : un clic de filtre = un mouvement à
+     l'unisson, jamais une cascade par composant. Couvre opacity/couleur/fond (les
+     surfaces s'estompent/se recolorent ensemble pendant la re-dérivation). Le @media
+     (prefers-reduced-motion: reduce) global force transition-duration à 0.01ms. */
+  .fiche-coordinated-transition {
+    transition-property: opacity, color, background-color, border-color;
+    transition-duration: var(--fiche-transition-duration);
+    transition-timing-function: var(--fiche-transition-easing);
+  }
+
+  .modern-card::before,
+  .modern-card::after {
+    border-radius: inherit;
+    content: "";
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .modern-card::before {
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    mask-image: linear-gradient(135deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0) 50%);
+  }
+
+  .modern-card::after {
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    mask-image: linear-gradient(135deg, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 1));
+  }
+
+  .modern-card:hover {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1));
+    box-shadow: var(--shadow-large);
+    z-index: 5;
+  }
+
+  /* Hiérarchie z-index pour éviter les chevauchements */
+  .modern-card.z-top {
+    z-index: 20;
+  }
+
+  .modern-card.z-top:hover {
+    z-index: 25;
+  }
+
+  .modern-card.z-middle {
+    z-index: 10;
+  }
+
+  .modern-card.z-middle:hover {
+    z-index: 15;
+  }
+
+  .modern-card.z-bottom {
+    z-index: 5;
+  }
+
+  .modern-card.z-bottom:hover {
+    z-index: 8;
+  }
+
+  .modern-card.z-filters {
+    z-index: 1;
+  }
+
+  /* `:focus-within` : sans survol (clavier, toucher), la liste ouverte d'un champ passait SOUS le
+     cadre `.z-filters` suivant (cadre Statistiques de la fiche), au même z-index et plus tard dans le DOM. */
+  .modern-card.z-filters:hover,
+  .modern-card.z-filters:focus-within {
+    z-index: 3;
+  }
+
+  /* Variante opaque du glassmorphism — pour les surfaces posées EN SURIMPRESSION
+     d'un contenu dense (ex. overlay Filtres /especes par-dessus l'arbre taxonomique),
+     où la transparence rend le texte illisible. Au lieu d'un blanc plat, on REFLÈTE
+     le fond de page : base opaque `#f3f4f6` + les mêmes blobs ambiants que `body`
+     (color-mix sur --color-bg-gradient-start/-end, multi-tenant) mais en MIROIR
+     HORIZONTAL (gauche↔droite inversés) — le brun chaud passe en bas-droite, le vert
+     en bas-gauche. Fond 100% opaque (l'arbre ne transparaît plus) ; backdrop-blur
+     annulé (inutile sur fond plein). */
+  .modern-card.modern-card-solid,
+  .modern-card.modern-card-solid:hover {
+    /* Variable : la flèche de la bulle de visite en prend la teinte (`driverSurcharge.css`). */
+    --modern-card-solid-fond: #f3f4f6;
+    background-color: var(--modern-card-solid-fond);
+    background-image:
+      radial-gradient(
+        60% 60% at 100% 100%,
+        color-mix(in srgb, var(--color-bg-gradient-start, #a76528) 22%, transparent) 0%,
+        color-mix(in srgb, var(--color-bg-gradient-start, #a76528) 8%, transparent) 45%,
+        transparent 75%
+      ),
+      radial-gradient(
+        60% 60% at 0% 100%,
+        color-mix(in srgb, var(--color-bg-gradient-end, #22c55e) 22%, transparent) 0%,
+        color-mix(in srgb, var(--color-bg-gradient-end, #22c55e) 8%, transparent) 45%,
+        transparent 75%
+      ),
+      radial-gradient(
+        70% 50% at 50% 0%,
+        color-mix(in srgb, var(--color-bg-gradient-end, #9ca3af) 12%, transparent) 0%,
+        transparent 60%
+      );
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* Calendrier : clip-path sur le SVG uniquement pour ne pas couper l'infobulle */
+  .calendar-clip-current svg {
+    clip-path: var(--calendar-clip);
+  }
+
+  /* Calendrier : highlight-filter — dimme toutes les cellules sauf la sélection */
+  .calendar-highlighting rect {
+    opacity: 0.3;
+    transition: opacity 0.15s;
+  }
+  .calendar-highlighting rect[data-selected] {
+    opacity: 1;
+    stroke: var(--color-accent) !important;
+    stroke-width: 2.5 !important;
+    filter: drop-shadow(0 0 3px var(--color-accent));
+  }
+
+  /* Card content avec glass effect */
+  .card-glass {
+    --blur: 16px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+    -webkit-backdrop-filter: blur(var(--blur));
+    backdrop-filter: blur(var(--blur));
+    border-radius: 1em;
+    box-shadow: 0 0em 0em rgba(0, 0, 0, 0.001);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card-glass::before,
+  .card-glass::after {
+    border-radius: inherit;
+    content: "";
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .card-glass::before {
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    mask-image: linear-gradient(135deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0) 50%);
+  }
+
+  .card-glass::after {
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    mask-image: linear-gradient(135deg, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 1));
+  }
+
+  .card-glass__content {
+    background: linear-gradient(
+      rgba(255, 255, 255, 0) 3.125em,
+      var(--color-primary) 3.375em,
+      var(--color-secondary) 4.5em
+    ) 0 0 / 100% 50%,
+    linear-gradient(
+      90deg,
+      var(--color-secondary) 80%,
+      var(--color-primary) 100%
+    ) 0 100% / 100% 50%,
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.2) 30%,
+      rgba(255, 255, 255, 0.1)
+    ) 0 0 / 100% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5em;
+    position: relative;
+    height: 100%;
+    z-index: 1;
+  }
+
+  .card-glass:hover {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.1));
+    box-shadow: 0 0em 0em rgba(0, 0, 0, 0.002);
+  }
+  
+  /* Boutons modernes nature */
+  .btn-modern {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-family: var(--font-sora), 'Sora', sans-serif, system-ui, -apple-system;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0px 0px rgba(45, 80, 22, 0.002);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-modern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+  }
+
+  .btn-modern:hover::before {
+    left: 100%;
+  }
+
+  .btn-modern:hover {
+    box-shadow: 0 0px 1px rgba(45, 80, 22, 0.003);
+  }
+
+  /* Inputs modernes nature */
+  .input-modern {
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid rgba(139, 195, 74, 0.3);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-family: var(--font-sora), 'Sora', sans-serif, system-ui, -apple-system;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+  }
+
+  .input-modern:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.95);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 4px rgba(45, 80, 22, 0.1);
+  }
+
+  /* Animations modernes */
+  .fade-in-up {
+    animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .fade-in-scale {
+    animation: fadeInScale 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Story 26-0 — crossfade SANS `transform`. Jumelle volontairement séparée de
+     `.fade-in-scale` : un ancêtre animé en `scale()` fausse toute mesure
+     `getBoundingClientRect()` de ses descendants pendant l'animation (le fit du
+     pan/zoom de `/especes` s'est calé à 0,846 au lieu de 0,94 à cause d'elle).
+     À utiliser sur tout wrapper qui contient une surface MESURÉE. Ne pas fusionner
+     avec `.fade-in-scale`, qui a 9 consommateurs hors périmètre.
+
+     ⚠️ Cette classe N'EST PAS devenue redondante quand `usePanZoom` est passé à
+     `clientWidth` : le FIT est immunisé, mais les 3 `getBoundingClientRect()`
+     conservés du pan/zoom (`frameNodeElement`, `onWheel`, `getViewportRect`) sont
+     des conversions ÉCRAN — un ancêtre en `scale()` décalerait l'ancrage du zoom
+     molette et la position des tooltips pendant toute la durée du keyframe. */
+  .fade-in-opacity {
+    animation: fadeInOpacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .slide-in-right {
+    animation: slideInRight 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Style pour les graphiques */
+  .chart-container {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 245, 0.85));
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(139, 195, 74, 0.3);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+  }
+
+  .chart-container:hover {
+    box-shadow: var(--shadow-medium);
+    z-index: 10;
+  }
+
+  /* Badges modernes nature */
+  .badge-modern {
+    background: linear-gradient(135deg, var(--color-accent), var(--color-secondary));
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-family: var(--font-sora), 'Sora', sans-serif, system-ui, -apple-system;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 0px 0px rgba(205, 133, 63, 0.002);
+  }
+
+  .badge-success {
+    background: linear-gradient(135deg, var(--color-accent), var(--color-success));
+  }
+
+  .badge-warning {
+    background: linear-gradient(135deg, var(--color-accent), var(--color-warning));
+  }
+
+  /* Classes spéciales pour les conteneurs qui peuvent déborder */
+  .overflow-hover-safe {
+    overflow: visible !important;
+  }
+
+  .container-hover-safe {
+    padding: 16px;
+    margin: -16px;
+    overflow: visible;
+  }
+
+  /* Fond dégradé partagé des champs de recherche (commune + territoire) */
+  .input-search-bg {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 10%, transparent), color-mix(in srgb, var(--color-primary) 10%, transparent));
+  }
+
+  /* Overlay glassmorphic du sélecteur de territoire dans la Sidebar */
+  .sidebar-overlay-gradient {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 13%, transparent), color-mix(in srgb, var(--color-primary) 10%, transparent));
+    border: 1px solid color-mix(in srgb, var(--color-accent) 20%, transparent);
+  }
+
+  /* Variante solide (opaque) du même dégradé — pour les popups sur fond inconnu */
+  .sidebar-overlay-solid {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 13%, white), color-mix(in srgb, var(--color-primary) 10%, white));
+    border: 1px solid color-mix(in srgb, var(--color-accent) 20%, transparent);
+  }
+
+  /* Le sommaire (story backlog-sommaire-3a) : bouton flottant et panneau de `SectionTOC`, en-tête
+     `EnteteFeuille` peint par `peinture="sommaire"`. Deux jetons, deux rôles : `--color-toc-text`
+     pour tout texte, `--color-toc-accent` pour tout le reste. Les proportions (6, 12, 30) sont
+     celles de `MELANGE_SOMMAIRE.sommaire` du noyau (garde `sommaireCouleursCompilation.test.ts`) ;
+     fonds sur `transparent`, jamais un repli opaque. Les états se lisent sur `aria-current` et
+     `aria-disabled`, jamais sur une classe posée en JS. Pas de mode sombre : la surface
+     `.sidebar-overlay-solid` mêle de blanc. */
+  .sommaire-declencheur {
+    color: var(--color-toc-text);
+    outline-color: var(--color-toc-accent);
+  }
+
+  .sommaire-panneau {
+    color: var(--color-toc-text);
+  }
+
+  .sommaire-titre {
+    color: var(--color-toc-text);
+  }
+
+  /* Lucide peint en `currentColor` : l'icône prend l'accent par sa couleur de texte. */
+  .sommaire-icone {
+    color: var(--color-toc-accent);
+  }
+
+  /* Filet sous l'en-tête : l'épaisseur vient de `border-b`, la couleur d'ici. */
+  .sommaire-separateur {
+    border-color: color-mix(in srgb, var(--color-toc-accent) 30%, transparent);
+  }
+
+  .sommaire-fermer {
+    color: var(--color-toc-text);
+    background-color: color-mix(in srgb, var(--color-toc-accent) 6%, transparent);
+    outline-color: var(--color-toc-accent);
+  }
+
+  /* `:hover` écrit à la main n'est pas le `hover:` de Tailwind 4, qui s'enveloppe de cette requête :
+     sans elle, un tap tactile laisse le survol collé. */
+  @media (hover: hover) {
+    .sommaire-fermer:hover {
+      background-color: color-mix(in srgb, var(--color-toc-accent) 12%, transparent);
+    }
+  }
+
+  .sommaire-entree {
+    position: relative;
+    color: var(--color-toc-text);
+    outline-color: var(--color-toc-accent);
+  }
+
+  /* Survol réservé aux entrées actives non courantes : l'entrée grisée n'en a aucun, la courante
+     garde son fond à 12 %. */
+  @media (hover: hover) {
+    .sommaire-entree:not([aria-disabled="true"]):not([aria-current="true"]):hover {
+      background-color: color-mix(in srgb, var(--color-toc-accent) 6%, transparent);
+    }
+  }
+
+  .sommaire-entree[aria-current="true"] {
+    background-color: color-mix(in srgb, var(--color-toc-accent) 12%, transparent);
+  }
+
+  /* La barre de la ligne courante : positionnée, elle ne décale pas le libellé (une bordure le
+     pousserait). `--sommaire-barre` est un point d'extension (couleur propre d'une section), que
+     rien ne déclare en v1. */
+  .sommaire-entree[aria-current="true"]::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 3px;
+    border-radius: 9999px;
+    background-color: var(--sommaire-barre, var(--color-toc-accent));
+  }
+
+  .sommaire-pastille {
+    border: 1px solid var(--color-toc-accent);
+    color: var(--color-toc-text);
+    background-color: transparent;
+  }
+
+  /* La description d'une section, sous son titre (story backlog-sommaire-12) : texte du sommaire,
+     graisse normale, corps plus petit que le titre (`text-xs` au site). */
+  .sommaire-description {
+    color: var(--color-toc-text);
+  }
+
+  /* Pilule d'une section (story backlog-sommaire-12, contrat R3-17 de la 3a) : deux états faits des
+     deux jetons. Relevée : contour à l'accent seul. Enfoncée : fond teinté de l'accent (proportion
+     `pilule` de `MELANGE_SOMMAIRE.sommaire`) ; le repère sans couleur est la coche, rendue au site
+     (un plus quand la pilule est relevée), et le gras. Le texte reste `--color-toc-text`, mesuré
+     sur le cumul « pilule enfoncée sur une ligne courante » (`pireSurfaceSommaire`). */
+  /* Story backlog-sommaire-13a (AC6, R13-8) : UNE classe, paramétrée par deux propriétés locales
+     que pose le contexte. Absentes (panneau du sommaire), elles valent les deux jetons du sommaire ;
+     dans la page, l'en-tête de section les pose au gris de la description et à l'encre d'accent du
+     site. Jamais d'aplat sous un texte blanc : l'état enfoncé reste une teinte de l'accent. */
+  .sommaire-pilule {
+    color: var(--pilule-texte, var(--color-toc-text));
+    border: 1px solid var(--pilule-accent, var(--color-toc-accent));
+    background-color: transparent;
+    outline-color: var(--pilule-accent, var(--color-toc-accent));
+  }
+
+  .sommaire-pilule[aria-pressed="true"] {
+    background-color: color-mix(in srgb, var(--pilule-accent, var(--color-toc-accent)) 10%, transparent);
+  }
+
+  @media (hover: hover) {
+    .sommaire-pilule:not([aria-pressed="true"]):hover {
+      background-color: color-mix(in srgb, var(--pilule-accent, var(--color-toc-accent)) 6%, transparent);
+    }
+  }
+
+  /* L'interrupteur « Une à la fois » de l'accordéon (story backlog-bandeau-4, D4-8) : `role="switch"`,
+     l'état se lit sur `aria-checked`. Piste au contour de l'accent, teintée quand l'interrupteur est
+     mis ; pouce à l'accent, poussé à droite. Mêmes deux jetons que le reste du sommaire. */
+  .sommaire-interrupteur {
+    color: var(--color-toc-text);
+    outline-color: var(--color-toc-accent);
+  }
+
+  .sommaire-interrupteur-piste {
+    border: 1px solid var(--color-toc-accent);
+    background-color: transparent;
+  }
+
+  .sommaire-interrupteur[aria-checked="true"] .sommaire-interrupteur-piste {
+    background-color: color-mix(in srgb, var(--color-toc-accent) 30%, transparent);
+  }
+
+  .sommaire-interrupteur-pouce {
+    background-color: var(--color-toc-accent);
+    transition: transform 0.15s ease-out;
+  }
+
+  .sommaire-interrupteur[aria-checked="true"] .sommaire-interrupteur-pouce {
+    transform: translateX(1rem);
+  }
+
+  /* Contraste forcé : le navigateur remet les fonds à Canvas, la barre de la ligne courante et le
+     bouton Fermer disparaîtraient. La barre reprend `Highlight`, le Fermer une bordure. */
+  @media (forced-colors: active) {
+    .sommaire-entree[aria-current="true"]::before {
+      forced-color-adjust: none;
+      background-color: Highlight;
+    }
+
+    .sommaire-fermer {
+      border: 1px solid ButtonText;
+    }
+
+    /* L'interrupteur : la piste et le pouce gardent leurs couleurs système, l'état reste lisible. */
+    .sommaire-interrupteur-piste {
+      forced-color-adjust: none;
+      border-color: ButtonText;
+    }
+
+    .sommaire-interrupteur-pouce {
+      forced-color-adjust: none;
+      background-color: ButtonText;
+    }
+
+    .sommaire-interrupteur[aria-checked="true"] .sommaire-interrupteur-piste {
+      background-color: Highlight;
+    }
+  }
+
+  /* Dégradé du select "Fonds de plan" dans la Sidebar */
+  .sidebar-select-style {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 10%, transparent), color-mix(in srgb, var(--color-primary) 10%, transparent));
+    color: var(--color-accent-ink-site);
+  }
+
+  /* Couleur accent pour les champs texte (encre du site, story backlog-admin-24) */
+  .input-commune {
+    color: var(--color-accent-ink-site) !important;
+  }
+
+  .input-commune::placeholder {
+    color: var(--color-accent-ink-site) !important;
+    opacity: 0.7;
+  }
+
+  .input-commune:focus {
+    color: var(--color-accent-ink-site) !important;
+    outline: 2px solid color-mix(in srgb, var(--color-accent) 60%, transparent) !important;
+    outline-offset: 1px;
+    border-color: transparent !important;
+  }
+
+  /* Couleur accent pour les champs de saisie admin (ring Tailwind) */
+  .input-admin {
+    --tw-ring-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
+  }
+
+  /* Voile d'accent des contrôles de l'admin (spec `spec-admin-controles-couleur-accent`, décision
+     du 2026-10-20) : le SEUL endroit où se dose la teinte d'un fond de contrôle choisi
+     (carte d'option cochée, radio maison choisi, icône choisie).
+     ⛔ Sur le voile, seuls la bordure et le point lisent l'encre d'accent ; le TEXTE lit un jeton
+     de texte de l'admin. L'encre est calée sur 4,5:1 tout juste contre `#f7f7f6` : sur le voile,
+     un texte à l'encre tombe à 4,1-4,4:1 au thème par défaut (garde `controlesCouleurAccent`).
+     Pour la même raison, aucun survol de bouton à texte d'encre ne prend le voile : ombre.
+     ⛔ Le repli d'un navigateur sans `color-mix` est `transparent`, JAMAIS l'accent opaque.
+     Mesuré sur la chaîne de production (Tailwind 4.2.4, `@tailwindcss/postcss`, lightningcss) :
+     un `color-mix(… var(--color-accent) …)` écrit À NU, ici comme dans un utilitaire
+     (`hover:bg-[color-mix(…)]`, `bg-(--color-accent)/8`) ou dans une variable relais, est compilé
+     en `var(--color-accent)` PLEIN, puis le mélange sous un `@supports` que lightningcss ajoute.
+     Seul un `@supports` ÉCRIT À LA MAIN autour du mélange est laissé tel quel : d'où la forme
+     ci-dessous, repli transparent dehors, mélange dedans (garde `adminJetonsSemantiques.test.ts`).
+     La variable est lue sur l'élément même : sous la vignette de la page Couleurs, elle suit
+     l'accent du brouillon. En `@layer components` : un utilitaire de fond posé sur le même élément
+     l'emporterait, d'où aucun `bg-*` sur un contrôle qui porte un voile. */
+  .voile-accent {
+    background-color: transparent;
+  }
+
+  @supports (color: color-mix(in srgb, red 50%, transparent)) {
+    .voile-accent {
+      background-color: color-mix(in srgb, var(--color-accent) 8%, transparent);
+    }
+  }
+
+  /* Le survol des actions (story backlog-cliquables-5, D5-1, D5-2) : le voile de `.voile-accent`,
+     plus dosé, posé au survol et au focus clavier seulement. Mêmes pièges que lui : le mélange vit
+     sous un `@supports` écrit à la main (à nu, lightningcss le compilerait en accent PLEIN), la
+     variable est lue sur l'élément (le thème du tenant, le brouillon de l'admin), et un utilitaire
+     de fond posé sur le même élément l'emporterait : aucun `bg-*` sur un contrôle qui porte la
+     classe. Sans `color-mix`, rien au survol, jamais l'accent opaque.
+     Le survol sous `@media (hover: hover)`, comme `.sommaire-fermer` ; le focus clavier hors de la
+     requête, un clavier branché sur une tablette le voit. Au focus clavier, l'anneau d'accent de
+     `docs/accessibility.md` : un utilitaire `focus-visible:outline-*` voisin en règle l'épaisseur
+     ou l'écart, la couleur reste d'ici.
+     Pas de règle 4,5:1 ici (celle qui a retiré le voile de survol de l'admin) : l'encre du site
+     vise 3:1 (`CIBLE_ENCRE_SITE`), et tient 3,6:1 sur ce voile au thème par défaut, sur `#f3f4f6`.
+     Garde `survolVoile.test.ts`. */
+  .survol-voile:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @supports (color: color-mix(in srgb, red 50%, transparent)) {
+    @media (hover: hover) {
+      .survol-voile:not(:disabled, [aria-disabled="true"]):hover {
+        background-color: color-mix(in srgb, var(--color-accent) 12%, transparent);
+      }
+    }
+
+    .survol-voile:not(:disabled, [aria-disabled="true"]):focus-visible {
+      background-color: color-mix(in srgb, var(--color-accent) 12%, transparent);
+    }
+  }
+
+  .full-width-layout {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0;
+  }
+
+  /* ⛔ Les trois utilitaires `.responsive-grid` / `.responsive-flex` / `.responsive-padding`
+     ont été RETIRÉS ici (story 28-1.4, revue de code). Ils étaient MORTS — zéro usage dans
+     tout le dépôt — et `.responsive-grid` portait un `@media (min-width: 768px)`, c'est-à-dire
+     le QUATRIÈME gabarit que la règle R1 de l'Epic 28 refuse, dans le seul fichier que la
+     garde `gabaritsCablage.test.ts` ne savait pas lire (elle ne marchait que sur `.ts`/`.tsx`).
+     Un utilitaire mort à seuil clandestin est le pire des deux mondes : personne ne le voit,
+     et le premier qui l'emploie fabrique la bande de largeurs que l'Epic existe pour tuer. */
+
+  /* Curseur des éléments de graphique (story backlog-cliquables-4, D4-3, `docs/accessibility.md`
+     §5.1 bis). La racine d'un graphique (étiquette tactile, ou `data-curseur-graphique`) reçoit la
+     main datum par datum (`curseurGraphique.ts`) ; deux styles EN LIGNE de Nivo la masqueraient : le
+     mesh voronoï de Line, ScatterPlot et Tree (`cursor: auto` sur toute la zone de tracé) et chaque
+     cellule de HeatMap (`cursor: pointer` sans condition, filtrable ou non). Seul `!important` bat
+     un style en ligne.
+     ⛔ Ce sont les deux seuls `!important` de l'affaire : toute autre forme hérite déjà de la racine. */
+  :is([data-etiquette-tactile], [data-curseur-graphique]) [data-ref="mesh-interceptor"],
+  :is([data-etiquette-tactile], [data-curseur-graphique]) g[data-testid^="cell."] {
+    cursor: inherit !important;
+  }
+
+}
+
+@layer utilities {
+  /* ── Les segments de la tête de fiche, à 1024 et plus ───────────────────────────────────────
+     Story `backlog-mobile-9-tete-fiche-cadres-separes-ordinateur` (D2, D8). Sous 1024, la tête
+     (`FicheTete`, `FicheShell.tsx`) est UN cadre `.modern-card`. À 1024 et plus, ce groupe passe
+     en `display: contents` et ses trois segments `data-cadre-tete` (retour, titre, actions)
+     deviennent des cadres séparés : c'est CETTE règle qui les peint.
+
+     ⚠️ C'est une COPIE de l'habillage de `.modern-card` (plus haut, `@layer components`) et de
+     `shadow-xl`, l'ombre que portent les cadres `.modern-card shadow-xl` de la tête. Toucher à
+     l'un sans l'autre fait diverger les cadres de tête des cadres voisins (la carte des chiffres
+     du territoire, qui reste un `.modern-card`). La garde `teteSegmentsHabillage.test.ts` vérifie
+     que la copie déclare chaque propriété d'habillage et ses deux pseudo-éléments.
+     ⛔ `.modern-card` n'est PAS passée en `@utility` pour obtenir `lg:modern-card` : changer sa
+     couche changerait sa priorité sur toutes les pages.
+     Pourquoi `@layer utilities` et non `components` : le segment des actions porte, pour son
+     habillage de petit gabarit, `pt-3 sm:pt-0` et un filet. Ce sont des utilitaires, et une
+     règle de `components` perdrait contre eux quelle que soit sa spécificité. */
+  @media (min-width: 1024px) {
+    [data-tete-fiche] [data-cadre-tete] {
+      --blur: 12px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
+      -webkit-backdrop-filter: blur(var(--blur));
+      backdrop-filter: blur(var(--blur));
+      border-radius: var(--border-radius-large);
+      border-top-width: 0;
+      /* = `shadow-xl` de Tailwind 4 */
+      box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      z-index: 1;
+      padding: var(--spacing-marge-cadre);
+    }
+
+    [data-tete-fiche] [data-cadre-tete]::before,
+    [data-tete-fiche] [data-cadre-tete]::after {
+      border-radius: inherit;
+      content: "";
+      display: block;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    [data-tete-fiche] [data-cadre-tete]::before {
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      mask-image: linear-gradient(135deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0) 50%);
+    }
+
+    [data-tete-fiche] [data-cadre-tete]::after {
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      mask-image: linear-gradient(135deg, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 1));
+    }
+
+    [data-tete-fiche] [data-cadre-tete]:hover {
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1));
+      z-index: 5;
+    }
+
+    /* Le groupe `.modern-card` n'a plus de boîte (`display: contents`), mais ses `::before` et
+       `::after` sont toujours générés : en `position: absolute; inset: 0`, ils iraient tracer leur
+       filet autour du premier ancêtre positionné, `body`. On les retire, et seulement là. */
+    [data-tete-fiche] [data-groupe-tete]::before,
+    [data-tete-fiche] [data-groupe-tete]::after {
+      content: none;
+    }
+
+    /* Le titre : la marge du cadre PLUS le `p-3` intérieur de la carte titre d'avant mobile-4. */
+    [data-tete-fiche] [data-cadre-tete="titre"] {
+      padding: calc(var(--spacing-marge-cadre) + 0.75rem);
+    }
+
+    /* Le retour d'avant mobile-4 (D2) : grosse flèche au-dessus du libellé, centrés. Le lien
+       REMPLIT le segment et porte lui-même la marge du cadre plus le `p-3` d'avant : tout le
+       cadre est cliquable. Largeur minimale : les 120 px d'avant, plus la marge du cadre. Écrit
+       ici et non en classes `lg:` sur `FicheTeteRetour` : le même lien sert en tête d'une carte
+       d'erreur, où il garde sa petite forme. */
+    [data-tete-fiche] [data-cadre-tete="retour"] {
+      display: flex;
+      padding: 0;
+    }
+
+    [data-tete-fiche] [data-cadre-tete="retour"] > :is(a, button) {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      margin: 0;
+      padding: calc(var(--spacing-marge-cadre) + 0.75rem);
+      min-width: calc(120px + 2 * var(--spacing-marge-cadre));
+      border-radius: inherit;
+      text-align: center;
+    }
+
+    [data-tete-fiche] [data-cadre-tete="retour"] [data-fleche-retour] {
+      font-size: 1.875rem;
+      line-height: 2.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    [data-tete-fiche] [data-cadre-tete="retour"] .nav-button-label {
+      line-height: 1.25rem;
+    }
+  }
+
+  /* ── Une stat sur téléphone : sans cadre, au bord de l'écran ─────────────────────────────────
+     Story `backlog-smartphone-12-stats-sans-cadre-et-titres` (P4-1, P4-2, C-1, D1, D2). Sous
+     640 px, une stat n'a plus de cadre de verre : son nœud `.modern-card` RESTE (menu, capture
+     PNG, `DashboardErrorBoundary`, ancre `data-section` en dépendent), son habillage tombe, et
+     un filet bas plus l'écart de la pile la séparent de la suivante.
+
+     Pourquoi UNE règle sur un attribut et pas des classes `max-sm:` sur chaque carte : il faut
+     neutraliser deux pseudo-éléments et un survol, ce que des classes éparses ne font pas, et
+     les gardes lisent un attribut, pas un sac de classes. Émetteurs nommés par
+     `cadreStatCablage.test.ts` : les cartes de `ZoneDashboards`, `FichePromotedChartCard` et
+     les KPI en mode `'flux'`. Le KPI épinglé, la comparaison, la tête et les sections de fiche,
+     les accueils et les modales gardent leur cadre : ils ne portent pas l'attribut.
+
+     ⛔ `.modern-card` et les jetons `--spacing-marge-cadre` / `--spacing-espace-cadre` ne
+     bougent pas : ils habillent aussi tout ce qui garde son cadre (C-1).
+
+     `margin-inline: -1rem` : le `<main>` des pages porte `px-6`, 24 px
+     (`TerritoirePageClient.tsx` et `FicheShell.tsx`), et 24 − 16 = 8 px, le bord du contenu
+     fixe (P4-2). Changer l'un de ces `px-6` déplace toutes les stats ; l'E2E
+     `stats-sans-cadre-backlog-smartphone-12.spec.ts` mesure les 8 px, pas la classe.
+     Sélecteur `.modern-card[data-cadre-stat]` (deux classes de poids) : il bat `shadow-xl` et
+     `p-4`, posés sur les mêmes nœuds dans la même couche, quel que soit l'ordre d'émission.
+     Le survol garde sa montée de `z-index` (`.modern-card.z-*:hover`) : elle ne se voit pas
+     et garde un menu ouvert au-dessus de la stat suivante. */
+  @media (max-width: 639px) {
+    .modern-card[data-cadre-stat],
+    .modern-card[data-cadre-stat]:hover {
+      background: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .modern-card[data-cadre-stat] {
+      padding-inline: 0;
+      margin-inline: -1rem;
+      border-bottom: 1px solid rgb(0 0 0 / 0.1);
+    }
+
+    .modern-card[data-cadre-stat]::before,
+    .modern-card[data-cadre-stat]::after {
+      content: none;
+    }
+
+    /* Une zone qui défile va jusqu'au bord de l'écran (8 px de plus de chaque côté) et sa piste
+       commence à 16 px (P4-2). `data-defile-bord` n'est posé par `MobileScrollContainer` que
+       quand il défile : un graphique qui tient reste aligné sur le contenu fixe, à 8 px.
+       `content-box` : la piste garde son `min-width` au graphique, la marge s'y ajoute.
+       Story `backlog-smartphone-13` (P4-4, D4) : la carte d'occurrence de la fiche
+       (`data-bord-ecran`, posé par `propsBoiteCarte()` sur la carte et ses deux placeholders) va
+       au bord par la MÊME règle, pas par une seconde valeur : un seul idiome « jusqu'au bord »
+       (garde `especeMapBoiteCablage.test.ts`). */
+    [data-cadre-stat] :is([data-defile-bord], [data-bord-ecran]) {
+      margin-inline: -0.5rem;
+    }
+
+    [data-cadre-stat] [data-defile-bord] [data-piste-defile] {
+      box-sizing: content-box;
+      padding-inline: 1rem;
+    }
+
+    /* L'en-tête d'une stat (D3, D4) : le titre et le menu ⋯ sur la première ligne, la rangée
+       (retour de drill, entonnoir, pastilles) dessous. Le saut de ligne n'existe que si un
+       membre de la rangée est rendu : sans eux, aucune ligne vide, aucune hauteur (AC8). Un
+       membre est un frère qui suit le saut (le retour de drill), ou un enfant du groupe droit
+       qui n'est pas le menu. */
+    [data-entete-stat]:has([data-saut-rangee] ~ *, [data-groupe-stat] > :not([data-menu-stat])) [data-saut-rangee] {
+      display: block;
+      flex-basis: 100%;
+      height: 0;
+    }
+  }
+
+  /* Portée des encres de l'admin (story backlog-admin-08) : `.admin-encres` est posée par
+     `src/app/admin/layout.tsx` sur une enveloppe `display: contents` autour de CHAQUE rendu (menu,
+     login, changement de mot de passe compris). Seule règle qui pose `--degrade-*` (garde
+     `themeEncreCablage.test.ts`).
+     ⚠️ Story backlog-admin-25 : les variables sont posées sur chaque `.text-gradient`, pas sur
+     l'enveloppe. Posées sur l'enveloppe, elles s'héritaient jusque dans l'aperçu du site public de
+     la page Couleurs (`[data-apercu-site]`), qui doit peindre les couleurs BRUTES ; une exclusion
+     ne retient pas une variable héritée, elle ne mord que sur l'élément qui la déclare. */
+  .admin-encres .text-gradient:not([data-apercu-site] *) {
+    --degrade-debut: var(--color-accent-ink);
+    --degrade-fin: var(--color-primary-ink);
+  }
+
+  .text-gradient {
+    /* Dégradé accent → primary : accent_color (brun) vers primary_ramp[0] (vert).
+       --color-accent est injecté depuis adminConfig.theme.accent_color via layout.tsx.
+       Story backlog-admin-08 : sous `.admin-encres`, les deux extrémités lisent les encres de
+       l'admin ; ailleurs (site public, aperçu du site de la page Couleurs compris), `--degrade-*`
+       n'est posé nulle part et le repli lit les encres du site (story backlog-admin-24), égales aux
+       couleurs brutes sous le thème par défaut. */
+    background: linear-gradient(135deg, var(--degrade-debut, var(--color-accent-ink-site)), var(--degrade-fin, var(--color-primary-ink-site)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-family: var(--font-sora), 'Sora', sans-serif, system-ui, -apple-system;
+    font-weight: 700;
+  }
+
+  /* Italique + dégradé découpé au texte : `background-clip: text` ne peint que dans la boîte de
+     l'élément, or une lettre italique déborde à droite de sa chasse. Sans ce jour, la dernière
+     lettre perd son bout (« Aeolosoma headleyi » sans le haut de son i). `clone` redonne le jour
+     à chaque fin de ligne quand le titre passe sur deux lignes. À poser sur tout texte italique
+     qui porte un dégradé (`.text-gradient`, `.data-label-unified`…), jamais sur le romain. */
+  .degrade-italique {
+    padding-inline-end: 0.15em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* Encre du « ×N » de la pilule de zoom des représentations (`RepresentationZoomCluster`).
+     Story backlog-pilule-zoom-encre-et-parite-zoomables (D7).
+
+     ⛔ **Sœur de `.text-gradient`, jamais la même classe.** Même dégradé de tokens (injectés PAR
+     TENANT depuis `adminConfig.theme`), mais SANS `font-family` ni `font-weight` : `.text-gradient`
+     est une classe de TITRES (Sora 700), et l'imposer à un micro-chrome de 11,5 px changerait sa
+     fonte — donc pourrait lui faire perdre ses chiffres tabulaires en silence, donc faire trembler
+     la largeur de la pilule à chaque cran de molette. La demande était une demande de COULEUR. */
+  .repr-zoom-ink-gradient {
+    background: linear-gradient(135deg, var(--color-accent-ink-site), var(--color-primary-ink-site));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Couleur unie pour les titres de cards et icônes UI — configurable côté admin via icon_color */
+  .text-icon-color {
+    color: var(--color-icon-ink-site);
+    font-family: var(--font-sora), 'Sora', sans-serif, system-ui, -apple-system;
+    font-weight: 700;
+  }
+
+  /* Style inspiré du titre "Transforming technology to serve the people" */
+  .species-count-title {
+    font-family: var(--font-sora), 'Sora', sans-serif, system-ui, -apple-system;
+    font-size: 1.1em;
+    font-weight: 600;
+    line-height: 1.2;
+    background: linear-gradient(135deg, var(--color-accent-ink-site), var(--color-primary-ink-site));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 1;
+  }
+  
+  /* Style pour les labels de données (Observations, Espèces) */
+  .data-label {
+    font-family: var(--font-sora), 'Sora', sans-serif, system-ui, -apple-system;
+    font-size: 1rem; /* Taille adaptée pour les cards */
+    font-weight: 600;
+    line-height: 1.2;
+    color: #856D2C;
+    opacity: 1;
+  }
+  
+  /* Style pour les labels dans la commune sélectionnée (reste en blanc) */
+  .data-label-selected {
+    font-family: var(--font-sora), 'Sora', sans-serif, system-ui, -apple-system;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: white;
+    opacity: 0.9;
+  }
+  
+  /* Style pour les boutons de navigation */
+  .nav-button-label {
+    font-family: var(--font-sora), 'Sora', sans-serif, system-ui, -apple-system;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    background: linear-gradient(135deg, var(--color-accent-ink-site), var(--color-primary-ink-site));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 1;
+  }
+  
+  /* Style unifié pour tous les labels de données avec rampe de couleurs */
+  .data-label-unified {
+    font-family: var(--font-sora), 'Sora', sans-serif, system-ui, -apple-system;
+    font-size: 0.875rem; /* Taille unifiée */
+    font-weight: 600;
+    line-height: 1.2;
+    background: linear-gradient(135deg, var(--color-accent-ink-site), var(--color-primary-ink-site));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 1;
+  }
+  
+  /* Titres principaux avec Sora */
+  .title-primary {
+    font-family: var(--font-sora), 'Sora', sans-serif, system-ui, -apple-system;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  
+  /* Titres de sections avec Sora */
+  .title-section {
+    font-family: var(--font-sora), 'Sora', sans-serif, system-ui, -apple-system;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  
+  /* Texte de contenu avec Sora */
+  .text-content {
+    font-family: var(--font-sora), 'Sora', sans-serif, system-ui, -apple-system;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  
+  /* Texte de contenu medium avec Sora */
+  .text-content-medium {
+    font-family: var(--font-sora), 'Sora', sans-serif, system-ui, -apple-system;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  
+  .text-shadow-soft {
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+  
+  .text-shadow-medium {
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  }
+
+  .bg-gradient-primary {
+    background: linear-gradient(135deg, var(--color-accent), var(--color-primary));
+  }
+
+  .bg-gradient-secondary {
+    background: linear-gradient(135deg, var(--color-accent), var(--color-secondary));
+  }
+
+  /* Épaisseur de bordure personnalisée */
+  .border-b-3 {
+    border-bottom-width: 3px;
+  }
+}
+
+/* Animations keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Story 26-0 — n'anime QUE l'opacité (aucune propriété `transform`), pour ne pas
+   fausser la mesure de layout des descendants. Cf. `.fade-in-opacity`. */
+@keyframes fadeInOpacity {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ecranSuivant {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Styles de boutons de statistiques supprimés - maintenant intégrés directement dans le composant */
+
+/* ── MapLibre : attribution ──────────────────────────────────────────────────
+   Le repli (au premier geste ou à 5 s) vit dans `src/lib/carte/replierAttribution.ts`.
+   Dépliée, la mention passe DEVANT les légendes de carte (`z-10`) : une mention de contours
+   de tenant fait 3 à 4 lignes en téléphone et dépasse la réserve de 56 px des légendes
+   (backlog-mobile-8). Une obligation de licence ne se lit pas sous une légende. */
+.maplibregl-ctrl-bottom-right:has(> .maplibregl-ctrl-attrib.maplibregl-compact-show) {
+  z-index: 20;
+}
+
+/* ── MapLibre popup glassmorphic — SUPPRIMÉ (story backlog-popup-points-obs-cachees) ──
+   Ce bloc habillait les `new maplibregl.Popup` d'`EspeceMap` (points + maille 10 km), qui
+   étaient les DERNIERS du dépôt. Ils sont remplacés par le panneau React partagé
+   `src/components/carte/ObsPointTooltip.tsx` ; `grep -rn 'maplibregl-popup' src/` ne renvoie
+   plus aucun consommateur, le bloc est donc retiré et non commenté-conservé.
+
+   Il n'était pas neutre : 22 % / 6 % de blanc + `blur(16px)` laissaient transparaître les
+   routes du fond de plan SOUS le texte, et le `.maplibregl-popup-close-button` chevauchait
+   le titre. Le remettre pour un futur popup rejouerait le même défaut d'emblée — utiliser
+   le panneau partagé, qui porte `.modern-card-solid`.
+
+   ⚠️ NE PAS confondre avec `.maplibregl-ctrl-attrib` ci-dessus, toujours vivant. */
+
+/* ═══════════════════════════════════════════════════════════════
+   Admin — jetons sémantiques (story backlog-admin-11)
+   ═══════════════════════════════════════════════════════════════
+
+   La marque du tenant habille, elle ne porte jamais le sens : le texte et les messages de l'admin
+   lisent ces valeurs PRODUIT, fixes, jamais dérivées du thème. Une ligne neuve de l'admin prend un
+   de ces jetons (`text-(--admin-note)`), jamais une classe de palette brute (cliquet de
+   `adminContrasteTeintes.test.ts`).
+   Depuis le 2026-10-20 (spec `spec-admin-controles-couleur-accent`), l'état
+   des CONTRÔLES n'est plus ici : pistes, cases, radios et curseurs lisent les encres du tenant
+   (`--color-accent-ink`, `--color-primary-ink`) directement, sans alias sur `:root` (un alias y
+   serait calculé à la racine et ignorerait les encres du brouillon de l'aperçu de Couleurs).
+
+   ⚠️ Sur `:root` et non sous `.admin-content` : la sidebar est hors de <main>, `/admin/login`
+   et `/admin/change-password` sont rendues nues, et rien ne garantit qu'un rendu futur reste
+   sous `.admin-content` (l'admin n'a aujourd'hui aucun portail, vérifié le 2026-10-20). Un jeton
+   absent ne casse rien de visible au test : `color: var(--absent)` hérite de son parent.
+
+   Ratios sur #f7f7f6 (fond des cards), garde `adminJetonsSemantiques.test.ts` : texte ≥ 4,5:1. */
+:root {
+  --admin-text: #1f2937; /* 13,69:1, = l'échelon gray-200 remappé plus bas */
+  --admin-text-muted: #4b5563; /* 7,05:1, = l'échelon gray-400 remappé */
+  --admin-note: #314158; /* 9,66:1, ardoise foncée (slate-700) : une information */
+  --admin-warning: #973c00; /* 6,61:1, ambre foncé (amber-800) : un vrai avertissement */
+  --admin-danger: #c10007; /* 5,99:1, rouge (red-700) */
+  --admin-success: #016630; /* 6,65:1, vert (green-800) ; green-700 tombe à 4,16 sur fond teinté */
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Admin — thème glassmorphique (cohérent avec le site public)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Le main admin est transparent : laisse apparaître les blobs du body,
+   et ajoute sa propre couche décorative pour renforcer l'immersion visuelle. */
+.admin-content {
+  background: transparent;
+  position: relative;
+  isolation: isolate;
+}
+
+/* Bokeh décoratif admin — blob chaud haut-gauche (dérivé des tokens couleur) */
+.admin-content::before {
+  content: '';
+  position: fixed;
+  top: -200px;
+  left: -200px;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle,
+    color-mix(in srgb, var(--color-accent, #a76528) 22%, transparent) 0%,
+    color-mix(in srgb, var(--color-accent, #a76528) 10%, transparent) 45%,
+    transparent 75%);
+  filter: blur(90px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Bokeh décoratif admin — blob frais milieu-droit (dérivé des tokens couleur) */
+.admin-content::after {
+  content: '';
+  position: fixed;
+  top: 20%;
+  right: -250px;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(ellipse,
+    color-mix(in srgb, var(--color-primary, #2d5016) 18%, transparent) 0%,
+    color-mix(in srgb, var(--color-primary, #2d5016) 8%, transparent) 50%,
+    transparent 80%);
+  filter: blur(100px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Cards admin : glassmorphisme franc — opacité basse pour révéler les blobs,
+   blur plus fort pour un effet de verre dépoli lisible. */
+.admin-content .modern-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.48), rgba(255, 255, 255, 0.22));
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    0 4px 24px rgba(45, 80, 22, 0.08),
+    0 1px 3px rgba(45, 80, 22, 0.04);
+}
+
+.admin-content .modern-card:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.35));
+  box-shadow:
+    0 8px 32px rgba(45, 80, 22, 0.12),
+    0 2px 6px rgba(45, 80, 22, 0.06);
+}
+
+/* Titres de section h2 dans les cards — blanc → vert primaire */
+.admin-content .modern-card h2 {
+  color: var(--color-primary);
+}
+
+/* ───────────────────────────────────────────────────────────────
+   Échelle de gris admin — l'échelle Tailwind est conçue pour un fond SOMBRE,
+   l'admin est CLAIR : les cinq échelons utilisés sont donc tous réécrits ici.
+
+   ⚠️ **L'échelle doit rester COMPLÈTE.** Elle ne couvrait longtemps que 200/400/500 :
+   `text-gray-100` et `text-gray-300` gardaient alors leur valeur Tailwind (#f3f4f6, #d1d5db)
+   et rendaient du texte quasi blanc sur crème — la phrase copiable, les chiffres KPI et le
+   `<summary>` de /admin/analytics étaient illisibles, dans le silence complet (aucun test ne
+   regardait, rien ne « cassait »). Ajouter un échelon dans un composant sans l'ajouter ici
+   rejoue exactement ce défaut.
+
+   ⚠️ **Les variantes `hover:` sont des CLASSES DISTINCTES** (`.hover\:text-gray-300`), que la
+   règle ci-dessous n'atteint pas : sans leur propre remap, `text-gray-500 hover:text-gray-300`
+   ÉCLAIRCIT le texte au survol jusqu'au quasi-blanc. Voir plus bas.
+
+   Fond de référence du calcul : #f7f7f6 (card blanche translucide sur #f3f4f6) — pire cas,
+   les blobs décoratifs ne font qu'assombrir. Ratios verrouillés par
+   `src/styles/__tests__/adminContrasteGris.test.ts` (≥ 4,5:1, WCAG AA, ordre décroissant). */
+
+/* Texte principal — grands chiffres KPI, phrase copiable (16,55:1) */
+.admin-content .text-gray-100 {
+  color: #111827;
+}
+
+/* Labels items (13,69:1) */
+.admin-content .text-gray-200 {
+  color: #1f2937;
+}
+
+/* Texte secondaire — libellés forts, résumés, <summary> (9,62:1) */
+.admin-content .text-gray-300 {
+  color: #374151;
+}
+
+/* Textes description (7,05:1) */
+.admin-content .text-gray-400 {
+  color: #4b5563;
+}
+
+/* Textes tertiaires — le plus clair de l'échelle, et il tient encore AA (5,58:1).
+   ⚠️ Valeur HORS palette Tailwind à dessein, et la raison N'EST PAS celle qui était écrite
+   ici : `gray-500 #6b7280` vaut **4,51:1** sur ce fond, donc il PASSE AA — d'un centième.
+   (Le « 4,1:1, échec AA » d'origine ne correspond à aucun fond de cet écran : #f3f4f6 donne
+   4,39, le blanc pur 4,83. Chiffre à ne pas restaurer.) Le motif réel est la MARGE : à 0,01
+   du seuil, le moindre ajustement de fond fait basculer tout l'échelon dans l'échec, en
+   silence. `slate-600 #475569` (7,07) serait lui indiscernable de l'échelon au-dessus
+   (#4b5563, 7,05) — ce motif-là, en revanche, est exact. */
+.admin-content .text-gray-500 {
+  color: #5b6472;
+}
+
+/* Variantes hover des deux échelons qui en ont — voir l'avertissement en tête de bloc.
+   Sur fond clair un survol doit ASSOMBRIR ; ces classes, non remappées, l'éclaircissaient. */
+.admin-content .hover\:text-gray-200:hover {
+  color: #1f2937;
+}
+
+.admin-content .hover\:text-gray-300:hover {
+  color: #374151;
+}
+
+/* Inputs et selects — fond plus opaque pour rester lisible sur cards glassmorphiques */
+.admin-content .modern-card input[type="text"],
+.admin-content .modern-card input[type="password"],
+.admin-content .modern-card input[type="url"],
+.admin-content .modern-card input[type="number"],
+.admin-content .modern-card select,
+.admin-content .modern-card textarea {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-primary);
+  border-color: rgba(45, 80, 22, 0.20);
+}
+
+/* Inputs hors .modern-card (layouts personnalisés) — même traitement */
+.admin-content input[type="text"]:not(.text-white),
+.admin-content input[type="password"],
+.admin-content input[type="url"],
+.admin-content input[type="number"],
+.admin-content select,
+.admin-content textarea {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+/* Placeholders — même famille que l'échelle de gris ci-dessus, et pour la même raison :
+   `#9ca3af` plafonnait à 2,4:1 sur le fond des inputs. Un placeholder est du texte, WCAG lui
+   applique le même 4,5:1 qu'au reste ; il portait souvent le seul indice de ce qu'on attend
+   dans le champ. Aligné sur `text-gray-500` (l'échelon le plus clair qui tienne encore AA)
+   plutôt que sur un gris à part : deux échelles de gris dans le même écran, c'est la porte
+   par laquelle le défaut d'origine est entré. */
+.admin-content .modern-card input::placeholder,
+.admin-content .modern-card textarea::placeholder {
+  color: #5b6472;
+}
+
+/* ⚠️ Le `textarea` ci-dessus n'est PAS un ajout de confort : la règle ne visait que `input`,
+   et `.input-admin` ne pose aucune couleur de placeholder. Les zones de texte d'/admin/editorial
+   (« Texte du popup », « Pied de page », « Mentions légales ») et le champ SEO d'/admin/identite
+   gardaient donc le défaut Tailwind v4 (`currentColor` à 50 %, ~3:1) — le défaut même que la
+   ligne au-dessus corrigeait pour les `input`, laissé intact à deux centimètres. */
+
+/* Reliques de thème sombre sur fond CRÈME — texte blanc semi-transparent, donc invisible.
+   Quatre occurrences seulement, toutes sur des écrans clairs : les deux bascules du
+   `RampPicker` (« Personnalisé » / « Bibliothèque ») et celle de `ChoroplethStyleEditor`
+   (« Clair » / « Sombre ») sur /admin/couleurs.
+   ⚠️ Remap ici et pas dans les composants : c'est le volet CSS de la même cause racine que
+   l'échelle de gris ci-dessus, et la garde statique ne surveille que le CSS.
+   ⚠️ `text-white` NU n'est volontairement PAS remappé : il était posé sur un aplat (bouton ACTIF
+   du `RampPicker`, aujourd'hui `text-(--color-on-accent)` sur l'accent, décision du 2026-10-20),
+   où un remap global le casserait. Le bouton actif de `ChoroplethStyleEditor`, lui, était sur
+   `bg-white/15` (≈ 1,06:1) : corrigé dans le composant, pas ici (aplat d'accent à texte « on »
+   depuis le 2026-10-20).
+   ⚠️ Une seule déclaration par classe : `.text-white\/60` était remappé une seconde fois plus
+   bas (`rgba(45, 80, 22, 0.55)`, ≈ 2,7:1), et la seconde gagnait en silence. Garde :
+   `src/styles/__tests__/adminContrasteTeintes.test.ts`. */
+.admin-content .text-white\/50 {
+  color: #5b6472;
+}
+
+.admin-content .text-white\/60 {
+  color: #5b6472;
+}
+
+/* Input de texte inline (SortableToggleList) avec text-white */
+.admin-content input.text-white {
+  color: var(--color-primary);
+}
+
+/* Toggle switch "OFF" visible sur fond clair */
+.admin-content .bg-white\/20 {
+  background: #d1d5db !important;
+}
+
+/* Options select — fond blanc */
+.admin-content select option {
+  background: #ffffff;
+  color: var(--color-primary);
+}
+
+/* Éléments de liste (SortableToggleList, autres) */
+.admin-content .bg-white\/5 {
+  background: rgba(255, 255, 255, 0.65) !important;
+}
+
+.admin-content .hover\:bg-white\/10:hover {
+  background: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Séparateurs */
+.admin-content .border-white\/10 {
+  border-color: rgba(45, 80, 22, 0.10) !important;
+}
+
+.admin-content .border-white\/20 {
+  border-color: rgba(45, 80, 22, 0.15) !important;
+}
+
+/* Boutons ↑↓ dans SortableToggleList — hover blanc → vert */
+.admin-content .hover\:text-white:hover {
+  color: var(--color-primary) !important;
+}
+
+/* "Clé API requise" reste visible (amber) */
+.admin-content .text-amber-400\/70 {
+  color: #b45309;
+}
+
+/* Hover bg RampPicker bibliothèque */
+.admin-content .hover\:bg-white\/15:hover {
+  background: rgba(255, 255, 255, 0.80) !important;
+}
+
+/* Squelettes de chargement — animation visible sur fond clair */
+.admin-content .bg-white\/10 {
+  background: rgba(45, 80, 22, 0.06) !important;
+}
+
+/* Placeholder « Aucune couleur » du RampPicker — relique du thème sombre.
+   ⚠️ C'est le FOND qu'il faut éclaircir, pas le texte : `text-gray-400` y tombait déjà à
+   2,3:1 avant que l'échelle de gris ne soit assombrie, et à 1,35:1 après. Corriger le texte
+   à cet endroit le casserait partout ailleurs — un seul call-site sombre ne doit pas dicter
+   la couleur des huit écrans clairs.
+   ⚠️ NE PAS étendre à `.bg-gray-800` : la pastille de `/admin/couleurs` est un APERÇU du
+   rendu sombre de la carte, son fond foncé est le sujet même du contrôle. */
+.admin-content .bg-gray-700 {
+  background: rgba(45, 80, 22, 0.08) !important;
+}
+
+/* =============================================================================
+   @media print — Optimisation impression Ctrl+P
+   Masquer les éléments non imprimables, adapter les graphiques Nivo (SVG)
+   ============================================================================= */
+@media print {
+  /* Masquer tous les éléments marqués data-print-hide */
+  [data-print-hide] {
+    display: none !important;
+  }
+
+  /* Masquer navigation, sidebar, boutons d'action globaux */
+  nav,
+  aside,
+  header,
+  [role="navigation"],
+  .filter-bar-container {
+    display: none !important;
+  }
+
+  /* Fond blanc, texte noir sur la page entière */
+  body,
+  html {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* Glassmorphism → fond blanc sur impression */
+  .modern-card {
+    background: #ffffff !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    border: 1px solid #e5e7eb !important;
+  }
+
+  /* Graphiques Nivo SVG — forcer couleurs impression */
+  .modern-card svg text {
+    fill: #000000 !important;
+  }
+
+  /* Eviter les coupures à l'intérieur d'une carte de graphique */
+  .modern-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Les segments de la tête de fiche (mobile-9) : même traitement que `.modern-card`, et seulement
+     là où ils sont peints, à 1024 et plus. */
+  @media (min-width: 1024px) {
+    [data-tete-fiche] [data-cadre-tete] {
+      background: #ffffff !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      border: 1px solid #e5e7eb !important;
+      break-inside: avoid;
+    }
+  }
+
+  /* Textes dégradés → noir sur impression */
+  .text-gradient {
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    -webkit-text-fill-color: #000000 !important;
+    color: #000000 !important;
+  }
+
+  /* ⚠️ **OBLIGATOIRE, pas décoratif** : sans cette surcharge, `-webkit-text-fill-color: transparent`
+     survit à l'impression et le « ×N » de la pilule DISPARAÎT — à l'impression comme dans tout
+     export qui passe par un chemin print. La surcharge jumelle de `.text-gradient` ci-dessus existe
+     pour cette raison exacte : le problème est attesté, pas théorique.
+     ⛔ `currentColor` et non `#000` : la pilule vit sur une `modern-card` dont le fond n'est pas
+     garanti blanc — on rend la couleur au flux, on ne repeint pas en noir. */
+  .repr-zoom-ink-gradient {
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    background-clip: unset !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+}
+
+/* ============================================================
+   Mode présentation plein écran
+   ============================================================ */
+.presentation-mode [data-print-hide] {
+  display: none !important;
+}
+
+.presentation-mode {
+  overflow: hidden;
+}
+
+/* Graphiques centrés plein écran */
+.presentation-mode [data-chart-key] {
+  height: 100dvh !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Sommaire monté : la pile de toasts remonte au-dessus du bouton Sommaire, quelle que soit sa
+   position. Story backlog-sommaire-12 (AC10). Le bouton est un enfant DIRECT de `<body>` (portail de
+   `SectionTOC`). À partir de 1024 px seulement : dessous, le bouton est masqué, le menu de la page le
+   remplace (story backlog-bandeau-3), et les toasts reprennent leur place.
+   ⛔ Hors couche, comme le précédent `body:has(.embed-layout)` : dans `@layer components`, la règle
+   perdrait contre l'utilitaire `bottom-[…]` de `Toaster`, quelle que soit sa spécificité. Le
+   bandeau d'étiquette (`--bandeau-etiquette-bas`) s'ajoute, comme dans `Toaster`. Le `z-index` ne
+   change pas. Repli si `:has()` coûte au rejeu T5 : un attribut posé sur `<html>` par le sommaire. */
+@media (min-width: 1024px) {
+  body:has(> [data-sommaire-flottant]) [data-toaster] {
+    bottom: calc(var(--sommaire-flottant-reserve) + var(--bandeau-etiquette-bas, 0px));
+  }
+}
+
+/* Embed mode — masquer footer et background blobs du layout racine */
+body:has(.embed-layout) > footer {
+  display: none !important;
+}
+body:has(.embed-layout) {
+  background: #ffffff !important;
+}
+body:has(.embed-layout)::before,
+body:has(.embed-layout)::after {
+  display: none !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Story 23-2 — représentation TABLE de l'arbre du vivant (`role="tree"`).
+   Le focus-ring et l'état « courant » (`aria-current`) sont portés par la LIGNE
+   (`.taxo-tree-line`), PAS par le bloc `treeitem` : sinon l'anneau encadrerait
+   tout le sous-arbre déplié. Roving tabindex (un seul `treeitem` focusable) géré
+   en JS par `useTreeKeyboardNav`. La transition de fond est neutralisée par la
+   règle `prefers-reduced-motion` ci-dessous (placée APRÈS, elle l'emporte).
+   ───────────────────────────────────────────────────────────────────────── */
+.taxo-tree-item {
+  outline: none;
+}
+.taxo-tree-line {
+  border-radius: 6px;
+  transition: background-color 0.12s ease;
+}
+.taxo-tree-line:hover {
+  background: rgba(45, 80, 22, 0.05);
+}
+.taxo-tree-item:focus-visible > .taxo-tree-line,
+.taxo-tree-item[aria-current='true'] > .taxo-tree-line {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+  background: rgba(45, 80, 22, 0.08);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Story backlog-accordeon-sidebar-animation-depli — SIGNATURE DE DÉPLI des
+   cards de sidebar (`CollapsibleSidebarCard`, 3 instances : « Territoires » et
+   « Couches » côté territoire, « À propos » côté espèces).
+
+   ⚠️ POURQUOI ICI ET PAS EN CLASSES TAILWIND (Tailwind seul pour le style) — deux
+   choses ne sont PAS exprimables en utilitaire : `grid-template-rows: 0fr`
+   (aucun utilitaire canonique) et une transition à durée + courbe custom sur
+   cette propriété. C'est le pattern déjà en place pour `.modern-card` /
+   `.fade-in-scale` : « Tailwind uniquement » interdit CSS Modules,
+   styled-components et styles inline — pas une classe de `globals.css`.
+
+   ⚠️ AU REPOS, CE BLOC NE PEINT RIEN. Les états `entering` / `closing` sont les
+   SEULS à porter `overflow: hidden`, une opacité et une translation. En état
+   `open`, la région est un grid à une piste `1fr` — géométriquement identique au
+   bloc/flex d'avant. C'est délibéré : la card « Territoires » contient un enfant
+   en `-mx-2` (les lignes de liste débordent volontairement du `px-2` de la card),
+   qu'un `overflow: hidden` permanent rognerait de 8 px de chaque côté À VIE. Le
+   rognage n'existe donc que pendant les 180 ms où il est invisible.
+
+   ⚠️ LA SOURCE DE VÉRITÉ DES DURÉES EST ICI, PAS EN JS. `EXIT_MS` (côté
+   composant) est la fenêtre de DÉMONTAGE — elle doit rester ≥ à la durée de
+   sortie ci-dessous, jamais son égale exacte : c'est la marge qui garantit que
+   le nœud n'est pas retiré pendant la dernière image de la transition.
+
+   ⚠️ PAS DE `will-change` : forcer une couche de composition permanente sur un
+   conteneur scrollable coûte plus qu'elle ne rapporte (D5).
+
+   ⚠️ `prefers-reduced-motion` est couvert PAR CONSTRUCTION par la règle
+   universelle (`*`) placée juste après ce bloc — ne rien dupliquer ici. Le
+   `setTimeout` du composant, lui, n'est PAS couvert : c'est `usePrefersReducedMotion()`
+   qui le met à 0 côté JS (D2).
+   ───────────────────────────────────────────────────────────────────────── */
+:root {
+  --collapse-duration: 180ms;
+  --collapse-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ⚠️ `grid-template-columns` n'est pas décoratif. Sans lui, la colonne implicite
+   est `auto` et prend le `min-content` du contenu : un libellé en `truncate`
+   (`white-space: nowrap`) y pèse sa largeur ENTIÈRE. Avec « Sites des
+   Conservatoires d'espaces naturels » comme type actif, le corps de la card
+   Territoires devenait plus large que la card, le chevron du sélecteur sortait du
+   cadre et la liste des types était coupée au bord. `minmax(0, …)` borne la piste
+   à la largeur du conteneur, et les troncatures posées plus bas retrouvent une
+   largeur à respecter. Garde : `collapseRegionLargeur.test.ts` (jsdom ne calcule
+   aucun layout). */
+.collapse-region {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr;
+  min-height: 0;
+  transition: grid-template-rows var(--collapse-duration) var(--collapse-ease);
+}
+
+/* ⚠️ `minmax(0, …)` implicite via `min-height: 0` sur l'enfant : sans lui, le
+   minimum automatique de la piste vaut le `min-content` du contenu et `0fr` ne
+   descend JAMAIS à zéro (le contenu impose sa hauteur intrinsèque). */
+.collapse-region > .collapse-region-inner {
+  min-height: 0;
+}
+
+/* États TRANSITOIRES — les deux seuls à clipper, à translater et à jouer sur
+   l'opacité. `entering` est posé au montage et retiré à l'image suivante (double
+   `rAF` côté composant) ; `closing` vit le temps de `EXIT_MS`. */
+.collapse-region[data-collapse-state='entering'],
+.collapse-region[data-collapse-state='closing'] {
+  grid-template-rows: 0fr;
+  /* ⚠️ LE CLIP DE LA FENÊTRE EST ICI, PAS SEULEMENT SUR L'ENFANT — et ce n'est
+     pas une ceinture-et-bretelles. Pendant `closing`, le composant FIGE la
+     hauteur de `.collapse-region-inner` en pixels (AC-NEG-2 : le contenu ne doit
+     pas se comprimer pendant que la fenêtre se ferme). Or une hauteur explicite
+     sur un ITEM de grid l'emporte sur l'étirement par la piste : la piste tombe
+     bien à 0, le conteneur aussi, mais l'item GARDE ses ~600 px et DÉBORDE. Le
+     `overflow: hidden` de l'enfant ne sauve rien — il clippe les enfants DE
+     l'enfant, pas l'enfant lui-même — et le wrapper de card porte
+     `overflow: visible` en dur (`.container-hover-safe`). Sans cette ligne, le
+     contenu de la card qui se ferme reste peint À PLEINE HAUTEUR par-dessus la
+     card qui s'ouvre pendant toute la fenêtre de sortie : le cadre fantôme
+     d'AC-NEG-1, retourné. Aucun test jsdom ne peut le voir (pas de layout). */
+  overflow: hidden;
+}
+
+.collapse-region[data-collapse-state='closing'] {
+  /* Posé dans le MÊME tick que le passage à fermé (AC3) — le pendant CSS
+     d'`inert`, qui coupe le pointeur là où `inert` coupe clavier et lecteur
+     d'écran. */
+  pointer-events: none;
+}
+
+.collapse-region[data-collapse-state='entering'] > .collapse-region-inner,
+.collapse-region[data-collapse-state='closing'] > .collapse-region-inner {
+  overflow: hidden;
+}
+
+.collapse-region[data-collapse-state='entering'] > .collapse-region-inner {
+  opacity: 0;
+  transform: translateY(-3px);
+}
+
+/* Le contenu apparaît APRÈS que la place s'est faite (`delay 40ms`) et disparaît
+   AVANT qu'elle se referme (`delay 0`, durée plus courte). Décalage INTERNE à la
+   card : il ne contredit pas D3, qui porte sur les deux cards entre elles. */
+.collapse-region > .collapse-region-inner {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 140ms var(--collapse-ease) 40ms,
+    transform 140ms var(--collapse-ease) 40ms;
+}
+
+.collapse-region[data-collapse-state='closing'] > .collapse-region-inner {
+  opacity: 0;
+  transform: translateY(-3px);
+  transition:
+    opacity 120ms var(--collapse-ease) 0ms,
+    transform 120ms var(--collapse-ease) 0ms;
+}
+
+/* Le chevron s'ALIGNE sur la signature, il ne la dicte pas : il portait
+   `duration-200` (Tailwind) et finissait donc APRÈS son panneau — le défaut
+   d'origine, inversé. Même durée, même courbe que la hauteur. */
+.collapse-chevron {
+  transition: transform var(--collapse-duration) var(--collapse-ease);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   R7 AC6 — Respect `prefers-reduced-motion` (WCAG 2.2 — 2.3.3)
+   Désactive animations CSS / transitions / scroll smooth pour les utilisateurs
+   ayant activé le réglage "Réduire les animations" dans leur OS.
+   Couvre : .fade-in-up / .fade-in-scale / .fade-in-opacity / .slide-in-right / @keyframes
+   gradient (header) ainsi que toute future animation/transition.
+   Les animations pilotées en JavaScript restent gardées par le hook
+   `usePrefersReducedMotion()` côté JS.
+   ───────────────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   SOMMAIRE PAR SECTION (story 28-3.2) — les DEUX seules propriétés que le
+   sommaire pose sur les ancres de 28-3.0, écrites ICI et une seule fois.
+
+   ⛔ Elles vivent en CSS, jamais sur les cinq sites d'ancre : la story
+   interdit d'ajouter, de déplacer ou de retirer une ancre `data-section`,
+   et un `scroll-mt-*` recopié sur cinq sites divergerait au premier oubli.
+
+   `scroll-margin-top` : une RESPIRATION de 1,5 rem (24 px, la gouttière de la
+   grille) : un saut qui colle la carte au bord haut du viewport est
+   désagréable. À partir de 1024 px, rien d'autre : aucun `position: sticky`
+   sur les trois surfaces longues (fait F4 de 28-3.2).
+   ⚠️ Sous 1024 px, la barre du menu de la page (`MenuPage`, story
+   backlog-bandeau-3) est le PREMIER en-tête collant de ces pages : elle couvre
+   le haut de l'écran une fois collée. Sa hauteur (`--menu-page-barre`, posée
+   par la règle `body:has([data-menu-page-barre])` plus bas, 0 sans barre)
+   s'ajoute donc à la respiration, sinon un saut vers une section atterrirait
+   sous la barre, titre caché.
+
+   `.section-visee` — la surbrillance de 1,2 s posée sur TOUTES les ancres de
+   la section atteinte (D7). Sans elle, la deuxième carte de Conservation,
+   huit écrans plus bas, reste introuvable.
+   ⚠️ Elle est posée sur le NŒUD D'ANCRE, jamais sur la card : `.modern-card`
+   porte `transition: all 0.4s` (fait F7), qui animerait la surbrillance à sa
+   place et à sa durée. Les ancres ne sont pas des cards — elles les
+   contiennent (fait F12).
+   ⚠️ `outline` et non `border` : un `border` ajoute 2 px à la boîte, donc
+   décale la mise en page à chaque saut. `outline` ne participe pas au flux.
+   Cerclage discret, validé par le porteur (AC17) : pas d'aplat de fond.
+   La règle globale `prefers-reduced-motion` ci-dessus neutralise déjà sa
+   transition — aucune garde JS supplémentaire n'est nécessaire.
+   ───────────────────────────────────────────────────────────────────────── */
+[data-section] {
+  scroll-margin-top: calc(1.5rem + var(--menu-page-barre, 0px));
+}
+
+/* L'en-tête d'une section dans la page (story backlog-sommaire-13a, AC5) : la même marge que l'ancre,
+   le saut vers une section atterrit au-dessus de son titre. */
+[data-section-entete] {
+  scroll-margin-top: calc(1.5rem + var(--menu-page-barre, 0px));
+}
+
+/* La barre du menu de la page n'existe que sous 1024 px (`lg:hidden`) : au-dessus, plus rien à
+   compenser. Hauteur de la barre seule (cible de 44 px et ses marges), puis avec la ligne des filtres
+   actifs (story backlog-bandeau-3, AC2 et AC5). */
+body:has([data-menu-page-barre]) {
+  --menu-page-barre: calc(3.5rem + env(safe-area-inset-top, 0px));
+}
+body:has([data-menu-page-ligne]) {
+  --menu-page-barre: calc(5.75rem + env(safe-area-inset-top, 0px));
+}
+@media (min-width: 1024px) {
+  [data-section],
+  [data-section-entete] {
+    scroll-margin-top: 1.5rem;
+  }
+}
+
+/* Le cas 2 des sections vides (story backlog-sommaire-13b, AC3) : un groupe ÉLIGIBLE (aucun membre
+   pilotable éteint, décidé en JS par `etatVideDuGroupe`) disparaît, titre et pilules compris, quand
+   aucun bloc de sa grille ne rend : grille absente, ou chaque item vide (un `renderStat` à `null`,
+   un éditorial qui sort vide de l'intérieur, les items portent déjà `empty:hidden`). Un groupe dont
+   un membre est éteint ne porte jamais l'attribut : ses pilules restent, aucune impasse.
+   ⛔ Un seul sélecteur pour tous les groupes ; `:has()` est un mécanisme à rejouer (T5). Repli si
+   T5 régresse : l'attribut posé en JS quand le vide est connu, sans `:has()`. jsdom n'applique
+   pas cette règle : `e2e/preview/titres-dans-la-page-13b.spec.ts` la prouve. */
+[data-groupe-masquable]:not(:has([data-groupe-affiche] > :not(:empty))) {
+  display: none;
+}
+
+/* Accordéon des sections (story backlog-bandeau-4, règle 5) : une section d'accordéon n'est jamais
+   masquée par la règle ci-dessus (elle ne porte pas `data-groupe-masquable`) ; sa ligne « Aucune
+   donnée à afficher » ne se montre que si aucun bloc de sa grille ne rend. Même mécanisme `:has()`.
+   jsdom ne l'applique pas : `e2e/preview/accordeon-sections-bandeau-4.spec.ts` la prouve. */
+[data-accordeon-section]:has([data-groupe-affiche] > :not(:empty)) [data-ligne-section-vide] {
+  display: none;
+}
+
+/* Bandeau latéral (stories backlog-bandeau-5, D-S28, et backlog-bandeau-9, D-S31) : les demi-largeurs
+   côte à côte seulement quand la colonne des graphiques est au moins aussi large que la grille du
+   classique sur le plus petit écran d'ordinateur ; en dessous, une seule colonne. La colonne de la
+   page (`MiseEnPageLaterale`, `data-une-colonne`) est le conteneur NOMMÉ `colonne`
+   (`lg:@container/colonne`). Sous le seuil, toute grille de groupe et le duo « En quelques mots »
+   des fiches (`data-paire-demi`) passent à une piste, et chaque carte à toute la ligne : `1 / -1`
+   neutralise les `lg:col-span-2` des fabricants de largeur, qui créeraient sinon une colonne
+   implicite. Au-dessus, les classes `lg:grid-cols-2` / `lg:col-span-2` reprennent la main, avec les
+   paires du classique.
+   Le seuil, 976 px de colonne (environ 1368 px d'écran) = 1024 − 2 × 24 (la marge `px-6` de
+   `<main>`) : la grille du classique à 1024 px. Littéral, parce qu'une requête de conteneur ne lit
+   pas une variable CSS ; `seuilColonneLateral.bandeau-9.test.ts` le recalcule. Au seuil, la page a
+   le profil du classique à 1024 px, défilement dans les cartes compris (D-S31, voulu).
+   ⛔ Hors couche : dans `@layer components`, elle perdrait contre les utilitaires. ⛔ Jamais de
+   variante de conteneur anonyme (`@md:`) dans une carte sans son propre `@container` : elle se
+   mesurerait en silence sur la colonne (garde `conteneursNommesCablage.test.ts`). jsdom n'applique
+   aucune requête de conteneur : `e2e/preview/demi-largeurs-lateral-bandeau-9.spec.ts` la prouve. */
+@container colonne (width < 976px) {
+  [data-une-colonne] :is([data-groupe-affiche], [data-paire-demi]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-une-colonne] :is([data-groupe-affiche], [data-paire-demi]) > * {
+    grid-column: 1 / -1;
+  }
+}
+
+[data-section].section-visee {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: var(--border-radius-large);
+  transition: outline-color 0.3s ease-out;
+}

@@ -1,0 +1,1609 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`golden des props des conteneurs à drill du territoire (AC2) > bubble, sans filtre 1`] = `
+{
+  "activeGroupe": null,
+  "bubbles": [
+    {
+      "ancetres": [],
+      "id": "Chordés",
+      "nbEspeces": 3,
+      "value": 23,
+    },
+    {
+      "ancetres": [],
+      "id": "Arthropodes",
+      "nbEspeces": 2,
+      "value": 13,
+    },
+  ],
+  "colorKey": "groupe",
+  "comparisonTerritoireLabel": "Zone 2",
+  "comparisonValueMap": {
+    "__map": [
+      [
+        "Chordés",
+        4,
+      ],
+      [
+        "Arthropodes",
+        2,
+      ],
+    ],
+  },
+  "currentTerritoireLabel": "Zone 1",
+  "levelLabel": "groupe taxonomique",
+  "onHover": "[fn]",
+  "onSelect": "[fn]",
+  "selectDim": "groupe",
+}
+`;
+
+exports[`golden des props des conteneurs à drill du territoire (AC2) > bubble, selectedFamille = Corvidae seule 1`] = `
+{
+  "activeGroupe": "Corvidae",
+  "bubbles": [
+    {
+      "ancetres": [
+        {
+          "libelle": "Groupe",
+          "valeur": "Chordés",
+        },
+        {
+          "libelle": "Sous-groupe",
+          "valeur": "Oiseaux",
+        },
+        {
+          "libelle": "Ordre",
+          "valeur": "Passeriformes",
+        },
+      ],
+      "id": "Corvidae",
+      "nbEspeces": 1,
+      "value": 14,
+    },
+    {
+      "ancetres": [
+        {
+          "libelle": "Groupe",
+          "valeur": "Chordés",
+        },
+        {
+          "libelle": "Sous-groupe",
+          "valeur": "Oiseaux",
+        },
+        {
+          "libelle": "Ordre",
+          "valeur": "Passeriformes",
+        },
+      ],
+      "id": "Turdidae",
+      "nbEspeces": 1,
+      "value": 8,
+    },
+  ],
+  "colorKey": "famille",
+  "comparisonTerritoireLabel": "Zone 2",
+  "comparisonValueMap": {
+    "__map": [
+      [
+        "Corvidae",
+        3,
+      ],
+      [
+        "Turdidae",
+        1,
+      ],
+    ],
+  },
+  "currentTerritoireLabel": "Zone 1",
+  "levelLabel": "famille",
+  "onHover": "[fn]",
+  "onSelect": "[fn]",
+  "selectDim": "famille",
+}
+`;
+
+exports[`golden des props des conteneurs à drill du territoire (AC2) > bubble, selectedGroupe = Chordés 1`] = `
+{
+  "activeGroupe": null,
+  "bubbles": [
+    {
+      "ancetres": [
+        {
+          "libelle": "Groupe",
+          "valeur": "Chordés",
+        },
+        {
+          "libelle": "Sous-groupe",
+          "valeur": "Oiseaux",
+        },
+      ],
+      "id": "Passeriformes",
+      "nbEspeces": 2,
+      "value": 22,
+    },
+    {
+      "ancetres": [
+        {
+          "libelle": "Groupe",
+          "valeur": "Chordés",
+        },
+        {
+          "libelle": "Sous-groupe",
+          "valeur": "Oiseaux",
+        },
+      ],
+      "id": "Accipitriformes",
+      "nbEspeces": 1,
+      "value": 1,
+    },
+  ],
+  "colorKey": "ordre",
+  "comparisonTerritoireLabel": "Zone 2",
+  "comparisonValueMap": {
+    "__map": [
+      [
+        "Passeriformes",
+        4,
+      ],
+    ],
+  },
+  "currentTerritoireLabel": "Zone 1",
+  "levelLabel": "ordre",
+  "onHover": "[fn]",
+  "onSelect": "[fn]",
+  "selectDim": "ordre",
+}
+`;
+
+exports[`golden des props des conteneurs à drill du territoire (AC2) > heatmap, sans filtre 1`] = `
+{
+  "canDrillDown": true,
+  "comparisonCellValues": {
+    "__map": [
+      [
+        "Chordés|Mars",
+        3,
+      ],
+      [
+        "Chordés|Mai",
+        1,
+      ],
+      [
+        "Arthropodes|Mars",
+        2,
+      ],
+    ],
+  },
+  "comparisonTerritoireLabel": "Zone 2",
+  "currentTerritoireLabel": "Zone 1",
+  "drillDim": "groupe",
+  "drillLevelLabel": "groupe taxonomique",
+  "onSelect": "[fn]",
+  "rows": [
+    {
+      "data": [
+        {
+          "rawY": 0,
+          "x": "Janvier",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Février",
+          "y": 0,
+        },
+        {
+          "rawY": 13,
+          "x": "Mars",
+          "y": 2.639057329615259,
+        },
+        {
+          "rawY": 0,
+          "x": "Avril",
+          "y": 0,
+        },
+        {
+          "rawY": 10,
+          "x": "Mai",
+          "y": 2.3978952727983707,
+        },
+        {
+          "rawY": 0,
+          "x": "Juin",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Juillet",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Août",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Septembre",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Octobre",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Novembre",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Décembre",
+          "y": 0,
+        },
+      ],
+      "id": "Chordés",
+    },
+    {
+      "data": [
+        {
+          "rawY": 0,
+          "x": "Janvier",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Février",
+          "y": 0,
+        },
+        {
+          "rawY": 4,
+          "x": "Mars",
+          "y": 1.6094379124341003,
+        },
+        {
+          "rawY": 0,
+          "x": "Avril",
+          "y": 0,
+        },
+        {
+          "rawY": 3,
+          "x": "Mai",
+          "y": 1.3862943611198906,
+        },
+        {
+          "rawY": 0,
+          "x": "Juin",
+          "y": 0,
+        },
+        {
+          "rawY": 6,
+          "x": "Juillet",
+          "y": 1.9459101490553132,
+        },
+        {
+          "rawY": 0,
+          "x": "Août",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Septembre",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Octobre",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Novembre",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Décembre",
+          "y": 0,
+        },
+      ],
+      "id": "Arthropodes",
+    },
+  ],
+  "selectedGroupe": null,
+  "selectedMois": null,
+}
+`;
+
+exports[`golden des props des conteneurs à drill du territoire (AC2) > heatmap, selectedFamille = Corvidae seule 1`] = `
+{
+  "canDrillDown": false,
+  "comparisonCellValues": {
+    "__map": [
+      [
+        "Corvidae|Mars",
+        3,
+      ],
+      [
+        "Turdidae|Mai",
+        1,
+      ],
+    ],
+  },
+  "comparisonTerritoireLabel": "Zone 2",
+  "currentTerritoireLabel": "Zone 1",
+  "drillDim": "famille",
+  "drillLevelLabel": "famille",
+  "onSelect": "[fn]",
+  "rows": [
+    {
+      "data": [
+        {
+          "rawY": 0,
+          "x": "Janvier",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Février",
+          "y": 0,
+        },
+        {
+          "rawY": 12,
+          "x": "Mars",
+          "y": 2.5649493574615367,
+        },
+        {
+          "rawY": 0,
+          "x": "Avril",
+          "y": 0,
+        },
+        {
+          "rawY": 2,
+          "x": "Mai",
+          "y": 1.0986122886681096,
+        },
+        {
+          "rawY": 0,
+          "x": "Juin",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Juillet",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Août",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Septembre",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Octobre",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Novembre",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Décembre",
+          "y": 0,
+        },
+      ],
+      "id": "Corvidae",
+    },
+    {
+      "data": [
+        {
+          "rawY": 0,
+          "x": "Janvier",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Février",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Mars",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Avril",
+          "y": 0,
+        },
+        {
+          "rawY": 8,
+          "x": "Mai",
+          "y": 2.1972245773362196,
+        },
+        {
+          "rawY": 0,
+          "x": "Juin",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Juillet",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Août",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Septembre",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Octobre",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Novembre",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Décembre",
+          "y": 0,
+        },
+      ],
+      "id": "Turdidae",
+    },
+  ],
+  "selectedGroupe": "Corvidae",
+  "selectedMois": null,
+}
+`;
+
+exports[`golden des props des conteneurs à drill du territoire (AC2) > heatmap, selectedGroupe = Chordés 1`] = `
+{
+  "canDrillDown": true,
+  "comparisonCellValues": {
+    "__map": [
+      [
+        "Passeriformes|Mars",
+        3,
+      ],
+      [
+        "Passeriformes|Mai",
+        1,
+      ],
+    ],
+  },
+  "comparisonTerritoireLabel": "Zone 2",
+  "currentTerritoireLabel": "Zone 1",
+  "drillDim": "ordre",
+  "drillLevelLabel": "ordre",
+  "onSelect": "[fn]",
+  "rows": [
+    {
+      "data": [
+        {
+          "rawY": 0,
+          "x": "Janvier",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Février",
+          "y": 0,
+        },
+        {
+          "rawY": 12,
+          "x": "Mars",
+          "y": 2.5649493574615367,
+        },
+        {
+          "rawY": 0,
+          "x": "Avril",
+          "y": 0,
+        },
+        {
+          "rawY": 10,
+          "x": "Mai",
+          "y": 2.3978952727983707,
+        },
+        {
+          "rawY": 0,
+          "x": "Juin",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Juillet",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Août",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Septembre",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Octobre",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Novembre",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Décembre",
+          "y": 0,
+        },
+      ],
+      "id": "Passeriformes",
+    },
+    {
+      "data": [
+        {
+          "rawY": 0,
+          "x": "Janvier",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Février",
+          "y": 0,
+        },
+        {
+          "rawY": 1,
+          "x": "Mars",
+          "y": 0.6931471805599453,
+        },
+        {
+          "rawY": 0,
+          "x": "Avril",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Mai",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Juin",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Juillet",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Août",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Septembre",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Octobre",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Novembre",
+          "y": 0,
+        },
+        {
+          "rawY": 0,
+          "x": "Décembre",
+          "y": 0,
+        },
+      ],
+      "id": "Accipitriformes",
+    },
+  ],
+  "selectedGroupe": null,
+  "selectedMois": null,
+}
+`;
+
+exports[`golden des props des conteneurs à drill du territoire (AC2) > marimekko, sans filtre 1`] = `
+{
+  "axisBottom": {
+    "legend": "Groupe taxonomique",
+    "legendOffset": 60,
+    "legendPosition": "middle",
+    "tickPadding": 10,
+    "tickSize": 5,
+  },
+  "axisLeft": {
+    "format": "[fn]",
+    "legend": "Proportion par statut UICN",
+    "legendOffset": -50,
+    "legendPosition": "middle",
+    "tickPadding": 5,
+    "tickSize": 5,
+  },
+  "axisRight": null,
+  "axisTop": null,
+  "borderColor": {
+    "from": "color",
+    "modifiers": [
+      [
+        "darker",
+        0.3,
+      ],
+    ],
+  },
+  "borderWidth": 1,
+  "colors": "[fn]",
+  "data": [
+    {
+      "CR": 0,
+      "CR*": 0,
+      "DD": 0,
+      "EN": 0,
+      "EW": 0,
+      "EX": 0,
+      "LC": 1,
+      "NA": 0,
+      "NT": 1,
+      "Non évalué": 0,
+      "RE": 0,
+      "VU": 1,
+      "id": "Chordés",
+      "thickness": 3,
+    },
+    {
+      "CR": 0,
+      "CR*": 0,
+      "DD": 1,
+      "EN": 0,
+      "EW": 0,
+      "EX": 0,
+      "LC": 0,
+      "NA": 0,
+      "NT": 0,
+      "Non évalué": 0,
+      "RE": 0,
+      "VU": 1,
+      "id": "Arthropodes",
+      "thickness": 2,
+    },
+  ],
+  "dimensions": [
+    {
+      "id": "CR",
+      "value": "CR",
+    },
+    {
+      "id": "EN",
+      "value": "EN",
+    },
+    {
+      "id": "VU",
+      "value": "VU",
+    },
+    {
+      "id": "NT",
+      "value": "NT",
+    },
+    {
+      "id": "LC",
+      "value": "LC",
+    },
+    {
+      "id": "DD",
+      "value": "DD",
+    },
+    {
+      "id": "NA",
+      "value": "NA",
+    },
+    {
+      "id": "Non évalué",
+      "value": "Non évalué",
+    },
+  ],
+  "id": "id",
+  "infobulle": {
+    "actions": [
+      "Cliquez pour filtrer par groupe taxonomique et statut LR",
+    ],
+    "color": "#000",
+    "comparison": {
+      "territoireLabel": "Zone 2",
+      "value": 1,
+    },
+    "context": {
+      "key": "Total groupe",
+      "value": "1 (100%)",
+    },
+    "currentTerritoireLabel": "Zone 1",
+    "label": "Chordés : LC",
+    "unit": "espèce(s)",
+    "value": 1,
+  },
+  "isInteractive": true,
+  "layers": [
+    "grid",
+    "axes",
+    "bars",
+    "legends",
+  ],
+  "layout": "vertical",
+  "margin": {
+    "bottom": 80,
+    "left": 60,
+    "right": 20,
+    "top": 10,
+  },
+  "offset": "expand",
+  "onClick": "[fn]",
+  "onMouseEnter": "[fn]",
+  "onMouseLeave": "[fn]",
+  "tooltip": "[fn]",
+  "value": "thickness",
+}
+`;
+
+exports[`golden des props des conteneurs à drill du territoire (AC2) > marimekko, selectedFamille = Corvidae seule 1`] = `
+{
+  "axisBottom": {
+    "legend": "Groupe taxonomique",
+    "legendOffset": 60,
+    "legendPosition": "middle",
+    "tickPadding": 10,
+    "tickSize": 5,
+  },
+  "axisLeft": {
+    "format": "[fn]",
+    "legend": "Proportion par statut UICN",
+    "legendOffset": -50,
+    "legendPosition": "middle",
+    "tickPadding": 5,
+    "tickSize": 5,
+  },
+  "axisRight": null,
+  "axisTop": null,
+  "borderColor": {
+    "from": "color",
+    "modifiers": [
+      [
+        "darker",
+        0.3,
+      ],
+    ],
+  },
+  "borderWidth": 1,
+  "colors": "[fn]",
+  "data": [
+    {
+      "CR": 0,
+      "CR*": 0,
+      "DD": 0,
+      "EN": 0,
+      "EW": 0,
+      "EX": 0,
+      "LC": 1,
+      "NA": 0,
+      "NT": 0,
+      "Non évalué": 0,
+      "RE": 0,
+      "VU": 0,
+      "id": "Chordés",
+      "thickness": 1,
+    },
+  ],
+  "dimensions": [
+    {
+      "id": "CR",
+      "value": "CR",
+    },
+    {
+      "id": "EN",
+      "value": "EN",
+    },
+    {
+      "id": "VU",
+      "value": "VU",
+    },
+    {
+      "id": "NT",
+      "value": "NT",
+    },
+    {
+      "id": "LC",
+      "value": "LC",
+    },
+    {
+      "id": "DD",
+      "value": "DD",
+    },
+    {
+      "id": "NA",
+      "value": "NA",
+    },
+    {
+      "id": "Non évalué",
+      "value": "Non évalué",
+    },
+  ],
+  "id": "id",
+  "infobulle": {
+    "actions": [
+      "Cliquez pour filtrer par groupe taxonomique et statut LR",
+    ],
+    "color": "#000",
+    "comparison": {
+      "territoireLabel": "Zone 2",
+      "value": 1,
+    },
+    "context": {
+      "key": "Total groupe",
+      "value": "1 (100%)",
+    },
+    "currentTerritoireLabel": "Zone 1",
+    "label": "Chordés : LC",
+    "unit": "espèce(s)",
+    "value": 1,
+  },
+  "isInteractive": true,
+  "layers": [
+    "grid",
+    "axes",
+    "bars",
+    "legends",
+  ],
+  "layout": "vertical",
+  "margin": {
+    "bottom": 80,
+    "left": 60,
+    "right": 20,
+    "top": 10,
+  },
+  "offset": "expand",
+  "onClick": "[fn]",
+  "onMouseEnter": "[fn]",
+  "onMouseLeave": "[fn]",
+  "tooltip": "[fn]",
+  "value": "thickness",
+}
+`;
+
+exports[`golden des props des conteneurs à drill du territoire (AC2) > marimekko, selectedGroupe = Chordés 1`] = `
+{
+  "axisBottom": {
+    "legend": "Groupe taxonomique",
+    "legendOffset": 60,
+    "legendPosition": "middle",
+    "tickPadding": 10,
+    "tickSize": 5,
+  },
+  "axisLeft": {
+    "format": "[fn]",
+    "legend": "Proportion par statut UICN",
+    "legendOffset": -50,
+    "legendPosition": "middle",
+    "tickPadding": 5,
+    "tickSize": 5,
+  },
+  "axisRight": null,
+  "axisTop": null,
+  "borderColor": {
+    "from": "color",
+    "modifiers": [
+      [
+        "darker",
+        0.3,
+      ],
+    ],
+  },
+  "borderWidth": 1,
+  "colors": "[fn]",
+  "data": [
+    {
+      "CR": 0,
+      "CR*": 0,
+      "DD": 0,
+      "EN": 0,
+      "EW": 0,
+      "EX": 0,
+      "LC": 1,
+      "NA": 0,
+      "NT": 1,
+      "Non évalué": 0,
+      "RE": 0,
+      "VU": 1,
+      "id": "Oiseaux",
+      "thickness": 3,
+    },
+  ],
+  "dimensions": [
+    {
+      "id": "CR",
+      "value": "CR",
+    },
+    {
+      "id": "EN",
+      "value": "EN",
+    },
+    {
+      "id": "VU",
+      "value": "VU",
+    },
+    {
+      "id": "NT",
+      "value": "NT",
+    },
+    {
+      "id": "LC",
+      "value": "LC",
+    },
+    {
+      "id": "DD",
+      "value": "DD",
+    },
+    {
+      "id": "NA",
+      "value": "NA",
+    },
+    {
+      "id": "Non évalué",
+      "value": "Non évalué",
+    },
+  ],
+  "id": "id",
+  "infobulle": {
+    "actions": [
+      "Cliquez pour filtrer par sous-groupe et statut LR",
+    ],
+    "color": "#000",
+    "comparison": {
+      "territoireLabel": "Zone 2",
+      "value": 1,
+    },
+    "context": {
+      "key": "Total groupe",
+      "value": "1 (100%)",
+    },
+    "currentTerritoireLabel": "Zone 1",
+    "label": "Oiseaux : LC",
+    "unit": "espèce(s)",
+    "value": 1,
+  },
+  "isInteractive": true,
+  "layers": [
+    "grid",
+    "axes",
+    "bars",
+    "legends",
+  ],
+  "layout": "vertical",
+  "margin": {
+    "bottom": 80,
+    "left": 60,
+    "right": 20,
+    "top": 10,
+  },
+  "offset": "expand",
+  "onClick": "[fn]",
+  "onMouseEnter": "[fn]",
+  "onMouseLeave": "[fn]",
+  "tooltip": "[fn]",
+  "value": "thickness",
+}
+`;
+
+exports[`golden des props des conteneurs à drill du territoire (AC2) > obsAnnuelles, sans filtre 1`] = `
+{
+  "activeSelection": {
+    "dim": "annee",
+    "value": null,
+  },
+  "colorField": "groupe",
+  "data": [
+    {
+      "Arthropodes": 4,
+      "Chordés": 20,
+      "year": "2020",
+    },
+    {
+      "Arthropodes": 9,
+      "Chordés": 3,
+      "year": "2021",
+    },
+  ],
+  "keys": [
+    "Arthropodes",
+    "Chordés",
+  ],
+  "legendDim": "groupe",
+  "mirrorLayer": null,
+  "onBarMouseEnter": "[fn]",
+  "onBarMouseLeave": "[fn]",
+  "onSelect": "[fn]",
+  "scaleKey": "ObservationsAnnuellesBar",
+}
+`;
+
+exports[`golden des props des conteneurs à drill du territoire (AC2) > obsAnnuelles, selectedFamille = Corvidae seule 1`] = `
+{
+  "activeSelection": {
+    "dim": "annee",
+    "value": null,
+  },
+  "colorField": "famille",
+  "data": [
+    {
+      "Corvidae": 12,
+      "year": "2020",
+    },
+    {
+      "Corvidae": 2,
+      "year": "2021",
+    },
+  ],
+  "keys": [
+    "Corvidae",
+  ],
+  "legendDim": "famille",
+  "mirrorLayer": null,
+  "onBarMouseEnter": "[fn]",
+  "onBarMouseLeave": "[fn]",
+  "onSelect": "[fn]",
+  "scaleKey": "ObservationsAnnuellesBar",
+}
+`;
+
+exports[`golden des props des conteneurs à drill du territoire (AC2) > obsAnnuelles, selectedGroupe = Chordés 1`] = `
+{
+  "activeSelection": {
+    "dim": "annee",
+    "value": null,
+  },
+  "colorField": "group2",
+  "data": [
+    {
+      "Oiseaux": 20,
+      "year": "2020",
+    },
+    {
+      "Oiseaux": 3,
+      "year": "2021",
+    },
+  ],
+  "keys": [
+    "Oiseaux",
+  ],
+  "legendDim": "group2",
+  "mirrorLayer": null,
+  "onBarMouseEnter": "[fn]",
+  "onBarMouseLeave": "[fn]",
+  "onSelect": "[fn]",
+  "scaleKey": "ObservationsAnnuellesBar",
+}
+`;
+
+exports[`golden des props des conteneurs à drill du territoire (AC2) > pie, sans filtre 1`] = `
+{
+  "activeGroupe": null,
+  "colorKey": "groupe",
+  "data": [
+    {
+      "ancetres": [],
+      "id": "Chordés",
+      "value": 23,
+    },
+    {
+      "ancetres": [],
+      "id": "Arthropodes",
+      "value": 13,
+    },
+  ],
+  "levelLabel": "groupe taxonomique",
+  "onSelect": "[fn]",
+  "selectDim": "groupe",
+}
+`;
+
+exports[`golden des props des conteneurs à drill du territoire (AC2) > pie, selectedFamille = Corvidae seule 1`] = `
+{
+  "activeGroupe": "Corvidae",
+  "colorKey": "famille",
+  "data": [
+    {
+      "ancetres": [
+        {
+          "libelle": "Groupe",
+          "valeur": "Chordés",
+        },
+        {
+          "libelle": "Sous-groupe",
+          "valeur": "Oiseaux",
+        },
+        {
+          "libelle": "Ordre",
+          "valeur": "Passeriformes",
+        },
+      ],
+      "id": "Corvidae",
+      "value": 14,
+    },
+  ],
+  "levelLabel": "famille",
+  "onSelect": "[fn]",
+  "selectDim": "famille",
+}
+`;
+
+exports[`golden des props des conteneurs à drill du territoire (AC2) > pie, selectedGroupe = Chordés 1`] = `
+{
+  "activeGroupe": null,
+  "colorKey": "ordre",
+  "data": [
+    {
+      "ancetres": [
+        {
+          "libelle": "Groupe",
+          "valeur": "Chordés",
+        },
+        {
+          "libelle": "Sous-groupe",
+          "valeur": "Oiseaux",
+        },
+      ],
+      "id": "Passeriformes",
+      "value": 22,
+    },
+    {
+      "ancetres": [
+        {
+          "libelle": "Groupe",
+          "valeur": "Chordés",
+        },
+        {
+          "libelle": "Sous-groupe",
+          "valeur": "Oiseaux",
+        },
+      ],
+      "id": "Accipitriformes",
+      "value": 1,
+    },
+  ],
+  "levelLabel": "ordre",
+  "onSelect": "[fn]",
+  "selectDim": "ordre",
+}
+`;
+
+exports[`golden des props des conteneurs à drill du territoire (AC2) > richesse, sans filtre 1`] = `
+{
+  "activeSelection": {
+    "dim": "annee",
+    "value": null,
+  },
+  "colorField": "groupe",
+  "data": [
+    {
+      "Arthropodes": 1,
+      "Chordés": 2,
+      "year": "2020",
+    },
+    {
+      "Arthropodes": 2,
+      "Chordés": 2,
+      "year": "2021",
+    },
+  ],
+  "keys": [
+    "Arthropodes",
+    "Chordés",
+  ],
+  "legendActiveValue": null,
+  "legendDim": "groupe",
+  "mirrorLayer": null,
+  "onBarMouseEnter": "[fn]",
+  "onBarMouseLeave": "[fn]",
+  "onSelect": "[fn]",
+  "scaleKey": "RichesseAnnuelleBar",
+}
+`;
+
+exports[`golden des props des conteneurs à drill du territoire (AC2) > richesse, selectedFamille = Corvidae seule 1`] = `
+{
+  "activeSelection": {
+    "dim": "annee",
+    "value": null,
+  },
+  "colorField": "famille",
+  "data": [
+    {
+      "Corvidae": 1,
+      "Turdidae": 1,
+      "year": "2020",
+    },
+    {
+      "Corvidae": 1,
+      "Turdidae": 0,
+      "year": "2021",
+    },
+  ],
+  "keys": [
+    "Corvidae",
+    "Turdidae",
+  ],
+  "legendActiveValue": "Corvidae",
+  "legendDim": "famille",
+  "mirrorLayer": null,
+  "onBarMouseEnter": "[fn]",
+  "onBarMouseLeave": "[fn]",
+  "onSelect": "[fn]",
+  "scaleKey": "RichesseAnnuelleBar",
+}
+`;
+
+exports[`golden des props des conteneurs à drill du territoire (AC2) > richesse, selectedGroupe = Chordés 1`] = `
+{
+  "activeSelection": {
+    "dim": "annee",
+    "value": null,
+  },
+  "colorField": "group2",
+  "data": [
+    {
+      "Oiseaux": 2,
+      "year": "2020",
+    },
+    {
+      "Oiseaux": 2,
+      "year": "2021",
+    },
+  ],
+  "keys": [
+    "Oiseaux",
+  ],
+  "legendActiveValue": null,
+  "legendDim": "group2",
+  "mirrorLayer": null,
+  "onBarMouseEnter": "[fn]",
+  "onBarMouseLeave": "[fn]",
+  "onSelect": "[fn]",
+  "scaleKey": "RichesseAnnuelleBar",
+}
+`;
+
+exports[`golden des props des conteneurs à drill du territoire (AC2) > stream, sans filtre 1`] = `
+{
+  "colorKey": "groupe",
+  "comparisonSeriesValues": {
+    "__map": [
+      [
+        "Chordés",
+        {
+          "__map": [
+            [
+              2020,
+              3,
+            ],
+            [
+              2021,
+              1,
+            ],
+          ],
+        },
+      ],
+      [
+        "Arthropodes",
+        {
+          "__map": [
+            [
+              2020,
+              2,
+            ],
+          ],
+        },
+      ],
+    ],
+  },
+  "comparisonTerritoireLabel": "Zone 2",
+  "currentTerritoireLabel": "Zone 1",
+  "data": [
+    {
+      "Arthropodes": 4,
+      "Chordés": 20,
+      "year": "2020",
+    },
+    {
+      "Arthropodes": 9,
+      "Chordés": 3,
+      "year": "2021",
+    },
+  ],
+  "highlightedYears": [],
+  "isSeriesFiltered": "[fn]",
+  "keys": [
+    "Arthropodes",
+    "Chordés",
+  ],
+  "onSelectGroupe": "[fn]",
+  "onSelectYear": "[fn]",
+  "years": [
+    2020,
+    2021,
+  ],
+}
+`;
+
+exports[`golden des props des conteneurs à drill du territoire (AC2) > stream, selectedFamille = Corvidae seule 1`] = `
+{
+  "colorKey": "famille",
+  "comparisonSeriesValues": {
+    "__map": [
+      [
+        "Corvidae",
+        {
+          "__map": [
+            [
+              2020,
+              3,
+            ],
+          ],
+        },
+      ],
+    ],
+  },
+  "comparisonTerritoireLabel": "Zone 2",
+  "currentTerritoireLabel": "Zone 1",
+  "data": [
+    {
+      "Corvidae": 12,
+      "year": "2020",
+    },
+    {
+      "Corvidae": 2,
+      "year": "2021",
+    },
+  ],
+  "highlightedYears": [],
+  "isSeriesFiltered": "[fn]",
+  "keys": [
+    "Corvidae",
+  ],
+  "onSelectGroupe": "[fn]",
+  "onSelectYear": "[fn]",
+  "years": [
+    2020,
+    2021,
+  ],
+}
+`;
+
+exports[`golden des props des conteneurs à drill du territoire (AC2) > stream, selectedGroupe = Chordés 1`] = `
+{
+  "colorKey": "group2",
+  "comparisonSeriesValues": {
+    "__map": [
+      [
+        "Oiseaux",
+        {
+          "__map": [
+            [
+              2020,
+              3,
+            ],
+            [
+              2021,
+              1,
+            ],
+          ],
+        },
+      ],
+    ],
+  },
+  "comparisonTerritoireLabel": "Zone 2",
+  "currentTerritoireLabel": "Zone 1",
+  "data": [
+    {
+      "Oiseaux": 20,
+      "year": "2020",
+    },
+    {
+      "Oiseaux": 3,
+      "year": "2021",
+    },
+  ],
+  "highlightedYears": [],
+  "isSeriesFiltered": "[fn]",
+  "keys": [
+    "Oiseaux",
+  ],
+  "onSelectGroupe": "[fn]",
+  "onSelectYear": "[fn]",
+  "years": [
+    2020,
+    2021,
+  ],
+}
+`;
+
+exports[`golden des props des conteneurs à drill du territoire (AC2) > swarm, sans filtre 1`] = `
+{
+  "activeGroupe": null,
+  "colorKey": "groupe",
+  "comparison": {
+    "comparisonTerritoireLabel": "Zone 2",
+    "currentTerritoireLabel": "Zone 1",
+    "noValueLabel": "Hors périmètre",
+    "valueMap": {
+      "__map": [
+        [
+          "1",
+          3,
+        ],
+        [
+          "4",
+          2,
+        ],
+        [
+          "2",
+          1,
+        ],
+      ],
+    },
+  },
+  "data": [
+    {
+      "groupe": "Arthropodes",
+      "id": "4",
+      "nbObs": 10,
+      "nomValide": "Taxon 4",
+      "nomVern": "Vern 4",
+    },
+    {
+      "groupe": "Chordés",
+      "id": "2",
+      "nbObs": 8,
+      "nomValide": "Taxon 2",
+      "nomVern": "Vern 2",
+    },
+    {
+      "groupe": "Chordés",
+      "id": "1",
+      "nbObs": 7,
+      "nomValide": "Taxon 1",
+      "nomVern": "Vern 1",
+    },
+    {
+      "groupe": "Arthropodes",
+      "id": "5",
+      "nbObs": 3,
+      "nomValide": "Taxon 5",
+      "nomVern": "Vern 5",
+    },
+    {
+      "groupe": "Chordés",
+      "id": "3",
+      "nbObs": 1,
+      "nomValide": "Taxon 3",
+      "nomVern": "Vern 3",
+    },
+  ],
+  "emptyMessage": "Aucune donnée disponible",
+  "emptyPortee": "territoire",
+  "groupFieldLabel": "groupe taxonomique",
+  "onSelect": "[fn]",
+  "selectDim": "groupe",
+}
+`;
+
+exports[`golden des props des conteneurs à drill du territoire (AC2) > swarm, selectedFamille = Corvidae seule 1`] = `
+{
+  "activeGroupe": null,
+  "colorKey": "famille",
+  "comparison": {
+    "comparisonTerritoireLabel": "Zone 2",
+    "currentTerritoireLabel": "Zone 1",
+    "noValueLabel": "Hors périmètre",
+    "valueMap": {
+      "__map": [
+        [
+          "1",
+          3,
+        ],
+      ],
+    },
+  },
+  "data": [
+    {
+      "groupe": "Corvidae",
+      "id": "1",
+      "nbObs": 7,
+      "nomValide": "Taxon 1",
+      "nomVern": "Vern 1",
+    },
+  ],
+  "emptyMessage": "Aucune donnée disponible",
+  "emptyPortee": "territoire",
+  "groupFieldLabel": "famille",
+  "onSelect": "[fn]",
+  "selectDim": "famille",
+}
+`;
+
+exports[`golden des props des conteneurs à drill du territoire (AC2) > swarm, selectedGroupe = Chordés 1`] = `
+{
+  "activeGroupe": null,
+  "colorKey": "group2",
+  "comparison": {
+    "comparisonTerritoireLabel": "Zone 2",
+    "currentTerritoireLabel": "Zone 1",
+    "noValueLabel": "Hors périmètre",
+    "valueMap": {
+      "__map": [
+        [
+          "1",
+          3,
+        ],
+        [
+          "2",
+          1,
+        ],
+      ],
+    },
+  },
+  "data": [
+    {
+      "groupe": "Oiseaux",
+      "id": "2",
+      "nbObs": 8,
+      "nomValide": "Taxon 2",
+      "nomVern": "Vern 2",
+    },
+    {
+      "groupe": "Oiseaux",
+      "id": "1",
+      "nbObs": 7,
+      "nomValide": "Taxon 1",
+      "nomVern": "Vern 1",
+    },
+    {
+      "groupe": "Oiseaux",
+      "id": "3",
+      "nbObs": 1,
+      "nomValide": "Taxon 3",
+      "nomVern": "Vern 3",
+    },
+  ],
+  "emptyMessage": "Aucune donnée disponible",
+  "emptyPortee": "territoire",
+  "groupFieldLabel": "sous-groupe",
+  "onSelect": "[fn]",
+  "selectDim": "group2",
+}
+`;

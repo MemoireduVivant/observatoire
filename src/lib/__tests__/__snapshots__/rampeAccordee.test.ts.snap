@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`rampeAccordee : cas limites (AC2) > thème par défaut : résultat figé > rampe accordée du thème par défaut 1`] = `
+[
+  "#0f7d42",
+  "#899d36",
+  "#846300",
+  "#cf793e",
+  "#a7444a",
+  "#ca6fa3",
+  "#824f9e",
+]
+`;

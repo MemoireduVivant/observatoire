@@ -1,0 +1,51 @@
+# SPDX-FileCopyrightText: 2026 Mathias Broutin (NatureEnLigne)
+# SPDX-License-Identifier: AGPL-3.0-only
+
+# Contexte de construction de l'image Docker des instances (Dockerfile, Coolify ou Nixpacks).
+#
+# Ce qui reste : src, public, scripts (le code importe scripts/data/geo_timescale), patches (le
+# postinstall applique le correctif de `@nivo/tooltip`), package*.json et les configs de la racine.
+# .git reste aussi quand la plateforme le fournit : il ne va que dans l'étape de build, où
+# scripts/write-build-info.mjs en tire la version affichée dans /admin.
+#
+# ⚠️ Nixpacks construit lui aussi par `docker build` sur ce dossier : ce fichier vaut pour une
+# instance encore en Nixpacks, et pour le retour arrière. Ne jamais exclure .nixpacks.
+# Garde : src/lib/__tests__/deploiementDockerfile.test.ts.
+
+# Dépendances et sorties de build locales
+node_modules
+.next
+.next-*
+coverage
+test-results
+test-results-*
+playwright-report
+graphify-out
+*.tsbuildinfo
+build-info.json
+
+# Documents internes et commerciaux, dossiers de la racine en `_` (archives, pilotage) :
+# jamais dans une image
+memoireduvivant
+_*
+docs
+*.md
+!README.md
+
+# Sorties des scripts de mesure : des données de la base, jamais dans une image
+sorties
+
+# Outillage de poste et de CI : tests E2E et fichiers cachés, sauf .git, .nixpacks (voir plus haut)
+# et .nvmrc (la version de Node, que Nixpacks lit)
+e2e
+.*
+!.git
+!.nixpacks
+!.nvmrc
+**/.DS_Store
+
+# Secrets et sauvegardes locales
+.env*
+!.env.example
+admin_config-sauvegarde-*.json
+*.pem

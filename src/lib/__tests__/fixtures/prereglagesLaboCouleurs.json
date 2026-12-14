@@ -1,0 +1,89 @@
+{
+  "_source": "Copie de mdv-atelier/couleurs/palettes.json (labo couleurs du 2026-10-24), les 14 entrées de catégorie 'prereglage' : primaire = milieu de theme.primary_ramp, accent = theme.accent_color. Copiée le 2026-10-27 pour la story backlog-arbre-couleurs-5 ; le dépôt ne dépend pas du dépôt voisin.",
+  "prereglages": [
+    {
+      "id": "01-sapin",
+      "nom": "Sapin",
+      "primaire": "#40916c",
+      "accent": "#9c6418"
+    },
+    {
+      "id": "02-basalte",
+      "nom": "Basalte",
+      "primaire": "#6b6680",
+      "accent": "#b2472a"
+    },
+    {
+      "id": "03-bruyere",
+      "nom": "Bruyère",
+      "primaire": "#8c5fa3",
+      "accent": "#a3306a"
+    },
+    {
+      "id": "04-lac-pavin",
+      "nom": "Lac Pavin",
+      "primaire": "#3f8fad",
+      "accent": "#a8611a"
+    },
+    {
+      "id": "05-lichen",
+      "nom": "Lichen",
+      "primaire": "#7f9132",
+      "accent": "#86600e"
+    },
+    {
+      "id": "06-sable",
+      "nom": "Sable",
+      "primaire": "#b07d3c",
+      "accent": "#8c3b1a"
+    },
+    {
+      "id": "07-myrtille",
+      "nom": "Myrtille",
+      "primaire": "#4a54a0",
+      "accent": "#b02c63"
+    },
+    {
+      "id": "09-glacier",
+      "nom": "Glacier",
+      "primaire": "#2f8aa3",
+      "accent": "#0f6680"
+    },
+    {
+      "id": "10-tourbiere",
+      "nom": "Tourbière",
+      "primaire": "#4f7a6b",
+      "accent": "#86562a"
+    },
+    {
+      "id": "11-terre-cuite",
+      "nom": "Terre cuite",
+      "primaire": "#a8512f",
+      "accent": "#9e4527"
+    },
+    {
+      "id": "13-vision-pour-tous",
+      "nom": "Vision pour tous",
+      "primaire": "#21808a",
+      "accent": "#2b4c85"
+    },
+    {
+      "id": "14-ardoise",
+      "nom": "Ardoise",
+      "primaire": "#616e7c",
+      "accent": "#9a6416"
+    },
+    {
+      "id": "16-estuaire",
+      "nom": "Estuaire",
+      "primaire": "#2a9490",
+      "accent": "#b8501f"
+    },
+    {
+      "id": "20-logo-du-parc",
+      "nom": "Logo du parc",
+      "primaire": "#6b9e7a",
+      "accent": "#8b4513"
+    }
+  ]
+}

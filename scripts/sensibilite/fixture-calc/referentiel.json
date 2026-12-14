@@ -1,0 +1,378 @@
+{
+  "regles": [
+    {
+      "id_sensitivity": 101,
+      "cd_nom": 9001001,
+      "nom_cite": null,
+      "niveau": "2",
+      "sensitivity_duration": 10000,
+      "sensitivity_territory": "Département",
+      "id_territory": null,
+      "date_min": "1900-01-01",
+      "date_max": "1900-03-31",
+      "source": "Référentiel jouet F-calc",
+      "comments": "CAS-01, CAS-02 : sensible de janvier à mars",
+      "meta_create_date": "2026-10-07 00:00:00",
+      "meta_update_date": null
+    },
+    {
+      "id_sensitivity": 102,
+      "cd_nom": 9001002,
+      "nom_cite": null,
+      "niveau": "2",
+      "sensitivity_duration": 10000,
+      "sensitivity_territory": "Département",
+      "id_territory": null,
+      "date_min": "1900-11-01",
+      "date_max": "1900-12-31",
+      "source": "Référentiel jouet F-calc",
+      "comments": "CAS-03 : période de novembre à février scindée au 31 décembre, novembre-décembre",
+      "meta_create_date": "2026-10-07 00:00:00",
+      "meta_update_date": null
+    },
+    {
+      "id_sensitivity": 116,
+      "cd_nom": 9001002,
+      "nom_cite": null,
+      "niveau": "2",
+      "sensitivity_duration": 10000,
+      "sensitivity_territory": "Département",
+      "id_territory": null,
+      "date_min": "1900-01-01",
+      "date_max": "1900-02-28",
+      "source": "Référentiel jouet F-calc",
+      "comments": "CAS-03 : période de novembre à février scindée au 31 décembre, janvier-février",
+      "meta_create_date": "2026-10-07 00:00:00",
+      "meta_update_date": null
+    },
+    {
+      "id_sensitivity": 103,
+      "cd_nom": 9001003,
+      "nom_cite": null,
+      "niveau": "1",
+      "sensitivity_duration": 20,
+      "sensitivity_territory": "Département",
+      "id_territory": null,
+      "date_min": null,
+      "date_max": null,
+      "source": "Référentiel jouet F-calc",
+      "comments": "CAS-04, CAS-05 : sensible 20 ans",
+      "meta_create_date": "2026-10-07 00:00:00",
+      "meta_update_date": null
+    },
+    {
+      "id_sensitivity": 104,
+      "cd_nom": 9001010,
+      "nom_cite": null,
+      "niveau": "3",
+      "sensitivity_duration": 10000,
+      "sensitivity_territory": "Département",
+      "id_territory": null,
+      "date_min": null,
+      "date_max": null,
+      "source": "Référentiel jouet F-calc",
+      "comments": "CAS-06, CAS-07 : règle portée par le genre",
+      "meta_create_date": "2026-10-07 00:00:00",
+      "meta_update_date": null
+    },
+    {
+      "id_sensitivity": 105,
+      "cd_nom": 9001021,
+      "nom_cite": null,
+      "niveau": "1b",
+      "sensitivity_duration": 10000,
+      "sensitivity_territory": "Département",
+      "id_territory": null,
+      "date_min": null,
+      "date_max": null,
+      "source": "Référentiel jouet F-calc",
+      "comments": "CAS-08, CAS-09 : règle portée par un synonyme",
+      "meta_create_date": "2026-10-07 00:00:00",
+      "meta_update_date": null
+    },
+    {
+      "id_sensitivity": 106,
+      "cd_nom": 9001030,
+      "nom_cite": null,
+      "niveau": "2",
+      "sensitivity_duration": 10000,
+      "sensitivity_territory": "Département",
+      "id_territory": null,
+      "date_min": null,
+      "date_max": null,
+      "source": "Référentiel jouet F-calc",
+      "comments": "CAS-10 à CAS-12, CAS-27 : département J1 seul",
+      "meta_create_date": "2026-10-07 00:00:00",
+      "meta_update_date": null
+    },
+    {
+      "id_sensitivity": 107,
+      "cd_nom": 9001040,
+      "nom_cite": null,
+      "niveau": "1",
+      "sensitivity_duration": 10000,
+      "sensitivity_territory": "Département",
+      "id_territory": null,
+      "date_min": null,
+      "date_max": null,
+      "source": "Référentiel jouet F-calc",
+      "comments": "CAS-13 : 1 contre 1b",
+      "meta_create_date": "2026-10-07 00:00:00",
+      "meta_update_date": null
+    },
+    {
+      "id_sensitivity": 108,
+      "cd_nom": 9001040,
+      "nom_cite": null,
+      "niveau": "1b",
+      "sensitivity_duration": 10000,
+      "sensitivity_territory": "Département",
+      "id_territory": null,
+      "date_min": null,
+      "date_max": null,
+      "source": "Référentiel jouet F-calc",
+      "comments": "CAS-13 : 1 contre 1b",
+      "meta_create_date": "2026-10-07 00:00:00",
+      "meta_update_date": null
+    },
+    {
+      "id_sensitivity": 109,
+      "cd_nom": 9001041,
+      "nom_cite": null,
+      "niveau": "1b",
+      "sensitivity_duration": 10000,
+      "sensitivity_territory": "Département",
+      "id_territory": null,
+      "date_min": null,
+      "date_max": null,
+      "source": "Référentiel jouet F-calc",
+      "comments": "CAS-14 : 1b contre 2",
+      "meta_create_date": "2026-10-07 00:00:00",
+      "meta_update_date": null
+    },
+    {
+      "id_sensitivity": 110,
+      "cd_nom": 9001041,
+      "nom_cite": null,
+      "niveau": "2",
+      "sensitivity_duration": 10000,
+      "sensitivity_territory": "Département",
+      "id_territory": null,
+      "date_min": null,
+      "date_max": null,
+      "source": "Référentiel jouet F-calc",
+      "comments": "CAS-14 : 1b contre 2",
+      "meta_create_date": "2026-10-07 00:00:00",
+      "meta_update_date": null
+    },
+    {
+      "id_sensitivity": 111,
+      "cd_nom": 9001050,
+      "nom_cite": null,
+      "niveau": "2",
+      "sensitivity_duration": 10000,
+      "sensitivity_territory": "Département",
+      "id_territory": null,
+      "date_min": null,
+      "date_max": null,
+      "source": "Référentiel jouet F-calc",
+      "comments": "CAS-15 à CAS-18, CAS-26 : critère statut biologique",
+      "meta_create_date": "2026-10-07 00:00:00",
+      "meta_update_date": null
+    },
+    {
+      "id_sensitivity": 112,
+      "cd_nom": 9001060,
+      "nom_cite": null,
+      "niveau": "2",
+      "sensitivity_duration": 10000,
+      "sensitivity_territory": "Département",
+      "id_territory": null,
+      "date_min": null,
+      "date_max": null,
+      "source": "Référentiel jouet F-calc",
+      "comments": "CAS-19 à CAS-21 : critère méthode d’observation",
+      "meta_create_date": "2026-10-07 00:00:00",
+      "meta_update_date": null
+    },
+    {
+      "id_sensitivity": 113,
+      "cd_nom": 9001070,
+      "nom_cite": null,
+      "niveau": "1",
+      "sensitivity_duration": 10000,
+      "sensitivity_territory": "Département",
+      "id_territory": null,
+      "date_min": null,
+      "date_max": null,
+      "source": "Référentiel jouet F-calc",
+      "comments": "CAS-22 : critère comportement",
+      "meta_create_date": "2026-10-07 00:00:00",
+      "meta_update_date": null
+    },
+    {
+      "id_sensitivity": 114,
+      "cd_nom": 9001080,
+      "nom_cite": null,
+      "niveau": "1",
+      "sensitivity_duration": 10000,
+      "sensitivity_territory": "Département",
+      "id_territory": null,
+      "date_min": null,
+      "date_max": null,
+      "source": "Référentiel jouet F-calc",
+      "comments": "CAS-23 : règle sans critère",
+      "meta_create_date": "2026-10-07 00:00:00",
+      "meta_update_date": null
+    },
+    {
+      "id_sensitivity": 115,
+      "cd_nom": 9001080,
+      "nom_cite": null,
+      "niveau": "3",
+      "sensitivity_duration": 10000,
+      "sensitivity_territory": "Département",
+      "id_territory": null,
+      "date_min": null,
+      "date_max": null,
+      "source": "Référentiel jouet F-calc",
+      "comments": "CAS-23 : règle à critère méthode",
+      "meta_create_date": "2026-10-07 00:00:00",
+      "meta_update_date": null
+    }
+  ],
+  "zones": [
+    {
+      "id_sensitivity": 101,
+      "type_code": "DEP",
+      "area_code": "J1"
+    },
+    {
+      "id_sensitivity": 102,
+      "type_code": "DEP",
+      "area_code": "J1"
+    },
+    {
+      "id_sensitivity": 116,
+      "type_code": "DEP",
+      "area_code": "J1"
+    },
+    {
+      "id_sensitivity": 103,
+      "type_code": "DEP",
+      "area_code": "J1"
+    },
+    {
+      "id_sensitivity": 104,
+      "type_code": "DEP",
+      "area_code": "J1"
+    },
+    {
+      "id_sensitivity": 105,
+      "type_code": "DEP",
+      "area_code": "J1"
+    },
+    {
+      "id_sensitivity": 106,
+      "type_code": "DEP",
+      "area_code": "J1"
+    },
+    {
+      "id_sensitivity": 107,
+      "type_code": "DEP",
+      "area_code": "J1"
+    },
+    {
+      "id_sensitivity": 108,
+      "type_code": "DEP",
+      "area_code": "J1"
+    },
+    {
+      "id_sensitivity": 109,
+      "type_code": "DEP",
+      "area_code": "J1"
+    },
+    {
+      "id_sensitivity": 110,
+      "type_code": "DEP",
+      "area_code": "J1"
+    },
+    {
+      "id_sensitivity": 111,
+      "type_code": "DEP",
+      "area_code": "J1"
+    },
+    {
+      "id_sensitivity": 112,
+      "type_code": "DEP",
+      "area_code": "J1"
+    },
+    {
+      "id_sensitivity": 113,
+      "type_code": "DEP",
+      "area_code": "J1"
+    },
+    {
+      "id_sensitivity": 114,
+      "type_code": "DEP",
+      "area_code": "J1"
+    },
+    {
+      "id_sensitivity": 115,
+      "type_code": "DEP",
+      "area_code": "J1"
+    }
+  ],
+  "criteres": [
+    {
+      "id_sensitivity": 111,
+      "type": "STATUT_BIO",
+      "cd_nomenclature": "4"
+    },
+    {
+      "id_sensitivity": 111,
+      "type": "STATUT_BIO",
+      "cd_nomenclature": "0"
+    },
+    {
+      "id_sensitivity": 111,
+      "type": "STATUT_BIO",
+      "cd_nomenclature": "1"
+    },
+    {
+      "id_sensitivity": 112,
+      "type": "METH_OBS",
+      "cd_nomenclature": "0"
+    },
+    {
+      "id_sensitivity": 112,
+      "type": "METH_OBS",
+      "cd_nomenclature": "8"
+    },
+    {
+      "id_sensitivity": 112,
+      "type": "METH_OBS",
+      "cd_nomenclature": "21"
+    },
+    {
+      "id_sensitivity": 113,
+      "type": "OCC_COMPORTEMENT",
+      "cd_nomenclature": "9"
+    },
+    {
+      "id_sensitivity": 115,
+      "type": "METH_OBS",
+      "cd_nomenclature": "8"
+    }
+  ],
+  "typesZone": [
+    {
+      "niveau": "1",
+      "type_code": "COM"
+    },
+    {
+      "niveau": "3",
+      "type_code": "DEP"
+    }
+  ]
+}

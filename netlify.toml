@@ -1,0 +1,72 @@
+# SPDX-FileCopyrightText: 2026 Mathias Broutin (NatureEnLigne)
+# SPDX-License-Identifier: AGPL-3.0-only
+
+[build]
+  command = "npm run build:prod"
+  publish = ".next"
+
+# Variables NON-sensibles à exclure du secret scanner Netlify.
+# - NEXT_PUBLIC_BASE_URL : URL publique inlinée au build par Next.js (préfixe NEXT_PUBLIC_*
+#   signifie explicitement "exposé au client browser") — apparaît légitimement partout dans
+#   le build output, le code source qui forme des URLs absolues et les runbooks docs.
+# - NEXT_PUBLIC_MAPTILER_KEY : clé publishable MapTiler — inlinée au build dans le bundle
+#   JS client par design (sinon les requêtes tiles ne peuvent pas s'authentifier côté
+#   browser). Sécurité : restriction de domaine configurée dans MapTiler dashboard
+#   (Allowed origins) — sans ça, la clé peut être réutilisée par n'importe qui depuis
+#   le bundle JS public.
+# - DB_PORT : numéro de port PostgreSQL (5432/5433) — pas un secret + faux positifs massifs
+#   sur des CSV de données et des binaires de fonts/libs (ttf, .so, caniuse-lite).
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_BASE_URL,NEXT_PUBLIC_MAPTILER_KEY,DB_PORT"
+
+  # Chemins exclus du secret scanner Netlify (PAS des clés : on continue de scanner
+  # DB_HOST, DB_PASSWORD, AUTH_SECRET… partout ailleurs, dont le build output livré).
+  # `_*/**` (dossiers de la racine en `_`, archives et pilotage), `docs/**`,
+  # `memoireduvivant/**`, `scripts/**` : notes, documentation et scripts d'exploitation,
+  # JAMAIS servis au client. Ils citent des exemples de connexion (`psql -h <host>`) qui font
+  # matcher la valeur de DB_HOST au scan : faux blocage du déploiement.
+  #   ⚠️ Cette exclusion n'autorise pas à y écrire des valeurs : hôtes, rôles et mots de
+  #   passe s'y écrivent en variables (`$DB_HOST`, `$DB_USER`…), valeurs dans `.env.local`
+  #   (cf. `.env.example`).
+  # Le filet qui compte (fuite d'un secret DANS le code livré : `src/`, `public/`, `.next`)
+  # reste actif.
+  SECRETS_SCAN_OMIT_PATHS = "_*/**,docs/**,memoireduvivant/**,scripts/**"
+
+# Variables d'environnement requises en prod — à configurer dans l'interface Netlify
+# (Site settings → Environment variables). Ne pas committer de valeur ici :
+# elle dépend de l'instance déployée (une par tenant).
+#
+# ⚠️ Les variables NEXT_PUBLIC_* sont inlinées au build par Next.js : un changement
+# nécessite un nouveau deploy (Trigger build) pour prendre effet, pas un simple
+# update via l'UI Netlify.
+#
+# [build.environment]
+#   NEXT_PUBLIC_BASE_URL = "https://observatoire.example.org"  # URL publique — utilisée par QR codes, partages, ExportFooter
+#   NEXT_PUBLIC_MAPTILER_KEY = "..."                  # Clé MapTiler (fond de plan)
+#   DB_HOST = "..."                                   # Host PostgreSQL GeoNature
+#   DB_PORT = "5432"                                  # Port PostgreSQL (défaut 5432, parfois 5433)
+#   DB_NAME = "geonature2db"
+#   DB_USER = "..."
+#   DB_PASSWORD = "..."
+#   AUTH_SECRET = "..."                               # NextAuth.js v5 — npx auth secret
+#   ADMIN_INITIAL_PASSWORD = "..."                    # Premier login admin uniquement
+#   OPERATOR_PASSWORD_HASH = "..."                    # Hash bcrypt opérateur (login support/debug Mémoire du Vivant)
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# Headers de sécurité
+# ⛔ Aucun `frame-ancestors` ici : il est posé sur /embed/* par le middleware, selon
+# `admin_config['embed_config']` (story backlog-embed-sites-autorises). L'ancien
+# `frame-ancestors *` sur /* neutralisait X-Frame-Options: DENY sur tout le site.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

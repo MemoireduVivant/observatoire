@@ -1,0 +1,94 @@
+# SPDX-FileCopyrightText: 2026 Mathias Broutin (NatureEnLigne)
+# SPDX-License-Identifier: AGPL-3.0-only
+
+name: Invariants et vérifications (ancres, dérive, typage, tests, couverture, concordance)
+
+# ┌──────────────────────────────────────────────────────────────────────────┐
+# │  CE QUE LE VERT NE PROUVE PAS                                            │
+# └──────────────────────────────────────────────────────────────────────────┘
+# Les ancres `@invariant:ID` résolvent vers du CODE VIVANT et chaque ligne du registre
+# (docs/invariants/README.md) a un home existant. C'EST TOUT pour les invariants : ce
+# job ne lit pas le sens des énoncés, et un registre vert peut contenir un énoncé faux.
+#
+# Blocage scindé, en étapes séparées pour que le régime se lise dans l'interface :
+#   - check-anchors.ts   : ancre cassée, référence morte, home absent. Aucune valve.
+#   - check-doc-drift.ts : fichier ancré touché sans sa ligne de registre. Valve
+#                          `@invariant-unchanged:ID` dans l'enregistrement ou la proposition.
+# Puis le typage du produit, le style, les tests avec la couverture (une seule passe, seuils
+# de vitest.config.ts), et l'anneau 1 de la concordance.
+#
+# Lecture seule : ce flux n'écrit rien dans le dépôt et ne lit aucun secret. Pas de filtre
+# de chemins : il vérifie la dérive DOCUMENTAIRE, la documentation est son objet.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: invariants-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  invariants:
+    name: Les ancres résolvent vers du code vivant, et le produit est vert
+    runs-on: ubuntu-latest
+    # Plafond anti-blocage, pas un budget : sur l'exécuteur d'un dépôt privé (deux processeurs), la
+    # suite complète avec la couverture prend environ trente-deux minutes, le travail trente-quatre.
+    timeout-minutes: 50
+
+    steps:
+      # Historique complet : sans lui, `git diff <base>...HEAD` de la dérive n'a pas de base
+      # et le gardien tomberait en mode dégradé à chaque run.
+      - name: Checkout (historique complet, requis par le diff)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node (from .nvmrc)
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install dependencies
+        id: installation
+        run: npm ci
+
+      - name: 'Gardien HARD : ancres et références (aucune valve)'
+        run: npx tsx scripts/check-anchors.ts
+
+      - name: 'Gardien LIBÉRABLE : dérive documentaire (valve nommant l''ID)'
+        run: npx tsx scripts/check-doc-drift.ts
+
+      # Les étapes suivantes tournent même après un rouge des gardiens, jamais sans dépendances
+      # installées (un `npm ci` en échec ne doit pas rougir quatre étapes de plus).
+      # Le produit est à 0 erreur de type : ce step verrouille un acquis, il rougit le jour
+      # où une erreur entre dans le code servi.
+      - name: 'Typage du produit : 0 erreur, bloquant'
+        if: ${{ !cancelled() && steps.installation.outcome == 'success' }}
+        run: npm run typecheck
+
+      - name: 'Style du code (eslint sur src/, 0 avertissement)'
+        if: ${{ !cancelled() && steps.installation.outcome == 'success' }}
+        run: npm run lint:style
+
+      # Les ancres-tests du registre sont la morsure du dispositif : un registre dont les
+      # preuves ne tournent jamais est décoratif. La couverture tient ses seuils dans la même
+      # passe, sans relancer la suite.
+      - name: 'Tests et couverture (seuils de vitest.config.ts)'
+        if: ${{ !cancelled() && steps.installation.outcome == 'success' }}
+        run: npm run test:coverage
+
+      # Toute route de `src/app/api/**` qui sert un chiffre a une paire de concordance
+      # (`scripts/concordance/paires/`), une valve `concordance-exempt: <raison>` sur son
+      # handler, ou une entrée de `scripts/concordance/routesNonCouvertes.ts`. Garde statique,
+      # sans base. ⛔ Son vert ne dit pas que les compteurs concordent : seulement que, pour
+      # chaque route, quelqu'un s'est prononcé. La justesse est l'affaire de la sonde
+      # (`npm run concordance`), qui a besoin d'une base et ne tourne pas en CI.
+      - name: 'Concordance, anneau 1 : tout chiffre servi a un contradicteur déclaré (bloquant)'
+        if: ${{ !cancelled() && steps.installation.outcome == 'success' }}
+        run: npx vitest run src/lib/__tests__/concordanceCablage.test.ts

@@ -1,0 +1,48 @@
+{
+  "_lisez_moi": "Attendus des cas propres à la fixture mdv (story backlog-sensibilite-8), ÉCRITS À LA MAIN depuis depuis_fdiff.sql et import_tardif.sql, jamais générés en exécutant la couche. Même format que attendus.json. Le harnais les fusionne avec les attendus F-diff des cas repris (08, 19, 20, 21, 22). sources_non_declarees : clés attendues du résumé de la construction, en nom de source (le harnais traduit par le registre) ; non_inscrite pour une source absente du registre.",
+  "version": 1,
+  "cas_repris": ["CAS-08", "CAS-19", "CAS-20", "CAS-21", "CAS-22"],
+  "zones_hors_territoire": {
+    "_pourquoi": "Dilution bornée au territoire de la source (2026-10-12) : une zone hors grille sans aucun rattachement dans la source ne reçoit pas de dilution. La projection mdv ne garde que huit observations ; aucune n'est rattachée à la ZNIEFF J-ZN-1, qui sort donc des zones de CAS-08. Écrit à la main.",
+    "CAS-08": ["ZNIEFF1:J-ZN-1"]
+  },
+  "sources_non_declarees": { "fixture-15": 1, "non_inscrite": 1 },
+  "observations": [
+    {
+      "cas": "MDV-01",
+      "id_synthese": 101,
+      "cd_ref": 9000001,
+      "grain": "non_diffuse",
+      "unite": null,
+      "comptee": false,
+      "origine": "non_declaree",
+      "escalade": false,
+      "motif": "source importée après le dernier passage de l'adaptateur : absente du registre, id_source NULL, donc aucune déclaration",
+      "zones": []
+    },
+    {
+      "cas": "MDV-02",
+      "id_synthese": 102,
+      "cd_ref": 9000001,
+      "grain": "non_diffuse",
+      "unite": null,
+      "comptee": false,
+      "origine": "code_inconnu",
+      "escalade": false,
+      "motif": "is_sensitive vrai sur une source déclarée publique_deja_diffusable : un indicateur de sensibilité sans code ne diffuse jamais",
+      "zones": []
+    },
+    {
+      "cas": "MDV-03",
+      "id_synthese": 103,
+      "cd_ref": 9000001,
+      "grain": "non_diffuse",
+      "unite": null,
+      "comptee": false,
+      "origine": "defaut",
+      "escalade": false,
+      "motif": "source déclarée niveau_calcule sur mdv : pas d'identifiant SINP, donc aucun niveau calculé à lire",
+      "zones": []
+    }
+  ]
+}

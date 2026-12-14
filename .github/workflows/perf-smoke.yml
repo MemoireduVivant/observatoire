@@ -1,0 +1,73 @@
+# SPDX-FileCopyrightText: 2026 Mathias Broutin (NatureEnLigne)
+# SPDX-License-Identifier: AGPL-3.0-only
+
+name: Perf harness (smoke, wiring, PAS la perf)
+
+# ┌──────────────────────────────────────────────────────────────────────────┐
+# │  CE QUE CE JOB TESTE, ET CE QU'IL NE TESTE PAS                           │
+# └──────────────────────────────────────────────────────────────────────────┘
+# Il vérifie que l'INSTRUMENT DE MESURE n'est pas cassé : chaque route cible du
+# harnais résout vers un `route.ts` existant, le wiring est intact, la sortie est
+# bien formée. C'EST TOUT. Il ne mesure AUCUN temps.
+#
+# La CI n'a PAS accès à une base GeoNature : un test perf contre des données réelles y est
+# impossible PAR CONSTRUCTION. D'où le découpage :
+#   - ici, en CI : `--smoke`, sans base, déterministe, quelques secondes ;
+#   - à la main, contre la base : le verdict chiffré (`npm run perf:fiches`).
+#
+# Le vrai risque d'un outil « à la demande » n'est pas d'être inutile : c'est de
+# POURRIR EN SILENCE (route renommée, helper déplacé, import cassé). Ce job est le filet.
+#
+# Lecture seule : ce flux n'écrit rien dans le dépôt et ne lit aucun secret.
+# `paths-ignore` sur `push` UNIQUEMENT : une poussée qui ne touche que la documentation ne
+# relance pas l'instrument. Le filtre porte sur les CHEMINS, jamais sur les branches (une
+# liste de branches se périme en silence), et ne saute le run que si TOUS les fichiers du
+# push sont ignorés. ⛔ Pas de filtre sur `pull_request` : une proposition est une demande
+# explicite de validation, un check manquant y est pire qu'un check inutile.
+on:
+  push:
+    paths-ignore:
+      - '_*/**'
+      - 'docs/**'
+      - '**.md'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Un push qui en écrase un autre annule le run précédent : un run annulé ne perd aucune
+# donnée, il ne fait que re-tester un code déjà remplacé.
+# ⚠️ La clé porte le NUMÉRO DE PR quand il y en a un, pas `github.ref` : une branche munie
+# d'une PR déclenche DEUX événements dont les `github.ref` DIFFÈRENT, et les grouper sur
+# `github.ref` laisse les deux runs coexister.
+concurrency:
+  group: perf-smoke-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  perf-smoke:
+    name: L'instrument de mesure perf n'est pas cassé
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node (from .nvmrc)
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Test unitaire du noyau pur (médiane, ratios, refus, résolution route) — sans DB.
+      - name: 'Noyau pur du harnais (tests unitaires)'
+        run: npx vitest run scripts/perf/__tests__/relativeCore.test.ts
+
+      # Smoke : les routes résolvent, le wiring est intact. Aucune assertion de temps.
+      - name: 'Smoke — wiring des routes cibles (sans DB, sans serveur)'
+        run: npm run perf:fiches -- --smoke

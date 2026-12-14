@@ -1,0 +1,131 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`FilterBarHeaderCluster — atome header partagé > forme TERRITOIRE — snapshot (pas de type bouton, conteneur shrink-0) 1`] = `
+<div
+  class="flex items-center gap-2 shrink-0"
+>
+  <svg
+    aria-hidden="true"
+    class="lucide lucide-search"
+    fill="none"
+    height="20"
+    stroke="var(--color-accent)"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="2"
+    viewBox="0 0 24 24"
+    width="20"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="m21 21-4.34-4.34"
+    />
+    <circle
+      cx="11"
+      cy="11"
+      r="8"
+    />
+  </svg>
+  <span
+    class="text-xl font-bold text-gradient"
+  >
+    Filtres
+  </span>
+  <button
+    aria-controls="filterbar-collapsible"
+    aria-expanded="true"
+    aria-label="Replier les filtres"
+    class="shrink-0 flex items-center justify-center w-6 h-6 rounded-md border border-field-border/50 input-search-bg"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-chevron-down transition-transform duration-200 rotate-180"
+      fill="none"
+      height="14"
+      stroke="var(--color-accent-ink-site)"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2.5"
+      viewBox="0 0 24 24"
+      width="14"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="m6 9 6 6 6-6"
+      />
+    </svg>
+  </button>
+</div>
+`;
+
+exports[`FilterBarShell — cadre empilé fiche > snapshot (.modern-card + cluster + région collapsible reliée) 1`] = `
+<div
+  class="modern-card z-filters shadow-xl fade-in-up"
+  data-testid="zone"
+>
+  <div
+    class="flex items-center gap-2"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-search"
+      fill="none"
+      height="20"
+      stroke="var(--color-accent)"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="20"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="m21 21-4.34-4.34"
+      />
+      <circle
+        cx="11"
+        cy="11"
+        r="8"
+      />
+    </svg>
+    <span
+      class="text-xl font-bold text-gradient"
+    >
+      Filtres
+    </span>
+    <button
+      aria-controls="fiche-filtres-collapsible"
+      aria-expanded="true"
+      aria-label="Replier filtres"
+      class="shrink-0 flex items-center justify-center w-6 h-6 rounded-md border border-field-border/50 input-search-bg"
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="lucide lucide-chevron-down transition-transform duration-200 rotate-180"
+        fill="none"
+        height="14"
+        stroke="var(--color-accent-ink-site)"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2.5"
+        viewBox="0 0 24 24"
+        width="14"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="m6 9 6 6 6-6"
+        />
+      </svg>
+    </button>
+  </div>
+  <div
+    class="mt-4"
+    id="fiche-filtres-collapsible"
+  >
+    <p>
+      contenu
+    </p>
+  </div>
+</div>
+`;

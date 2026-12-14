@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Mathias Broutin (NatureEnLigne)
+# SPDX-License-Identifier: AGPL-3.0-only
+
+# Refuse tout commit où .env.example contient une valeur réelle pour une
+# variable sensible. Les vraies valeurs vivent dans .env.local (gitignored).
+# Activé via `git config core.hooksPath scripts/git-hooks` (auto via postinstall).
+# Bypass exceptionnel : git commit --no-verify (déconseillé — préférez nettoyer).
+
+set -e
+
+STAGED=$(git diff --cached --name-only --diff-filter=ACM | grep -E '^\.env\.example$' || true)
+if [ -z "$STAGED" ]; then
+  exit 0
+fi
+
+# Variables sensibles qui doivent toujours rester vides ou commentées dans .env.example.
+# Les autres (DB_PORT, DB_NAME, DB_SCHEMA, USE_GEOM_SIMPLIFIED, NEXT_PUBLIC_BASE_URL,
+# HEALTH_EXPECTED_VMS) peuvent contenir des valeurs par défaut documentaires.
+SENSITIVE_KEYS=(
+  DB_HOST
+  DB_USER
+  DB_PASSWORD
+  AUTH_SECRET
+  ADMIN_INITIAL_PASSWORD
+  OPERATOR_PASSWORD_HASH
+  NEXT_PUBLIC_MAPTILER_KEY
+)
+
+CONTENT=$(git show :.env.example)
+VIOLATIONS=()
+for key in "${SENSITIVE_KEYS[@]}"; do
+  # Ligne non commentée, KEY=<au moins un caractère non vide>
+  match=$(echo "$CONTENT" | grep -E "^[[:space:]]*${key}=[^[:space:]]+" || true)
+  if [ -n "$match" ]; then
+    VIOLATIONS+=("$match")
+  fi
+done
+
+if [ ${#VIOLATIONS[@]} -gt 0 ]; then
+  echo ""
+  echo "✗ pre-commit : .env.example contient des valeurs réelles pour des clés sensibles."
+  echo ""
+  for v in "${VIOLATIONS[@]}"; do
+    echo "    $v"
+  done
+  echo ""
+  echo "  → Les vraies valeurs vont dans .env.local (gitignored)."
+  echo "  → Voir scripts/git-hooks/pre-commit pour la liste des clés surveillées."
+  echo ""
+  exit 1
+fi
+
+exit 0

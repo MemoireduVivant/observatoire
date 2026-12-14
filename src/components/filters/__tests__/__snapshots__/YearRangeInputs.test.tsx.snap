@@ -1,0 +1,71 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`YearRangeInputs — forme FICHE (withLabels, w-32, inputMode) > snapshot byte-identique (labels visibles, ids, placeholders bornes réelles) 1`] = `
+<div
+  class="flex gap-3"
+>
+  <div
+    class="flex flex-col gap-1"
+  >
+    <label
+      class="text-xs font-semibold uppercase tracking-wide text-gray-400"
+      for="fiche-annee-min"
+    >
+      Depuis l'année
+    </label>
+    <input
+      class="rounded-xl border border-field-border/50 px-3 py-2 text-sm font-medium w-32 shrink-0 input-search-bg input-commune"
+      id="fiche-annee-min"
+      inputmode="numeric"
+      max="2024"
+      min="1990"
+      placeholder="1990"
+      type="number"
+      value="2015"
+    />
+  </div>
+  <div
+    class="flex flex-col gap-1"
+  >
+    <label
+      class="text-xs font-semibold uppercase tracking-wide text-gray-400"
+      for="fiche-annee-max"
+    >
+      Jusque l'année
+    </label>
+    <input
+      class="rounded-xl border border-field-border/50 px-3 py-2 text-sm font-medium w-32 shrink-0 input-search-bg input-commune"
+      id="fiche-annee-max"
+      inputmode="numeric"
+      max="2024"
+      min="1990"
+      placeholder="2024"
+      type="number"
+      value=""
+    />
+  </div>
+</div>
+`;
+
+exports[`YearRangeInputs — forme TERRITOIRE (sans label, w-40) > snapshot byte-identique (wrapper contents, placeholders texte, min/max string) 1`] = `
+<div
+  class="contents"
+>
+  <input
+    class="rounded-xl border border-field-border/50 px-3 py-2 text-sm font-medium w-40 shrink-0 input-search-bg input-commune"
+    max="2030"
+    min="1900"
+    placeholder="Depuis l'année"
+    type="number"
+    value="2000"
+  />
+  <input
+    class="rounded-xl border border-field-border/50 px-3 py-2 text-sm font-medium w-40 shrink-0 input-search-bg input-commune"
+    max="2030"
+    min="1900"
+    placeholder="Jusque l'année"
+    type="number"
+    value=""
+  />
+</div>
+`;

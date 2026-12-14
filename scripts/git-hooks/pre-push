@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Mathias Broutin (NatureEnLigne)
+# SPDX-License-Identifier: AGPL-3.0-only
+
+# Refuse tout push dont les ancres d'invariants ne résolvent pas (story 22-6, Dev Notes §4).
+#
+# Pourquoi LOCAL et pas GitHub : `main` n'est pas protégeable (dépôt privé sans GitHub Pro),
+# donc le hard block de `check-anchors` y est CONSULTATIF. Il n'y a pas de contributeur à
+# discipliner : l'envoi part de la ligne de commande, pas de l'UI.
+# Le point d'application efficace est donc ici. GitHub garde son rôle honnête : détection
+# ASYNCHRONE, pas verrou. Zéro euro, technologie ennuyeuse.
+#
+# Activé via `git config core.hooksPath scripts/git-hooks` (auto au postinstall — même
+# mécanisme que scripts/git-hooks/pre-commit, aucun installeur supplémentaire).
+# Bypass exceptionnel : git push --no-verify (déconseillé — préférez réparer l'ancre).
+
+set -e
+
+if ! npx tsx scripts/check-anchors.ts; then
+  echo ""
+  echo "✗ pre-push : ancres d'invariants non résolues (hard block, aucune valve)."
+  echo "  → Réparer l'ancre ou la ligne de registre (docs/invariants/README.md)."
+  exit 1
+fi
+
+exit 0

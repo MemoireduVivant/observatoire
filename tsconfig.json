@@ -1,0 +1,63 @@
+{
+  "compilerOptions": {
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    // Aucun `baseUrl` : TypeScript 6.0 le déprécie (erreur TS5101) et 7.0 l'ignore (notes de
+    // version de TypeScript 6.0). Les `paths` ci-dessous se résolvent depuis le dossier de ce fichier.
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ],
+      "@/components/*": [
+        "./src/components/*"
+      ],
+      "@/utils/*": [
+        "./src/utils/*"
+      ]
+    },
+    // `types` explicite : depuis TypeScript 6.0, son défaut est `[]` et plus aucun paquet de
+    // `node_modules/@types` n'est chargé d'office (notes de version de TypeScript 6.0). `node`
+    // porte `process` et `Buffer`, `geojson` l'espace `GeoJSON` que le code nomme. Un paquet de
+    // types qui pose des globales s'ajoute ici.
+    "types": [
+      "node",
+      "geojson"
+    ],
+    "target": "ES2022"
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next-halo/types/**/*.ts",
+    ".next-bas/types/**/*.ts",
+    ".next-preview/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "vitest.config.ts",
+    "playwright.config.ts",
+    "e2e",
+    "_*"
+  ]
+}

@@ -1,0 +1,32 @@
+// Typage du PRODUIT SEUL — story `backlog-exposition-partage-public`, AC0.
+//
+// Pourquoi un second tsconfig plutôt qu'un flag : `tsconfig.json` (celui que Next consomme) a un
+// `include` en `**/*.ts` qui embarque les `__tests__`. Mesuré le 2026-08-07 :
+// `tsc --noEmit` sur cette config rend **400 erreurs, 400/400 dans les fichiers de tests, 0 dans le
+// code applicatif**. Les deux populations n'ont donc pas le même régime CI :
+//
+//   · `npm run typecheck`       → CETTE config (produit seul). Compte attendu : **0**. Peut donc
+//                                 être bloquant sans arrêter personne — c'est l'acquis à verrouiller.
+//   · `npm run typecheck:tests` → `tsconfig.json` (produit + tests). Compte au 2026-08-07 : **400**.
+//                                 Régime CLIQUET (`continue-on-error`), jamais mur : bloquer sur 400
+//                                 apprendrait à ignorer le rouge. Sa résorption est la story
+//                                 `backlog-typage-tests-cliquet` (populations A → C → B).
+//
+// ⚠️ Ne PAS ajouter d'exclusion « pour faire baisser le chiffre ». La seule exclusion légitime ici
+// est la frontière produit/tests ; toute autre transformerait la mesure en décor.
+// Les dossiers de la racine en `_` (archives, pilotage) sont hors produit : leurs sondes et leurs
+// tests de reproduction visent un état passé du code.
+{
+  "extends": "./tsconfig.json",
+  "exclude": [
+    "node_modules",
+    "vitest.config.ts",
+    "playwright.config.ts",
+    "playwright.garde-mode.config.ts",
+    "playwright.beta-on.config.ts",
+    "e2e",
+    "_*",
+    "**/__tests__/**",
+    "src/test/**"
+  ]
+}

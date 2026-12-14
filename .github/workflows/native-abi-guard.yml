@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: 2026 Mathias Broutin (NatureEnLigne)
+# SPDX-License-Identifier: AGPL-3.0-only
+
+name: Native ABI guard (better-sqlite3)
+
+# L'export GeoPackage (routes /api/*/gpkg) s'appuie sur `better-sqlite3`, module natif dont le
+# paquet livre un binaire Node-API par plateforme (`prebuilds/`). Un binaire qui ne charge pas
+# casse l'export au premier `new Database()`, sans qu'aucun test métier ne le voie. Ce job
+# installe sous le Node de `.nvmrc` et ouvre une base `:memory:` : il prouve le binaire Linux
+# sur le système du runner, pas sur celui du conteneur d'une instance (glibc), que seuls
+# `/api/health` (`native_gpkg`) et un export réel prouvent. Le nom date du binaire lié à l'ABI de Node.
+
+# Lecture seule : ce flux n'écrit rien dans le dépôt et ne lit aucun secret.
+# `paths-ignore` et `concurrency` économisent le temps de CI.
+# ⛔ Ce job dépend de `package.json`, `package-lock.json` et `.nvmrc`, jamais d'un `.md`.
+on:
+  push:
+    paths-ignore:
+      - '_*/**'
+      - 'docs/**'
+      - '**.md'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-abi-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native-abi:
+    name: better-sqlite3 charge sous le Node ancré (.nvmrc)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # `node-version-file: .nvmrc` lie le Node de CI à l'ancre du projet : la garde
+      # teste EXACTEMENT la version que .nvmrc/engines.node promettent.
+      - name: Setup Node (from .nvmrc)
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify better-sqlite3 native module loads (ABI guard)
+        run: |
+          node -e "const Database = require('better-sqlite3'); const db = new Database(':memory:'); db.exec('CREATE TABLE t(x)'); db.prepare('INSERT INTO t(x) VALUES (?)').run(1); db.close(); console.log('better-sqlite3 native OK under', process.version);"

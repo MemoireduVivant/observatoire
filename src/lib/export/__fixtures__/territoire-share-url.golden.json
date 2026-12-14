@@ -1,0 +1,4 @@
+{
+  "quickFull": "http://localhost:3000/territoire/com/80021",
+  "quickFiltered": "http://localhost:3000/territoire/com/80021?selectedGroupe=Oiseaux&stats=richesse%2Cpheno"
+}

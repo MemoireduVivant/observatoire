@@ -1,0 +1,49 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MonthSelect > snapshot du trigger (combobox « Mois d'observation ») 1`] = `
+<div
+  class="relative shrink-0 min-w-max"
+  style="display: inline-grid;"
+>
+  <span
+    aria-hidden="true"
+    class="invisible whitespace-nowrap text-sm font-medium pointer-events-none select-none"
+    style="grid-area: 1 / 1; padding: 0.5rem 2.25rem 0.5rem 0.75rem;"
+  >
+    Mois d'observation
+  </span>
+  <button
+    aria-controls="_r_0_"
+    aria-expanded="false"
+    aria-haspopup="listbox"
+    aria-label="Mois d'observation"
+    class="w-full flex items-center justify-between gap-2 rounded-xl border border-field-border/50 px-3 py-2 text-sm font-medium input-commune"
+    role="combobox"
+    style="grid-area: 1 / 1; background: linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 10%, transparent), color-mix(in srgb, var(--color-primary) 10%, transparent)); color: var(--color-accent-ink-site);"
+    type="button"
+  >
+    <span
+      class="truncate"
+    >
+      Mois d'observation
+    </span>
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-chevron-down shrink-0 transition-transform duration-200"
+      fill="none"
+      height="14"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="14"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="m6 9 6 6 6-6"
+      />
+    </svg>
+  </button>
+</div>
+`;

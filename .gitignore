@@ -1,0 +1,97 @@
+# SPDX-FileCopyrightText: 2026 Mathias Broutin (NatureEnLigne)
+# SPDX-License-Identifier: AGPL-3.0-only
+
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# testing
+/coverage
+# vitest 5 : artefacts (rapport json sans --outputFile, pièces jointes, rapport html)
+/.vitest/
+/test-results
+/test-results-mobile
+/playwright-report
+
+# next.js
+/.next*/
+/out/
+
+# production
+/build
+# SHA et date du build, écrits par `build:prod`
+/build-info.json
+
+# misc
+**/.DS_Store
+**/.DS_Store?
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env*.local
+.env
+
+# vercel
+.vercel
+
+# graphify (knowledge graph outputs + cache)
+/graphify-out
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+
+# Python (scripts/import-gbif/resoudre-taxons.py)
+__pycache__/
+*.pyc
+
+# Harnais de mesure relative des fiches : seuils = CALIBRATION LOCALE
+# non portable (dépendante du build_mode + de la machine + du RTT DB de qui l'a
+# enregistrée). Ne jamais commiter : un thresholds.json d'un env assert contre un
+# autre est exactement la comparaison que le harnais refuse. Les relevés archivés
+# restent versionnables : c'est l'historique daté, pas l'étalon.
+/scripts/perf/thresholds.json
+
+# Sauvegardes horodatées de fichiers d'environnement (`.env.local.bak.YYYYMMDD-HHMMSS`).
+# ⚠️ Elles contiennent des SECRETS en clair (mots de passe DB, AUTH_SECRET, clés d'API) et le
+# `.gitignore` ne couvrait que `.env*.local` — un `.env.local.bak.…` était donc PARFAITEMENT
+# committable, et `git add -A` l'aurait pris sans un mot. Relevé en revue (26-13).
+*.bak.*
+
+
+# Sauvegardes de la table `admin_config` produites par la migration des images de
+# `admin_config` (option `--apply`).
+# ⚠️ Le dump est un `SELECT key, value FROM admin_config` COMPLET : il embarque donc les lignes
+# `admin_auth` (hash bcrypt du mot de passe admin), `site_access` (hash du mot de passe du site
+# public entier) et `login_attempts`. Un `git add -A` l'aurait pris sans un mot — même famille
+# que les `.env.local.bak.…` ci-dessus, mêmes conséquences.
+admin_config-sauvegarde-*.json
+
+# Routes d’avant, écrites le temps d’un passage du harnais des routes de la couche de diffusion
+scripts/sensibilite/.routes-avant-*/
+
+# Sorties des scripts de mesure et de relecture (relevés, fichiers de relecture, caches) : elles
+# portent des données de la base, jamais dans git.
+/sorties/
+
+# Kit d'import : données téléchargées et preuves de rattachement d'une instance.
+/scripts/import-gbif/data/
+/scripts/import-gbif/preuves/

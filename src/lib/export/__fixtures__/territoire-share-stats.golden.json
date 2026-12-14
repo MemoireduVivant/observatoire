@@ -1,0 +1,530 @@
+{
+  "activeSpeciesData": {
+    "full": [
+      "100",
+      "200",
+      "300"
+    ],
+    "filteredMoisEmpty": [
+      "100",
+      "200",
+      "300"
+    ],
+    "filteredMois34": [
+      "100",
+      "200"
+    ],
+    "filteredPlage": [
+      "200",
+      "300"
+    ],
+    "filteredD3": [
+      "200",
+      "300"
+    ]
+  },
+  "ficheStats": {
+    "full": {
+      "nbObs": 39,
+      "nbEspeces": 3,
+      "anneeRecente": 2023,
+      "groupeDominant": "Oiseaux",
+      "top5": [
+        {
+          "cdRef": "300",
+          "nomValide": "Parus major",
+          "nomVern": "Mésange charbonnière",
+          "groupe": "Oiseaux",
+          "nbObs": 20
+        },
+        {
+          "cdRef": "100",
+          "nomValide": "Hirundo rustica",
+          "nomVern": "Hirondelle rustique",
+          "groupe": "Oiseaux",
+          "nbObs": 12
+        },
+        {
+          "cdRef": "200",
+          "nomValide": "Rana temporaria",
+          "nomVern": "Grenouille rousse",
+          "groupe": "Amphibiens",
+          "nbObs": 7
+        }
+      ]
+    },
+    "filteredMois34": {
+      "nbObs": 19,
+      "nbEspeces": 2,
+      "anneeRecente": 2023,
+      "groupeDominant": "Oiseaux",
+      "top5": [
+        {
+          "cdRef": "100",
+          "nomValide": "Hirundo rustica",
+          "nomVern": "Hirondelle rustique",
+          "groupe": "Oiseaux",
+          "nbObs": 12
+        },
+        {
+          "cdRef": "200",
+          "nomValide": "Rana temporaria",
+          "nomVern": "Grenouille rousse",
+          "groupe": "Amphibiens",
+          "nbObs": 7
+        }
+      ]
+    },
+    "filteredPlage": {
+      "nbObs": 27,
+      "nbEspeces": 2,
+      "anneeRecente": 2023,
+      "groupeDominant": "Oiseaux",
+      "top5": [
+        {
+          "cdRef": "300",
+          "nomValide": "Parus major",
+          "nomVern": "Mésange charbonnière",
+          "groupe": "Oiseaux",
+          "nbObs": 20
+        },
+        {
+          "cdRef": "200",
+          "nomValide": "Rana temporaria",
+          "nomVern": "Grenouille rousse",
+          "groupe": "Amphibiens",
+          "nbObs": 7
+        }
+      ]
+    },
+    "filteredD3": {
+      "nbObs": 27,
+      "nbEspeces": 2,
+      "anneeRecente": 2023,
+      "groupeDominant": "Oiseaux",
+      "top5": [
+        {
+          "cdRef": "300",
+          "nomValide": "Parus major",
+          "nomVern": "Mésange charbonnière",
+          "groupe": "Oiseaux",
+          "nbObs": 20
+        },
+        {
+          "cdRef": "200",
+          "nomValide": "Rana temporaria",
+          "nomVern": "Grenouille rousse",
+          "groupe": "Amphibiens",
+          "nbObs": 7
+        }
+      ]
+    }
+  },
+  "signaStats": {
+    "full": {
+      "topGroupes": [
+        {
+          "groupe": "Oiseaux",
+          "nbObs": 32,
+          "nbEspeces": 2
+        },
+        {
+          "groupe": "Amphibiens",
+          "nbObs": 7,
+          "nbEspeces": 1
+        }
+      ],
+      "phenoMensuelle": [
+        {
+          "mois": 1,
+          "nbObs": 0
+        },
+        {
+          "mois": 2,
+          "nbObs": 0
+        },
+        {
+          "mois": 3,
+          "nbObs": 4
+        },
+        {
+          "mois": 4,
+          "nbObs": 6
+        },
+        {
+          "mois": 5,
+          "nbObs": 0
+        },
+        {
+          "mois": 6,
+          "nbObs": 18
+        },
+        {
+          "mois": 7,
+          "nbObs": 0
+        },
+        {
+          "mois": 8,
+          "nbObs": 0
+        },
+        {
+          "mois": 9,
+          "nbObs": 0
+        },
+        {
+          "mois": 10,
+          "nbObs": 0
+        },
+        {
+          "mois": 11,
+          "nbObs": 0
+        },
+        {
+          "mois": 12,
+          "nbObs": 0
+        }
+      ]
+    },
+    "filteredMois34": {
+      "topGroupes": [
+        {
+          "groupe": "Oiseaux",
+          "nbObs": 12,
+          "nbEspeces": 1
+        },
+        {
+          "groupe": "Amphibiens",
+          "nbObs": 7,
+          "nbEspeces": 1
+        }
+      ],
+      "phenoMensuelle": [
+        {
+          "mois": 1,
+          "nbObs": 0
+        },
+        {
+          "mois": 2,
+          "nbObs": 0
+        },
+        {
+          "mois": 3,
+          "nbObs": 4
+        },
+        {
+          "mois": 4,
+          "nbObs": 6
+        },
+        {
+          "mois": 5,
+          "nbObs": 0
+        },
+        {
+          "mois": 6,
+          "nbObs": 8
+        },
+        {
+          "mois": 7,
+          "nbObs": 0
+        },
+        {
+          "mois": 8,
+          "nbObs": 0
+        },
+        {
+          "mois": 9,
+          "nbObs": 0
+        },
+        {
+          "mois": 10,
+          "nbObs": 0
+        },
+        {
+          "mois": 11,
+          "nbObs": 0
+        },
+        {
+          "mois": 12,
+          "nbObs": 0
+        }
+      ]
+    },
+    "filteredPlage": {
+      "topGroupes": [
+        {
+          "groupe": "Oiseaux",
+          "nbObs": 20,
+          "nbEspeces": 1
+        },
+        {
+          "groupe": "Amphibiens",
+          "nbObs": 7,
+          "nbEspeces": 1
+        }
+      ],
+      "phenoMensuelle": [
+        {
+          "mois": 1,
+          "nbObs": 0
+        },
+        {
+          "mois": 2,
+          "nbObs": 0
+        },
+        {
+          "mois": 3,
+          "nbObs": 0
+        },
+        {
+          "mois": 4,
+          "nbObs": 6
+        },
+        {
+          "mois": 5,
+          "nbObs": 0
+        },
+        {
+          "mois": 6,
+          "nbObs": 10
+        },
+        {
+          "mois": 7,
+          "nbObs": 0
+        },
+        {
+          "mois": 8,
+          "nbObs": 0
+        },
+        {
+          "mois": 9,
+          "nbObs": 0
+        },
+        {
+          "mois": 10,
+          "nbObs": 0
+        },
+        {
+          "mois": 11,
+          "nbObs": 0
+        },
+        {
+          "mois": 12,
+          "nbObs": 0
+        }
+      ]
+    },
+    "filteredD3": {
+      "topGroupes": [
+        {
+          "groupe": "Oiseaux",
+          "nbObs": 20,
+          "nbEspeces": 1
+        },
+        {
+          "groupe": "Amphibiens",
+          "nbObs": 7,
+          "nbEspeces": 1
+        }
+      ],
+      "phenoMensuelle": [
+        {
+          "mois": 1,
+          "nbObs": 0
+        },
+        {
+          "mois": 2,
+          "nbObs": 0
+        },
+        {
+          "mois": 3,
+          "nbObs": 0
+        },
+        {
+          "mois": 4,
+          "nbObs": 6
+        },
+        {
+          "mois": 5,
+          "nbObs": 0
+        },
+        {
+          "mois": 6,
+          "nbObs": 10
+        },
+        {
+          "mois": 7,
+          "nbObs": 0
+        },
+        {
+          "mois": 8,
+          "nbObs": 0
+        },
+        {
+          "mois": 9,
+          "nbObs": 0
+        },
+        {
+          "mois": 10,
+          "nbObs": 0
+        },
+        {
+          "mois": 11,
+          "nbObs": 0
+        },
+        {
+          "mois": 12,
+          "nbObs": 0
+        }
+      ]
+    }
+  },
+  "terrainStats": {
+    "full": {
+      "topEspecesMois": [
+        {
+          "cdRef": "300",
+          "groupe": "Oiseaux",
+          "nomValide": "Parus major",
+          "nomVern": "Mésange charbonnière",
+          "nbObs": 11
+        },
+        {
+          "cdRef": "100",
+          "groupe": "Oiseaux",
+          "nomValide": "Hirundo rustica",
+          "nomVern": "Hirondelle rustique",
+          "nbObs": 4
+        }
+      ],
+      "phenoParMois": [
+        {
+          "mois": 1,
+          "nbObs": 0
+        },
+        {
+          "mois": 2,
+          "nbObs": 0
+        },
+        {
+          "mois": 3,
+          "nbObs": 0
+        },
+        {
+          "mois": 4,
+          "nbObs": 15
+        },
+        {
+          "mois": 5,
+          "nbObs": 0
+        },
+        {
+          "mois": 6,
+          "nbObs": 8
+        },
+        {
+          "mois": 7,
+          "nbObs": 0
+        },
+        {
+          "mois": 8,
+          "nbObs": 0
+        },
+        {
+          "mois": 9,
+          "nbObs": 0
+        },
+        {
+          "mois": 10,
+          "nbObs": 0
+        },
+        {
+          "mois": 11,
+          "nbObs": 0
+        },
+        {
+          "mois": 12,
+          "nbObs": 0
+        }
+      ],
+      "periodePic": "Avr",
+      "moisCourant": 4,
+      "topGroupesMois": [
+        {
+          "groupe": "Oiseaux",
+          "nbObs": 15,
+          "nbEspeces": 2
+        }
+      ]
+    },
+    "filteredMois34": {
+      "topEspecesMois": [
+        {
+          "cdRef": "100",
+          "groupe": "Oiseaux",
+          "nomValide": "Hirundo rustica",
+          "nomVern": "Hirondelle rustique",
+          "nbObs": 4
+        }
+      ],
+      "phenoParMois": [
+        {
+          "mois": 1,
+          "nbObs": 0
+        },
+        {
+          "mois": 2,
+          "nbObs": 0
+        },
+        {
+          "mois": 3,
+          "nbObs": 0
+        },
+        {
+          "mois": 4,
+          "nbObs": 4
+        },
+        {
+          "mois": 5,
+          "nbObs": 0
+        },
+        {
+          "mois": 6,
+          "nbObs": 8
+        },
+        {
+          "mois": 7,
+          "nbObs": 0
+        },
+        {
+          "mois": 8,
+          "nbObs": 0
+        },
+        {
+          "mois": 9,
+          "nbObs": 0
+        },
+        {
+          "mois": 10,
+          "nbObs": 0
+        },
+        {
+          "mois": 11,
+          "nbObs": 0
+        },
+        {
+          "mois": 12,
+          "nbObs": 0
+        }
+      ],
+      "periodePic": "Juin",
+      "moisCourant": 4,
+      "topGroupesMois": [
+        {
+          "groupe": "Oiseaux",
+          "nbObs": 4,
+          "nbEspeces": 1
+        }
+      ]
+    }
+  }
+}

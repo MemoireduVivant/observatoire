@@ -1,0 +1,30 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  BUDGET DE DÉRIVE — story 22-2 (Epic 22). Lu par scripts/check-doc-drift.ts.
+#  Fichier SANS EXTENSION : c'est le nom exact fixé par la convention 22-1.
+# ─────────────────────────────────────────────────────────────────────────────
+#
+#  À QUOI ÇA SERT
+#  Une ligne `drift-allow:` tolère TEMPORAIREMENT qu'un invariant ancré dérive :
+#  elle libère le blocage « ligne de registre non mise à jour » pour CET ID.
+#  Elle ne libère JAMAIS un hard block de check-anchors.ts (ancre cassée,
+#  référence morte, home inexistant, ID dupliqué) — celui-là n'a aucune valve.
+#
+#  FORMAT (les trois champs sont OBLIGATOIRES — une valve illisible ne libère rien) :
+#      drift-allow: INV-xxx — <raison> — <YYYY-MM-DD>
+#
+#  DEUX FREINS, VOLONTAIREMENT DOULOUREUX
+#   · TTL 90 JOURS — au-delà de DATE + 90 j la ligne ROUGIT (bloque), quel que
+#     soit le budget. Une dérive « temporaire » qui dure devient bruyante.
+#   · BUDGET DUR — le nombre de lignes ACTIVES ne peut pas dépasser BUDGET.
+#     Amorcé à 0 : toute première ligne bloque tant que le budget n'est pas
+#     relevé. Le relèvement est un acte CONSCIENT et VISIBLE DANS LE DIFF.
+#     C'est le but : la dérive doit coûter, pas glisser.
+#
+#  Toute libération effective est imprimée dans le bloc « TRACE RÉTRO » du log CI
+#  (AC5) — une désactivation silencieuse est précisément le trou qu'on ferme.
+#
+# ─────────────────────────────────────────────────────────────────────────────
+
+BUDGET: 0
+
+# Aucune ligne drift-allow: à ce jour. Ajouter EN DESSOUS, une par ligne.

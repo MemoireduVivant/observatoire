@@ -1,0 +1,101 @@
+{
+  "$commentaire": "Source unique des droits du compte application (story backlog-sensibilite-6a, AC1). Lue par scripts/roles/appliquer_roles.ts (SQL de création et de droits) et par scripts/sonde_privileges.ts (comparaison au catalogue). Établie par grep de src/ le 2026-10-07 ; la colonne « source » de chaque relation cite le fichier qui la lit ou l'écrit. ${DB_SCHEMA} désigne le schéma applicatif du tenant (web ou mdv). Vues de diffusion : security_barrier = false explicite (story backlog-sensibilite-3) ; le filtrage vit dans les tables de la couche, et une vue barrière refuserait l'index spatial à toute requête bbox (les opérateurs PostGIS ne sont pas leakproof).",
+  "version": 1,
+  "etablie_le": "2026-10-07",
+  "nom_du_role": "{base}_app",
+  "role": {
+    "attributs": {
+      "rolcanlogin": true,
+      "rolsuper": false,
+      "rolcreatedb": false,
+      "rolcreaterole": false,
+      "rolreplication": false,
+      "rolbypassrls": false
+    },
+    "membre_d_aucun_role": true,
+    "parametres": {
+      "statement_timeout": "45s",
+      "jit": "off"
+    }
+  },
+  "base": { "CONNECT": true, "CREATE": false },
+  "schemas": {
+    "${DB_SCHEMA}": {
+      "usage": true,
+      "droits_par_defaut_tables": ["SELECT"],
+      "relation_hors_matrice": "echec",
+      "relations": {
+        "observatoire_commune": { "privileges": ["SELECT"], "source": "src/lib/territoireConfig.ts" },
+        "observatoire_znieff": { "privileges": ["SELECT"], "source": "src/lib/territoireConfig.ts" },
+        "observatoire_ens": { "privileges": ["SELECT"], "source": "src/lib/territoireConfig.ts" },
+        "observatoire_protection": { "privileges": ["SELECT"], "source": "src/lib/territoireConfig.ts" },
+        "observatoire_epci": { "privileges": ["SELECT"], "source": "src/lib/territoireConfig.ts" },
+        "observatoire_mailles": { "privileges": ["SELECT"], "source": "src/lib/territoireConfig.ts" },
+        "observatoire_zonage": { "privileges": ["SELECT"], "source": "src/lib/territoireConfigServeur.ts" },
+        "observatoire_calendrier_densite": { "privileges": ["SELECT"], "source": "src/lib/fiches/journalierService.ts" },
+        "observatoire_espece_temporel": { "privileges": ["SELECT"], "source": "src/lib/fiches/comptageObsDistinctes.ts" },
+        "observatoire_especes_catalogue": { "privileges": ["SELECT"], "source": "src/app/api/taxons/[rang]/[cd_ref]/enfants/route.ts" },
+        "observatoire_taxon_especes": { "privileges": ["SELECT"], "source": "src/app/api/taxons/[rang]/[cd_ref]/structure/route.ts" },
+        "observatoire_taxon_rangs": { "privileges": ["SELECT"], "source": "src/app/api/taxons/[rang]/[cd_ref]/stats/route.ts" },
+        "observatoire_taxon_temporel_distinct": { "privileges": ["SELECT"], "source": "src/lib/fiches/comptageObsDistinctes.ts" },
+        "geom_simplified": { "privileges": ["SELECT"], "source": "src/app/api/taxons/[rang]/[cd_ref]/mailles/route.ts" },
+        "contours_paliers": { "privileges": ["SELECT"], "source": "src/lib/tuilesContours.ts (routes /api/territoires/tuiles/, écrite par scripts/create_web_mv_contours_paliers.sql, fabrication)" },
+        "home_commune_stats": { "privileges": ["SELECT"], "source": "src/app/api/communes/stats/route.ts" },
+        "home_global_stats": { "privileges": ["SELECT"], "source": "src/app/api/data/global-stats/route.ts" },
+        "home_emprise": { "privileges": ["SELECT"], "source": "src/app/api/data/global-stats/route.ts" },
+        "territoire_stats_summary": { "privileges": ["SELECT"], "source": "src/app/api/territoires/stats/route.ts" },
+        "zones_referentiel": { "privileges": ["SELECT"], "source": "src/lib/libelleZoneServeur.ts et src/app/api/territoires/stats/route.ts (écrite par scripts/create_web_zones_referentiel.sql, fabrication)" },
+        "journal_bascule_vms": { "privileges": ["SELECT"], "source": "src/lib/basculeVms.ts (lue par src/app/api/health/route.ts, écrite par scripts/refresh_all_web_mv.sql, fabrication)" },
+        "taxref_species_map": { "privileges": ["SELECT"], "source": "src/lib/sensibilite/lectureObservations.ts (calendrier d'une zone, métrique especes)" },
+        "taxon_descriptions": { "privileges": ["SELECT"], "source": "src/lib/taxonDescriptions.ts (écrite par scripts/ingest_taxon_descriptions.ts, fabrication)" },
+        "taxon_facts": { "privileges": ["SELECT"], "source": "src/app/api/especes/[cd_ref]/fait/route.ts (écrite par la fabrication)" },
+        "taxon_media": { "privileges": ["SELECT"], "source": "src/lib/taxonMedia.ts (écrite par scripts/ingest_taxon_media.ts, fabrication)" },
+        "taxon_repartition": { "privileges": ["SELECT"], "source": "src/lib/taxonRepartition.ts (écrite par scripts/ingest_taxon_repartition.ts, fabrication)" },
+        "admin_config": { "privileges": ["SELECT", "INSERT", "UPDATE", "DELETE"], "source": "src/lib/adminConfig.ts" },
+        "stat_info_overrides": { "privileges": ["SELECT", "INSERT", "UPDATE", "DELETE"], "source": "src/app/api/admin/stat-info/route.ts" },
+        "choropleth_config": { "privileges": ["SELECT", "INSERT", "UPDATE", "DELETE"], "source": "src/app/api/admin/choropleth-config/route.ts" },
+        "admin_audit_log": { "privileges": ["SELECT", "INSERT"], "source": "src/lib/adminAudit.ts" },
+        "analytics_events": { "privileges": ["SELECT", "INSERT"], "source": "src/app/api/track/route.ts, src/lib/analytics/rollup.ts" },
+        "analytics_daily": { "privileges": ["SELECT", "INSERT", "UPDATE"], "source": "src/lib/analytics/rollup.ts (INSERT … ON CONFLICT DO UPDATE)" },
+        "share_images": { "privileges": ["SELECT", "INSERT", "DELETE"], "source": "src/app/api/share/image/route.ts" }
+      },
+      "sequences": {
+        "admin_audit_log_id_seq": { "privileges": ["USAGE"], "source": "src/lib/adminAudit.ts" },
+        "analytics_events_id_seq": { "privileges": ["USAGE"], "source": "src/app/api/track/route.ts" },
+        "taxon_facts_id_seq": { "privileges": [], "source": "écrite par la fabrication seulement" },
+        "journal_bascule_vms_id_seq": { "privileges": [], "source": "scripts/refresh_all_web_mv.sql (fabrication seulement ; journal lu sans la séquence)" }
+      }
+    },
+    "diffusion": {
+      "usage": true,
+      "droits_par_defaut_tables": ["SELECT"],
+      "toutes_relations": ["SELECT"],
+      "vues": { "security_invoker": false, "security_barrier": false }
+    },
+    "ref_geo": {
+      "usage": true,
+      "relations": {
+        "l_areas": { "privileges": ["SELECT"], "source": "src/app/api/territoires/bbox/route.ts" },
+        "bib_areas_types": { "privileges": ["SELECT"], "source": "src/app/api/territoires/bbox/route.ts" }
+      }
+    },
+    "taxonomie": {
+      "usage": true,
+      "relations": {
+        "taxref": { "privileges": ["SELECT"], "source": "src/app/espece/[cd_ref]/page.tsx et 28 autres fichiers" },
+        "v_bdc_status": { "privileges": ["SELECT"], "source": "src/app/api/territoires/statuts/route.ts (vue : lit les tables bdc_statut_* avec les droits de son propriétaire)" },
+        "bdc_statut_text": { "privileges": ["SELECT"], "source": "src/lib/regionRefInventaire.ts (région de référence), src/lib/nomsListesLr.ts (noms de lieux des Listes rouges)" },
+        "bdc_statut_type": { "privileges": ["SELECT"], "source": "src/lib/nomsListesLr.ts (libellés des types de Listes rouges)" },
+        "bdc_statut_cor_text_values": { "privileges": ["SELECT"], "source": "src/lib/regionRefInventaire.ts (Listes rouges régionales non activées)" },
+        "bdc_statut_taxons": { "privileges": ["SELECT"], "source": "src/lib/regionRefInventaire.ts (Listes rouges régionales non activées)" }
+      }
+    },
+    "ref_nomenclatures": { "usage": false },
+    "gn_synthese": { "usage": false },
+    "sensi": { "usage": false },
+    "zonage": { "usage": false },
+    "gn_sensitivity": { "usage": false },
+    "utilisateurs": { "usage": false },
+    "gn_meta": { "usage": false }
+  }
+}

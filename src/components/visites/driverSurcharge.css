@@ -1,0 +1,128 @@
+/* SPDX-FileCopyrightText: 2026 Mathias Broutin (NatureEnLigne) */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+
+/*
+ * Surcharge de la feuille de driver.js, chargée après elle (garde `visitesCablage.test.ts`).
+ * Pas de couche ici : ces règles doivent gagner sur `driver.css`, qui n'en a pas. La page reste
+ * cliquable par le réglage `allowPageInteraction` de l'adaptateur, plus par une règle d'ici.
+ */
+
+/* driver.js annonce la consigne dans sa propre zone quand la bulle laisse le focus : l'orchestrateur
+   la lit déjà dans son `role="status"`, un lecteur d'écran l'entendrait deux fois. */
+.driver-live-region {
+  display: none !important;
+}
+
+/*
+ * La bulle au style de l'infobulle des taxons, story `backlog-visites-8-habillage` (D8-4).
+ *
+ * `driver.css` réinitialise la bulle (`all: unset`, fond blanc, police Helvetica), hors couche :
+ * il passe devant `.modern-card-solid` (couche `components`). `revert-layer` rend le fond, son
+ * dégradé et la police aux couches du projet, sans recopier une couleur ici.
+ */
+body .driver-popover.obs-visite-bulle {
+  background-color: revert-layer;
+  background-image: revert-layer;
+  font-family: revert-layer;
+}
+
+/* La flèche prend la teinte de la surface (`--modern-card-solid-fond`, héritée de la bulle). Seul le
+   côté tracé de la bordure porte la couleur : les trois autres restent transparents (`driver.css`). */
+body .obs-visite-bulle .driver-popover-arrow-side-left { border-left-color: var(--modern-card-solid-fond); }
+body .obs-visite-bulle .driver-popover-arrow-side-right { border-right-color: var(--modern-card-solid-fond); }
+body .obs-visite-bulle .driver-popover-arrow-side-top { border-top-color: var(--modern-card-solid-fond); }
+body .obs-visite-bulle .driver-popover-arrow-side-bottom { border-bottom-color: var(--modern-card-solid-fond); }
+
+/*
+ * Le contour de la cible (D8-2), posé et retiré par `renduDriver.ts` : plus de voile, donc plus de
+ * halo. Trois bandes autour de l'élément : liseré, trait d'accent de 3 px, liseré. Le liseré est
+ * l'encre posée SUR l'accent (`--color-on-accent`) : le trait contraste avec lui comme avec la page,
+ * quel que soit le thème (WCAG 1.4.11, 3:1).
+ *
+ * ⛔ Un contour ne reçoit jamais un geste : `outline` et `box-shadow` ne sont pas des boîtes, le clic
+ * traverse vers la cible (`pointer-events` n'a pas à être posé).
+ * ⚠️ `!important` : il passe devant les styles NORMAUX de la cible (ses utilitaires, ses ombres).
+ * Pas devant un utilitaire `!` de la cible : en `!important`, une couche gagne sur ce qui est hors
+ * couche. Aucune ancre n'en porte sur `outline` ni `box-shadow` ; ne pas en ajouter.
+ * Le rayon suit celui de l'élément (`outline` et `box-shadow` épousent `border-radius`).
+ *
+ * ⛔ La pulsation anime deux propriétés personnalisées, jamais `outline-*` : une déclaration
+ * `!important` passe devant une animation, qui resterait invisible.
+ */
+@property --obs-visite-ecart {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 2px;
+}
+
+@property --obs-visite-force {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 100%;
+}
+
+.obs-visite-cible {
+  outline: 3px solid color-mix(in srgb, var(--color-accent) var(--obs-visite-force), transparent) !important;
+  outline-offset: var(--obs-visite-ecart) !important;
+  box-shadow: 0 0 0 2px var(--color-on-accent), 0 0 0 7px var(--color-on-accent) !important;
+}
+
+/* Un parent qui ne laisse pas déborder rognerait le contour : il est tracé en dedans de la cible.
+   La pulsation n'y change que la force du trait (le décalage est fixe). */
+.obs-visite-cible[data-visite-rogne] {
+  outline-offset: -3px !important;
+  box-shadow: inset 0 0 0 5px var(--color-on-accent) !important;
+}
+
+/* Chaque étape posée sur une cible (D8-3, étendu le 2026-10-30) : deux pulsations, puis le contour fixe. */
+.obs-visite-cible[data-visite-geste] {
+  animation: obs-visite-pulse 0.9s ease-in-out 2;
+}
+
+@keyframes obs-visite-pulse {
+  50% {
+    --obs-visite-ecart: 8px;
+    --obs-visite-force: 35%;
+  }
+}
+
+/* Mouvement réduit : aucune pulsation (le moteur ne pose déjà pas l'attribut), un trait plus épais,
+   le liseré extérieur élargi d'autant. */
+@media (prefers-reduced-motion: reduce) {
+  .obs-visite-cible {
+    animation: none !important;
+    outline-width: 4px !important;
+    box-shadow: 0 0 0 2px var(--color-on-accent), 0 0 0 8px var(--color-on-accent) !important;
+  }
+
+  .obs-visite-cible[data-visite-rogne] {
+    box-shadow: inset 0 0 0 6px var(--color-on-accent) !important;
+  }
+}
+
+/*
+ * La languette, story `backlog-visites-11-telephone-bandeau` (D11-1) : tant que le bandeau de
+ * l'étiquette tactile est ouvert, la feuille ne garde que le fil d'Ariane et le compteur. Placée
+ * par `renduDriver.ts` (styles en ligne), au-dessus du bandeau.
+ * ⚠️ `!important` : driver.js écrit `display` EN LIGNE sur le titre, la description et le pied.
+ */
+.obs-visite-languette > :not(.obs-visite-ariane) {
+  display: none !important;
+}
+
+.obs-visite-languette .obs-visite-ariane {
+  margin-bottom: 0;
+}
+
+/*
+ * Le chevron de la feuille (retours du 2026-11-02), posé par `renduDriver.ts` à côté de la ligne
+ * du fil d'Ariane, dans son enveloppe. Masqué (`hidden`) tant que le bandeau tient la languette : son utilitaire `inline-flex`
+ * passerait sinon devant le `display` de l'attribut. Replié, il pointe vers le haut.
+ */
+.obs-visite-replier[hidden] {
+  display: none !important;
+}
+
+.obs-visite-languette .obs-visite-replier svg {
+  transform: rotate(180deg);
+}

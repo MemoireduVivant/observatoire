@@ -1,0 +1,129 @@
+{
+  "_lisez_moi": "Attendus des routes de lecture fine sur la fixture F-diff (story backlog-sensibilite-5a, AC3), ÉCRITS À LA MAIN depuis le croquis de donnees.sql et la colonne zones de attendus.json, jamais générés en exécutant les routes. Les numéros sont des id_synthese (38 observations, 35 cas). points : les observations dessinées, au grain precis seul, comparées comme un ensemble. nb_non_ponctuelles : les observations diffusées du même périmètre, mêmes filtres, qui ne sont pas dessinées. non_ponctuelles (territoire seul) : la même chose ventilée en [an, mois, cd_ref, n], triée. absentes : ne doivent apparaître ni dans les points, ni dans une liste, ni dans un compte. observations : la liste de repli « données limitées », dans l'ordre servi (date décroissante). Les taxons supra 9000100 à 9000103 et la famille de 9000004 sont posés par le harnais des routes, pas par la fixture (aucune observation ajoutée).",
+  "version": 2,
+  "taxons_du_harnais": [
+    { "cd_nom": 9000100, "id_rang": "KD", "lb_nom": "Animalia", "motif": "règne des taxons 9000001 à 9000005, pour la route des points supra" },
+    { "cd_nom": 9000101, "id_rang": "KD", "lb_nom": "Plantae", "motif": "règne de 9000006" },
+    { "cd_nom": 9000102, "id_rang": "FM", "lb_nom": "Quattuoridae", "motif": "famille de la seule 9000004 (famille réécrite par le harnais) : un taxon supra entièrement non_diffuse" },
+    { "cd_nom": 9000103, "id_rang": "FM", "lb_nom": "Fantomidae", "motif": "famille TaxRef jamais observée : rend, elle aussi, la réponse d'un inconnu (B8)" }
+  ],
+  "especes_points": [
+    { "cd_ref": 9000001, "requete": "", "points": [1, 22, 23, 30, 34, 35], "ordre": [35, 34, 30, 23, 22, 1], "nb_non_ponctuelles": 2, "absentes": [21, 24, 25, 26], "motif": "11 au grain commune et 20 à la maille 10 km comptées, pas dessinées ; 34 (absence) et 35 (invalide) sont precis : la route ne filtre pas les statuts (statu quo)" },
+    { "cd_ref": 9000002, "requete": "", "points": [], "nb_non_ponctuelles": 14, "absentes": [15, 28, 29], "motif": "2, 3, 4, 5, 7, 8, 12, 13, 14, 16, 17, 27, 36, 37 diffusées hors precis, 5, 12, 36 et 37 au grain departement comprises" },
+    { "cd_ref": 9000003, "requete": "", "points": [18, 19, 31], "nb_non_ponctuelles": 0, "absentes": [], "motif": "18 saisie sous le synonyme 9000013" },
+    { "cd_ref": 9000004, "requete": "", "points": [], "nb_non_ponctuelles": 0, "absentes": [6], "motif": "seule observation non_diffuse : la réponse d'un inconnu (AC4)" },
+    { "cd_ref": 9000005, "requete": "", "points": [9], "nb_non_ponctuelles": 2, "absentes": [], "motif": "10 (maille 10 km) et 32 (maille 5 km) comptées" },
+    { "cd_ref": 9000006, "requete": "", "points": [33], "nb_non_ponctuelles": 1, "absentes": [], "motif": "plante : périmètre de règnes libre dans le harnais ; CAS-35 (38) diluée à la maille 5 km" },
+    { "cd_ref": 9000001, "requete": "?mois=5", "points": [30, 34, 35], "nb_non_ponctuelles": 0, "absentes": [21, 24, 25, 26], "motif": "le compteur suit le filtre : 11 et 20 sont de mars" },
+    { "cd_ref": 9000001, "requete": "?annees=2024&mois=3", "points": [1], "nb_non_ponctuelles": 2, "absentes": [21, 24, 25, 26], "motif": "22 et 23 sont d'avril" },
+    { "cd_ref": 9000002, "requete": "?mois=4", "points": [], "nb_non_ponctuelles": 1, "absentes": [28, 29], "motif": "27 diffusée à la maille 10 km ; 28 et 29, d'avril aussi, non diffusées" },
+    { "cd_ref": 9000005, "requete": "?mois=1", "points": [9], "nb_non_ponctuelles": 1, "absentes": [], "motif": "10 de janvier, 32 de mai" }
+  ],
+  "taxons_points": [
+    { "rang": "regne", "cd_ref": 9000100, "requete": "", "points": [1, 9, 18, 19, 22, 23, 30, 31, 34, 35], "nb_non_ponctuelles": 18, "absentes": [6, 15, 21, 24, 25, 26, 28, 29, 33], "motif": "toutes les precis animales ; 2, 3, 4, 5, 7, 8, 10, 11, 12, 13, 14, 16, 17, 20, 27, 32, 36, 37 comptées ; 33 est une plante" },
+    { "rang": "regne", "cd_ref": 9000101, "requete": "", "points": [33], "nb_non_ponctuelles": 1, "absentes": [], "motif": "règne Plantae ; CAS-35 (38) diluée à la maille 5 km" },
+    { "rang": "regne", "cd_ref": 9000100, "requete": "?mois=1", "points": [9], "nb_non_ponctuelles": 1, "absentes": [], "motif": "10 de janvier" },
+    { "rang": "regne", "cd_ref": 9000100, "requete": "?annee_min=2024&annee_max=2024&mois=5", "points": [30, 31, 34, 35], "nb_non_ponctuelles": 1, "absentes": [], "motif": "32 (maille 5 km) de mai" },
+    { "rang": "famille", "cd_ref": 9000102, "requete": "", "points": [], "nb_non_ponctuelles": 0, "absentes": [6], "motif": "famille entièrement non_diffuse : la réponse d'un inconnu" }
+  ],
+  "especes_observations": [
+    { "cd_ref": 9000001, "observations": [], "absentes": [21, 24, 25, 26], "motif": "8 observations diffusées, seuil 5 atteint : repli vide" },
+    { "cd_ref": 9000002, "observations": [], "absentes": [15, 28, 29], "motif": "12 diffusées" },
+    { "cd_ref": 9000003, "observations": [31, 19, 18], "absentes": [], "motif": "3 diffusées, toutes precis" },
+    { "cd_ref": 9000004, "observations": [], "absentes": [6], "motif": "la réponse d'un inconnu (AC4)" },
+    { "cd_ref": 9000005, "observations": [32, 10, 9], "absentes": [], "motif": "10 et 32 listées par leur date seule (aucun champ localisant servi)" },
+    { "cd_ref": 9000006, "observations": [38, 33], "absentes": [], "motif": "plante, périmètre libre ; 38 : CAS-35, du 8 mai, servie avant 33 (date décroissante)" }
+  ],
+  "territoires_points": [
+    { "type": "com", "code": "J0001", "points": [1], "nb_non_ponctuelles": 10, "non_ponctuelles": [[2024, 3, "9000001", 2], [2024, 3, "9000002", 5], [2024, 4, "9000002", 1], [2024, 5, "9000005", 1], [2024, 5, "9000006", 1]], "motif": "diluées : 4, 7, 8, 11, 13, 14, 20, 27, 32, 38 ; la route d'avant dessinait aussi 21 (non_diffuse), 13 (polygone ramené à un point) et 14 (sur la limite)" },
+    { "type": "com", "code": "J0002", "points": [9, 22], "nb_non_ponctuelles": 12, "non_ponctuelles": [[2024, 1, "9000005", 1], [2024, 3, "9000001", 1], [2024, 3, "9000002", 7], [2024, 4, "9000002", 1], [2024, 5, "9000005", 1], [2024, 5, "9000006", 1]], "motif": "diluées : 2, 3, 4, 7, 8, 10, 13, 14, 20, 27, 32, 38" },
+    { "type": "com", "code": "J0003", "points": [23, 33], "nb_non_ponctuelles": 3, "non_ponctuelles": [[2024, 3, "9000001", 1], [2024, 4, "9000002", 1], [2024, 5, "9000006", 1]], "motif": "diluées : 20, 27, 38" },
+    { "type": "com", "code": "J0004", "points": [18, 19, 30, 31, 34, 35], "nb_non_ponctuelles": 2, "non_ponctuelles": [[2024, 3, "9000002", 2]], "motif": "diluées : 16, 17 ; 5 et 12 (departement) n'atteignent aucune commune" },
+    { "type": "epci", "code": "J-EPCI-1", "points": [1, 9, 22], "nb_non_ponctuelles": 13, "non_ponctuelles": [[2024, 1, "9000005", 1], [2024, 3, "9000001", 2], [2024, 3, "9000002", 7], [2024, 4, "9000002", 1], [2024, 5, "9000005", 1], [2024, 5, "9000006", 1]], "motif": "diluées : 2, 3, 4, 7, 8, 10, 11, 13, 14, 20, 27, 32, 38" },
+    { "type": "znieff", "code": "J-ZN-1", "points": [], "nb_non_ponctuelles": 8, "non_ponctuelles": [[2024, 3, "9000001", 1], [2024, 3, "9000002", 6], [2024, 5, "9000005", 1]], "motif": "diluées : 2, 4, 7, 8, 11, 13, 14, 32" },
+    { "type": "mailles", "code": "10kmL93E060N690", "points": [1], "nb_non_ponctuelles": 8, "non_ponctuelles": [[2024, 3, "9000001", 1], [2024, 3, "9000002", 6], [2024, 5, "9000005", 1]], "motif": "diluées : 2, 4, 7, 8, 11, 13, 14, 32" },
+    { "type": "mailles", "code": "10kmL93E060N691", "points": [33], "nb_non_ponctuelles": 5, "non_ponctuelles": [[2024, 3, "9000001", 2], [2024, 3, "9000002", 1], [2024, 4, "9000002", 1], [2024, 5, "9000006", 1]], "motif": "diluées : 2, 11, 20, 27, 38" },
+    { "type": "mailles", "code": "10kmL93E061N690", "points": [9, 22], "nb_non_ponctuelles": 3, "non_ponctuelles": [[2024, 1, "9000005", 1], [2024, 3, "9000002", 2]], "motif": "diluées : 2, 3, 10" },
+    { "type": "mailles", "code": "10kmL93E061N691", "points": [23], "nb_non_ponctuelles": 1, "non_ponctuelles": [[2024, 3, "9000002", 1]], "motif": "diluée : 2" },
+    { "type": "mailles", "code": "10kmL93E062N690", "points": [], "nb_non_ponctuelles": 1, "non_ponctuelles": [[2024, 3, "9000002", 1]], "motif": "diluée : 17" },
+    { "type": "mailles", "code": "10kmL93E062N691", "points": [18, 19, 31, 34, 35], "nb_non_ponctuelles": 0, "non_ponctuelles": [], "motif": "aucune diluée" },
+    { "type": "mailles", "code": "10kmL93E063N690", "points": [], "nb_non_ponctuelles": 1, "non_ponctuelles": [[2024, 3, "9000002", 1]], "motif": "diluée : 16, en mer" },
+    { "type": "mailles", "code": "10kmL93E063N691", "points": [30], "nb_non_ponctuelles": 0, "non_ponctuelles": [], "motif": "30 dans le PNR et la RNN" },
+    { "type": "ens", "code": "J-ENS-1", "points": [31], "nb_non_ponctuelles": 0, "non_ponctuelles": [], "motif": "CAS-29" },
+    { "type": "pnr", "code": "J-PNR-1", "points": [30], "nb_non_ponctuelles": 0, "non_ponctuelles": [], "motif": "CAS-28" },
+    { "type": "rnn", "code": "J-RNN-1", "points": [30], "nb_non_ponctuelles": 0, "non_ponctuelles": [], "motif": "CAS-28" }
+  ],
+  "jamais_dans_un_territoire": [5, 6, 12, 15, 21, 24, 25, 26, 28, 29, 36, 37],
+  "existence": {
+    "_motif": "B8, B9 : une espèce entièrement non_diffuse rend, sur chaque surface, exactement la réponse d'un cd_ref inconnu (corps et en-têtes, Date retirée). Même règle pour un taxon supra.",
+    "espece_non_diffusee": 9000004,
+    "espece_inconnue": 9000099,
+    "especes_diffusees": [9000001, 9000006],
+    "supra_non_diffuses": [{ "rang": "famille", "cd_ref": 9000102 }, { "rang": "famille", "cd_ref": 9000103 }],
+    "supra_inconnu": { "rang": "famille", "cd_ref": 9000199 },
+    "supra_diffuse": { "rang": "regne", "cd_ref": 9000100 }
+  },
+  "_lisez_moi_5b": "Story backlog-sensibilite-5b, écrit à la main. calendrier : une observation par jour dans la fixture, donc chaque jour vaut 1 en métrique obs comme en métrique especes ; règles des VMs zonales (grain departement, mono-mois, statuts No et 3, 4, 5 écartés). mailles_route : la carte servie (grille M10), cellule → observations du territoire qui y apparaissent, sans filtre de statut (statu quo de la route) ; nb_non_representees vaut 0 sur M10. mailles_grilles : le constructeur des comptes appelé pour chaque grille (C1), règle de grille de la couche (une observation n'apparaît jamais dans une grille plus fine que son grain). journalier : repli de la VM calendrier_densite, mêmes règles qu'elle (toute observation diffusée, departement compris, sans filtre de statut). totaux : AC2, une observation diluée dans plusieurs zones compte une fois ; somme_des_zones est la valeur gonflée qu'une somme de VMs zonales rendrait.",
+  "calendrier": [
+    {"type": "com", "code": "J0001", "observations": [1, 4, 7, 8, 11, 13, 14, 20, 27, 32], "jours": [["2024-03-10", 1], ["2024-03-13", 1], ["2024-03-16", 1], ["2024-03-17", 1], ["2024-03-20", 1], ["2024-03-22", 1], ["2024-03-23", 1], ["2024-03-29", 1], ["2024-04-07", 1], ["2024-05-04", 1]], "motif": "10 = SUM(nb_obs) de observatoire_commune pour A"},
+    {"type": "com", "code": "J0002", "observations": [2, 3, 4, 7, 8, 9, 10, 13, 14, 20, 22, 27, 32], "jours": [["2024-01-18", 1], ["2024-01-19", 1], ["2024-03-11", 1], ["2024-03-12", 1], ["2024-03-13", 1], ["2024-03-16", 1], ["2024-03-17", 1], ["2024-03-22", 1], ["2024-03-23", 1], ["2024-03-29", 1], ["2024-04-02", 1], ["2024-04-07", 1], ["2024-05-04", 1]], "motif": "13 ; la route d'avant comptait aussi les non diffusées de B et ignorait la dilution"},
+    {"type": "com", "code": "J0003", "observations": [20, 23, 27, 33], "jours": [["2024-03-29", 1], ["2024-04-03", 1], ["2024-04-07", 1], ["2024-05-05", 1]], "motif": "4"},
+    {"type": "com", "code": "J0004", "observations": [16, 17, 18, 19, 30, 31], "jours": [["2024-03-25", 1], ["2024-03-26", 1], ["2024-03-27", 1], ["2024-03-28", 1], ["2024-05-02", 1], ["2024-05-03", 1]], "motif": "6 : 34 (absence) et 35 (invalide) écartées comme dans la VM"},
+    {"type": "epci", "code": "J-EPCI-1", "observations": [1, 2, 3, 4, 7, 8, 9, 10, 11, 13, 14, 20, 22, 27, 32], "jours": [["2024-01-18", 1], ["2024-01-19", 1], ["2024-03-10", 1], ["2024-03-11", 1], ["2024-03-12", 1], ["2024-03-13", 1], ["2024-03-16", 1], ["2024-03-17", 1], ["2024-03-20", 1], ["2024-03-22", 1], ["2024-03-23", 1], ["2024-03-29", 1], ["2024-04-02", 1], ["2024-04-07", 1], ["2024-05-04", 1]], "motif": "15 : CAS-30 (32) et les maille10 diluées dans A et B comptent une fois"},
+    {"type": "znieff", "code": "J-ZN-1", "observations": [2, 4, 7, 8, 11, 13, 14, 32], "jours": [["2024-03-11", 1], ["2024-03-13", 1], ["2024-03-16", 1], ["2024-03-17", 1], ["2024-03-20", 1], ["2024-03-22", 1], ["2024-03-23", 1], ["2024-05-04", 1]], "motif": "8"},
+    {"type": "ens", "code": "J-ENS-1", "observations": [31], "jours": [["2024-05-03", 1]], "motif": "1"},
+    {"type": "pnr", "code": "J-PNR-1", "observations": [30], "jours": [["2024-05-02", 1]], "motif": "1"},
+    {"type": "rnn", "code": "J-RNN-1", "observations": [30], "jours": [["2024-05-02", 1]], "motif": "1"},
+    {"type": "mailles", "code": "10kmL93E060N690", "observations": [1, 2, 4, 7, 8, 11, 13, 14, 32], "jours": [["2024-03-10", 1], ["2024-03-11", 1], ["2024-03-13", 1], ["2024-03-16", 1], ["2024-03-17", 1], ["2024-03-20", 1], ["2024-03-22", 1], ["2024-03-23", 1], ["2024-05-04", 1]], "motif": "9"},
+    {"type": "mailles", "code": "10kmL93E062N691", "observations": [18, 19, 31], "jours": [["2024-03-27", 1], ["2024-03-28", 1], ["2024-05-03", 1]], "motif": "3 : 34 et 35 écartées"}
+  ],
+  "mailles_route": [
+    {"type": "com", "code": "J0001", "mailles": {"10kmL93E060N690": 8, "10kmL93E060N691": 4}, "nb_non_representees": 0, "motif": "060N690 : 1, 4, 7, 8, 11, 13, 14, 32 ; 060N691 : 11, 20, 27, 38"},
+    {"type": "com", "code": "J0002", "mailles": {"10kmL93E060N690": 7, "10kmL93E061N690": 5, "10kmL93E060N691": 4, "10kmL93E061N691": 1}, "nb_non_representees": 0, "motif": "060N690 : 2, 4, 7, 8, 13, 14, 32 ; 061N690 : 2, 3, 9, 10, 22 ; 060N691 : 2, 20, 27, 38 ; 061N691 : 2"},
+    {"type": "com", "code": "J0003", "mailles": {"10kmL93E060N691": 4, "10kmL93E061N691": 1}, "nb_non_representees": 0, "motif": "20, 27, 33, 38 ; 23"},
+    {"type": "com", "code": "J0004", "mailles": {"10kmL93E063N690": 1, "10kmL93E062N690": 1, "10kmL93E062N691": 5, "10kmL93E063N691": 1}, "nb_non_representees": 0, "motif": "16 ; 17 ; 18, 19, 31, 34, 35 (la carte ne filtre pas les statuts) ; 30"},
+    {"type": "epci", "code": "J-EPCI-1", "mailles": {"10kmL93E060N690": 9, "10kmL93E061N690": 5, "10kmL93E060N691": 5, "10kmL93E061N691": 1}, "nb_non_representees": 0, "motif": "060N690 : 1, 2, 4, 7, 8, 11, 13, 14, 32 ; 061N690 : 2, 3, 9, 10, 22 ; 060N691 : 2, 11, 20, 27, 38 ; 061N691 : 2"},
+    {"type": "znieff", "code": "J-ZN-1", "mailles": {"10kmL93E060N690": 8, "10kmL93E061N690": 1, "10kmL93E060N691": 2, "10kmL93E061N691": 1}, "nb_non_representees": 0, "motif": "les 8 observations de la ZNIEFF dans 060N690 ; 2 dans ses quatre mailles ; 11 aussi dans 060N691"},
+    {"type": "ens", "code": "J-ENS-1", "mailles": {"10kmL93E062N691": 1}, "nb_non_representees": 0, "motif": "31"},
+    {"type": "pnr", "code": "J-PNR-1", "mailles": {"10kmL93E063N691": 1}, "nb_non_representees": 0, "motif": "30"},
+    {"type": "rnn", "code": "J-RNN-1", "mailles": {"10kmL93E063N691": 1}, "nb_non_representees": 0, "motif": "30"}
+  ],
+  "mailles_grilles": [
+    {"type": "com", "code": "J0001", "grille": "M1", "mailles": {"1kmL93E0603N6903": 1}, "nb_non_representees": 10, "motif": "CAS-01 (1) dans sa M1 ; CAS-04 (4), 7, 8, 13, 20, 27 (maille10), 11 (commune), 14, CAS-30 (32) et CAS-35 (38) (maille5) non représentées"},
+    {"type": "com", "code": "J0001", "grille": "M2", "mailles": {"2kmL93E0602N6902": 1}, "nb_non_representees": 10, "motif": "mêmes observations qu'en M1"},
+    {"type": "com", "code": "J0001", "grille": "M5", "mailles": {"5kmL93E0600N6900": 2, "5kmL93E0605N6900": 2, "5kmL93E0600N6905": 1, "5kmL93E0605N6905": 2, "5kmL93E0600N6910": 1, "5kmL93E0605N6910": 2}, "nb_non_representees": 6, "motif": "301 : 1, 11 ; 302 : 11, 14 ; 305, 309 : 11 ; 306 : 11, 32 ; 310 : 11, 38 ; non représentées : 4, 7, 8, 13, 20, 27 (maille10)"},
+    {"type": "com", "code": "J0001", "grille": "M10", "mailles": {"10kmL93E060N690": 8, "10kmL93E060N691": 4}, "nb_non_representees": 0, "motif": "la carte servie"},
+    {"type": "com", "code": "J0001", "grille": "M20", "mailles": {"20kmL93E060N690": 11}, "nb_non_representees": 0, "motif": "les 11 observations de A"},
+    {"type": "com", "code": "J0001", "grille": "M50", "mailles": {"50kmL93E060N690": 11}, "nb_non_representees": 0, "motif": "les 11 observations de A"},
+    {"type": "com", "code": "J0002", "grille": "M1", "mailles": {}, "nb_non_representees": 12, "motif": "aucune precis de B dans une M1 ; CAS-02 (2), CAS-03 (3), CAS-04 (4) et 7, 8, 10, 13, 14, 20, 27, 32, 38 non représentées alors que la M1 1kmL93E0612N6901 recoupe leurs unités"},
+    {"type": "com", "code": "J0002", "grille": "M2", "mailles": {}, "nb_non_representees": 12, "motif": "mêmes observations qu'en M1"},
+    {"type": "com", "code": "J0002", "grille": "M5", "mailles": {"5kmL93E0605N6900": 2, "5kmL93E0610N6900": 2, "5kmL93E0615N6900": 2, "5kmL93E0605N6905": 2, "5kmL93E0610N6905": 2, "5kmL93E0615N6905": 1, "5kmL93E0605N6910": 2, "5kmL93E0610N6910": 1, "5kmL93E0615N6910": 1}, "nb_non_representees": 7, "motif": "CAS-02 (2) dans les 9 M5 de B ; 302 : 14 ; 303 : CAS-03 (3) ; 304 : 9 ; 306 : 32 ; 307 : 22 ; 310 : CAS-35 (38) ; non représentées : 4, 7, 8, 10, 13, 20, 27 (maille10)"},
+    {"type": "com", "code": "J0002", "grille": "M10", "mailles": {"10kmL93E060N690": 7, "10kmL93E061N690": 5, "10kmL93E060N691": 4, "10kmL93E061N691": 1}, "nb_non_representees": 0, "motif": "la carte servie"},
+    {"type": "com", "code": "J0002", "grille": "M20", "mailles": {"20kmL93E060N690": 14}, "nb_non_representees": 0, "motif": "les 14 observations de B"},
+    {"type": "com", "code": "J0002", "grille": "M50", "mailles": {"50kmL93E060N690": 14}, "nb_non_representees": 0, "motif": "les 14 observations de B"}
+  ],
+  "journalier": [
+    {"route": "especes", "cd_ref": 9000001, "jours": [["2024-03-10", 1], ["2024-03-20", 1], ["2024-03-29", 1], ["2024-04-02", 1], ["2024-04-03", 1], ["2024-05-02", 1], ["2024-05-06", 1], ["2024-05-07", 1]], "motif": "1, 11, 20, 22, 23, 30, 34, 35 ; 21, 24, 25, 26 non diffusées"},
+    {"route": "especes", "cd_ref": 9000002, "jours": [["2024-03-11", 1], ["2024-03-12", 1], ["2024-03-13", 1], ["2024-03-14", 1], ["2024-03-16", 1], ["2024-03-17", 1], ["2024-03-21", 1], ["2024-03-22", 1], ["2024-03-23", 1], ["2024-03-25", 1], ["2024-03-26", 1], ["2024-03-30", 1], ["2024-03-31", 1], ["2024-04-07", 1]], "motif": "2, 3, 4, 5, 7, 8, 12, 13, 14, 16, 17, 27, 36, 37 (departement compris, comme la VM) ; 15, 28, 29 non diffusées"},
+    {"route": "taxons", "rang": "regne", "cd_ref": 9000100, "jours": [["2024-01-18", 1], ["2024-01-19", 1], ["2024-03-10", 1], ["2024-03-11", 1], ["2024-03-12", 1], ["2024-03-13", 1], ["2024-03-14", 1], ["2024-03-16", 1], ["2024-03-17", 1], ["2024-03-20", 1], ["2024-03-21", 1], ["2024-03-22", 1], ["2024-03-23", 1], ["2024-03-25", 1], ["2024-03-26", 1], ["2024-03-27", 1], ["2024-03-28", 1], ["2024-03-29", 1], ["2024-03-30", 1], ["2024-03-31", 1], ["2024-04-02", 1], ["2024-04-03", 1], ["2024-04-07", 1], ["2024-05-02", 1], ["2024-05-03", 1], ["2024-05-04", 1], ["2024-05-06", 1], ["2024-05-07", 1]], "motif": "Animalia : les 28 observations animales diffusées, une par jour ; 33 est une plante"},
+    {"route": "taxons", "rang": "famille", "cd_ref": 9000102, "jours": [], "motif": "famille entièrement non diffusée : aucune fiche, calendrier vide"}
+  ],
+  "totaux": {
+    "global_stats": {"type": "com", "totalObs": 23, "somme_des_zones": 33, "motif": "observations diffusées qui touchent au moins une commune ; 33 rattachements"},
+    "epci": {"code": "J-EPCI-1", "nb_obs": 15, "somme_des_zones": 23, "motif": "A (10) + B (13) compterait deux fois 2, 4, 7, 8, 13, 14, 20, 27, 32 ; la page EPCI somme une seule zone"},
+    "especes_stats": [
+      {"cd_ref": 9000005, "requete": "", "nb_obs": 3, "somme_des_zones": 4, "motif": "9, 10, CAS-30 (32) ; 32 est diluée dans A et B"},
+      {"cd_ref": 9000005, "requete": "?mois=5", "nb_obs": 1, "somme_des_zones": 2, "motif": "chemin filtré sans lieu : 32 seule"},
+      {"cd_ref": 9000002, "requete": "", "nb_obs": 10, "somme_des_zones": 17, "motif": "CAS-04 (4) diluée dans A et B, departement (5, 12) hors communes"}
+    ],
+    "taxons_stats": [
+      {"rang": "regne", "cd_ref": 9000100, "requete": "", "nb_obs": 22, "somme_des_zones": 32, "motif": "Animalia, observations distinctes ayant une commune"},
+      {"rang": "regne", "cd_ref": 9000100, "requete": "?mois=3", "nb_obs": 14, "somme_des_zones": null, "motif": "chemin filtré sans lieu"}
+    ],
+    "catalogue": [
+      {"cd_ref": 9000005, "nb_obs": 3},
+      {"cd_ref": 9000002, "nb_obs": 10}
+    ],
+    "q3_lieux_multiples": {"cd_ref": 9000005, "requete": "?type_lieu=com&lieu=J0001,J0002", "motif": "mesuré, non changé (C7, décision Q3) : la somme des deux communes compte 32 deux fois"}
+  }
+}

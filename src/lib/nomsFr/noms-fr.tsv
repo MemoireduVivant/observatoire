@@ -1,0 +1,412 @@
+cd_ref	rang	lb_nom	nom_fr	source	alias
+183716	regne	Animalia	Animaux	seed-2026-06-23	
+913990	regne	Archaea	Archées	seed-2026-06-23	
+187502	regne	Bacteria	Bactéries	seed-2026-06-23	
+436946	regne	Chromista	Chromistes	seed-2026-06-23	
+187496	regne	Fungi	Champignons	seed-2026-06-23	
+187079	regne	Plantae	Plantes	seed-2026-06-23	
+187545	regne	Protozoa	Protozoaires	seed-2026-06-23	
+183717	phylum	Acanthocephala	Acanthocéphales	seed-2026-06-23	
+183751	phylum	Annelida	Annélides	seed-2026-06-23	
+	phylum	Anthocerotophyta	Anthocérotophytes	seed-2026-06-23	
+183818	phylum	Arthropoda	Arthropodes	seed-2026-06-23	
+187497	phylum	Ascomycota	Ascomycètes	seed-2026-06-23	
+187499	phylum	Basidiomycota	Basidiomycètes	seed-2026-06-23	
+187528	phylum	Brachiopoda	Brachiopodes	seed-2026-06-23	
+	phylum	Bryophyta	Bryophytes	seed-2026-06-23	
+185684	phylum	Bryozoa	Bryozoaires	seed-2026-06-23	
+187531	phylum	Chaetognatha	Chaetognathes	seed-2026-06-23	
+524720	phylum	Charophyta	Charophytes	seed-2026-06-23	
+349531	phylum	Chlorophyta	Chlorophytes	seed-2026-06-23	
+185694	phylum	Chordata	Chordés	taxref-relu	Cordés
+522873	phylum	Chytridiomycota	Chytridiomycètes	seed-2026-06-23	
+186296	phylum	Cnidaria	Cnidaires	seed-2026-06-23	
+187536	phylum	Ctenophora	Cténophores	seed-2026-06-23	
+187495	phylum	Echinodermata	Échinodermes	seed-2026-06-23	
+186312	phylum	Gastrotricha	Gastrotriches	seed-2026-06-23	
+443222	phylum	Glomeromycota	Gloméromycètes	seed-2026-06-23	
+187535	phylum	Hemichordata	Hémichordés	seed-2026-06-23	
+	phylum	Marchantiophyta	Marchantiophytes	seed-2026-06-23	
+186320	phylum	Mollusca	Mollusques	seed-2026-06-23	
+443429	phylum	Myxomycota	Myxomycètes	seed-2026-06-23	
+186448	phylum	Nematoda	Nématodes	seed-2026-06-23	
+186761	phylum	Nematomorpha	Nématomorphes	taxref-relu	
+186767	phylum	Nemertea	Némertes	seed-2026-06-23	
+626987	phylum	Ochrophyta	Ochrophytes	seed-2026-06-23	
+636416	phylum	Onychophora	Onychophores	seed-2026-06-23	
+460758	phylum	Oomycota	Oomycètes	seed-2026-06-23	
+187544	phylum	Phoronida	Phoronidiens	seed-2026-06-23	
+186776	phylum	Platyhelminthes	Plathelminthes	seed-2026-06-23	
+187002	phylum	Porifera	Éponges	taxref-relu	Spongiaires
+349528	phylum	Rhodophyta	Rhodophytes	seed-2026-06-23	
+187011	phylum	Rotifera	Rotifères	seed-2026-06-23	
+187543	phylum	Sipuncula	Sipunculiens	seed-2026-06-23	
+187053	phylum	Tardigrada	Tardigrades	seed-2026-06-23	
+	phylum	Tracheophyta	Trachéophytes	seed-2026-06-23	
+187498	phylum	Zygomycota	Zygomycètes	seed-2026-06-23	
+	classe	Actinopteri	Actinoptérygiens	seed-2026-06-23	
+185704	classe	Actinopterygii	Actinoptérygiens	seed-2026-06-23	
+826940	classe	Agaricomycetes	Agaricomycètes	seed-2026-06-23	
+914450	classe	Amphibia	Amphibiens	seed-2026-06-23	
+187525	classe	Anthozoa	Anthozoaires	seed-2026-06-23	
+183820	classe	Arachnida	Arachnides	seed-2026-06-23	
+187519	classe	Asteroidea	Astérides	seed-2026-06-23	
+185961	classe	Aves	Oiseaux	seed-2026-06-23	
+186321	classe	Bivalvia	Bivalves	seed-2026-06-23	
+184409	classe	Branchiopoda	Branchiopodes	seed-2026-06-23	
+	classe	Bryopsida	Bryopsides	seed-2026-06-23	
+188360	classe	Calcarea	Éponges calcaires	taxref-relu	
+187515	classe	Cephalopoda	Céphalopodes	seed-2026-06-23	
+185587	classe	Chilopoda	Chilopodes	seed-2026-06-23	
+	classe	Chondrichthyes	Chondrichtyens	seed-2026-06-23	
+521785	classe	Clitellata	Clitellates	seed-2026-06-23	
+184518	classe	Copepoda	Copépodes	seed-2026-06-23	
+187508	classe	Crinoidea	Crinoïdes	seed-2026-06-23	
+350805	classe	Demospongiae	Démosponges	taxref-relu	
+185607	classe	Diplopoda	Diplopodes	seed-2026-06-23	
+521795	classe	Dothideomycetes	Dothidéomycètes	seed-2026-06-23	
+187510	classe	Echinoidea	Oursins	taxref-relu	Échinides
+184570	classe	Entognatha	Entognathes	seed-2026-06-23	
+542871	classe	Equisetopsida	Équisétopsides	seed-2026-06-23	
+186338	classe	Gastropoda	Gastéropodes	seed-2026-06-23	
+	classe	Hirudinea	Hirudinées	seed-2026-06-23	
+187511	classe	Holothuroidea	Holothurides	seed-2026-06-23	
+187522	classe	Hydrozoa	Hydraires	inat-relu	Hydrozoaires
+184611	classe	Insecta	Insectes	seed-2026-06-23	
+521799	classe	Lecanoromycetes	Lécanoromycètes	seed-2026-06-23	
+	classe	Liliopsida	Liliopsides	seed-2026-06-23	
+	classe	Lycopodiopsida	Lycopodiopsides	seed-2026-06-23	
+	classe	Magnoliopsida	Magnoliopsides	seed-2026-06-23	
+184443	classe	Malacostraca	Malacostracés	seed-2026-06-23	
+186206	classe	Mammalia	Mammifères	seed-2026-06-23	
+	classe	Maxillopoda	Maxillopodes	seed-2026-06-23	
+	classe	Merostomata	Mérostomes	seed-2026-06-23	
+185700	classe	Myxini	Myxines	seed-2026-06-23	
+	classe	Oligochaeta	Oligochètes	seed-2026-06-23	
+187520	classe	Ophiuroidea	Ophiures	inat-relu	Ophiurides
+184555	classe	Ostracoda	Ostracodes	seed-2026-06-23	
+185676	classe	Pauropoda	Pauropodes	seed-2026-06-23	
+837402	classe	Petromyzonti	Lamproies	taxref-relu	Pétromyzontides
+652345	classe	Pezizomycetes	Pézizomycètes	seed-2026-06-23	
+1030372	classe	Pinopsida	Pinopsides	seed-2026-06-23	
+183812	classe	Polychaeta	Polychètes	seed-2026-06-23	
+187516	classe	Polyplacophora	Polyplacophores	seed-2026-06-23	
+	classe	Polypodiopsida	Polypodiopsides	seed-2026-06-23	
+188457	classe	Pycnogonida	Pycnogonides	seed-2026-06-23	
+	classe	Reptilia	Reptiles	seed-2026-06-23	
+	classe	Sarcopterygii	Sarcoptérygiens	seed-2026-06-23	
+187513	classe	Scaphopoda	Scaphopodes	seed-2026-06-23	
+187524	classe	Scyphozoa	Scyphozoaires	seed-2026-06-23	
+538490	classe	Sordariomycetes	Sordariomycètes	seed-2026-06-23	
+	classe	Sphagnopsida	Sphagnopsides	seed-2026-06-23	
+185681	classe	Symphyla	Symphyles	seed-2026-06-23	
+	ordre	Acari	Acariens	seed-2026-06-23	
+184459	ordre	Amphipoda	Amphipodes	seed-2026-06-23	
+184434	ordre	Anostraca	Anostracés	seed-2026-06-23	
+185964	ordre	Anseriformes	Ansériformes	seed-2026-06-23	
+185939	ordre	Anura	Anoures	seed-2026-06-23	
+184348	ordre	Araneae	Araignées	seed-2026-06-23	
+188628	ordre	Archaeognatha	Archéognathes	seed-2026-06-23	
+186341	ordre	Architaenioglossa	Architaenioglosses	seed-2026-06-23	
+	ordre	Artiodactyla	Artiodactyles	seed-2026-06-23	
+525384	ordre	Asterales	Astérales	seed-2026-06-23	
+184787	ordre	Blattodea	Blattes	seed-2026-06-23	
+819789	ordre	Bucerotiformes	Bucérotiformes	seed-2026-06-23	
+186212	ordre	Carnivora	Carnivores	seed-2026-06-23	
+	ordre	Caudata	Urodèles	seed-2026-06-23	
+	ordre	Cetacea	Cétacés	seed-2026-06-23	
+524692	ordre	Cetartiodactyla	Cétartiodactyles	seed-2026-06-23	
+186233	ordre	Chiroptera	Chiroptères	seed-2026-06-23	
+	ordre	Cladocera	Cladocères	seed-2026-06-23	
+184612	ordre	Coleoptera	Coléoptères	seed-2026-06-23	
+184571	ordre	Collembola	Collemboles	seed-2026-06-23	
+418448	ordre	Crocodylia	Crocodiliens	seed-2026-06-23	
+188485	ordre	Cumacea	Cumacés	taxref-relu	
+184446	ordre	Decapoda	Décapodes	seed-2026-06-23	
+184777	ordre	Dermaptera	Dermaptères	seed-2026-06-23	
+	ordre	Dictyoptera	Dictyoptères	seed-2026-06-23	
+184598	ordre	Diplura	Diploures	seed-2026-06-23	
+184803	ordre	Diptera	Diptères	seed-2026-06-23	
+184953	ordre	Embioptera	Embioptères	seed-2026-06-23	
+184956	ordre	Ephemeroptera	Éphémères	taxref-relu	Éphéméroptères
+187377	ordre	Ericales	Éricales	seed-2026-06-23	
+	ordre	Erinaceomorpha	Érinacéomorphes	seed-2026-06-23	
+185769	ordre	Esociformes	Ésociformes	seed-2026-06-23	
+899352	ordre	Eulipotyphla	Eulipotyphles	seed-2026-06-23	
+185971	ordre	Galliformes	Gallinacés	inat-relu	
+185780	ordre	Gasterosteiformes	Gastérostéiformes	seed-2026-06-23	
+522736	ordre	Gaviiformes	Plongeons	inat-relu	
+436734	ordre	Gymnophiona	Gymnophiones	seed-2026-06-23	
+184980	ordre	Hemiptera	Hémiptères	seed-2026-06-23	
+185126	ordre	Hymenoptera	Hyménoptères	seed-2026-06-23	
+184472	ordre	Isopoda	Isopodes	seed-2026-06-23	
+184268	ordre	Ixodida	Tiques	taxref-relu	Ixodides
+185618	ordre	Julida	Iules	inat-relu	
+186244	ordre	Lagomorpha	Lagomorphes	seed-2026-06-23	
+185214	ordre	Lepidoptera	Papillons	taxref-relu	Lépidoptères
+184799	ordre	Mantodea	Mantes	seed-2026-06-23	
+185331	ordre	Mecoptera	Mécoptères	seed-2026-06-23	
+185335	ordre	Megaloptera	Mégaloptères	seed-2026-06-23	
+184274	ordre	Mesostigmata	Mésostigmates	seed-2026-06-23	
+184504	ordre	Mysida	Mysidacés	taxref-relu	
+185340	ordre	Neuroptera	Névroptères	seed-2026-06-23	
+184431	ordre	Notostraca	Notostracés	seed-2026-06-23	
+185356	ordre	Odonata	Odonates	seed-2026-06-23	
+183822	ordre	Opiliones	Opilions	seed-2026-06-23	
+185375	ordre	Orthoptera	Orthoptères	seed-2026-06-23	
+819755	ordre	Otidiformes	Outardes	taxref-relu	
+186103	ordre	Passeriformes	Passereaux	taxref-relu	Passériformes
+522722	ordre	Pelecaniformes	Pélécaniformes	seed-2026-06-23	
+186247	ordre	Perissodactyla	Périssodactyles	seed-2026-06-23	
+185698	ordre	Petromyzontiformes	Lamproies	inat-relu	Pétromyzontiformes
+770240	ordre	Phasmida	Phasmes	seed-2026-06-23	
+522786	ordre	Phoenicopteriformes	Phœnicoptériformes	seed-2026-06-23	
+	ordre	Phthiraptera	Phthiraptères	seed-2026-06-23	
+185463	ordre	Plecoptera	Plécoptères	seed-2026-06-23	
+185886	ordre	Pleuronectiformes	Poissons-plats	taxref-relu	
+	ordre	Podicipediformes	Podicipédiformes	seed-2026-06-23	
+184604	ordre	Protura	Protoures	seed-2026-06-23	
+183845	ordre	Pseudoscorpiones	Pseudoscorpions	seed-2026-06-23	
+	ordre	Psocoptera	Psocoptères	seed-2026-06-23	
+185515	ordre	Raphidioptera	Raphidioptères	seed-2026-06-23	
+186251	ordre	Rodentia	Rongeurs	seed-2026-06-23	
+185898	ordre	Scorpaeniformes	Scorpéniformes	seed-2026-06-23	
+183868	ordre	Scorpiones	Scorpions	seed-2026-06-23	
+185907	ordre	Siluriformes	Poissons-chats	taxref-relu	
+185518	ordre	Siphonaptera	Puces	taxref-relu	Siphonaptères
+183878	ordre	Solifugae	Solifuges	seed-2026-06-23	
+	ordre	Soricomorpha	Soricomorphes	seed-2026-06-23	
+186278	ordre	Squamata	Squamates	seed-2026-06-23	
+185530	ordre	Strepsiptera	Strepsiptères	seed-2026-06-23	
+186378	ordre	Stylommatophora	Stylommatophores	seed-2026-06-23	
+	ordre	Testudines	Chéloniens	seed-2026-06-23	
+185540	ordre	Thysanoptera	Thrips	inat-relu	Thysanoptères
+185549	ordre	Trichoptera	Trichoptères	seed-2026-06-23	
+186991	ordre	Tricladida	Triclades	editorial	
+185955	ordre	Urodela	Urodèles	seed-2026-06-23	
+826687	ordre	Venerida	Vénéroïdes	editorial	
+954836	ordre	Zoraptera	Zoraptères	seed-2026-06-23	
+185583	ordre	Zygentoma	Zygentomes	seed-2026-06-23	
+187410	famille	Acanthaceae	Acanthacées	taxref-relu	
+186053	famille	Accipitridae	Accipitridés	seed-2026-06-23	
+185378	famille	Acrididae	Acridiens	editorial	Acridides
+186115	famille	Aegithalidae	Orites	inat-relu	Aegithalidés
+185359	famille	Aeshnidae	Æschnidés	inat-relu	Aeshnidés
+186117	famille	Alaudidae	Alaudidés	seed-2026-06-23	
+444434	famille	Alytidae	Alytidés	taxref-relu	
+187466	famille	Amaryllidaceae	Amaryllidacées	seed-2026-06-23	
+185967	famille	Anatidae	Anatidés	seed-2026-06-23	
+186283	famille	Anguidae	Anguidés	seed-2026-06-23	
+185101	famille	Aphididae	Aphidiens	taxref-relu	
+187226	famille	Apiaceae	Apiacées	seed-2026-06-23	
+186019	famille	Ardeidae	Ardéidés	seed-2026-06-23	
+184810	famille	Asilidae	Asilidés	inat-relu	
+187227	famille	Asteraceae	Astéracées	seed-2026-06-23	
+185726	famille	Atherinidae	Athérines	inat-relu	
+186226	famille	Balaenopteridae	Balénoptéridés	inat-relu	
+187255	famille	Betulaceae	Bétulacées	seed-2026-06-23	
+199959	famille	Bombinatoridae	Bombinatoridés	taxref-relu	
+186119	famille	Bombycillidae	Jaseurs	inat-relu	Bombycillidés
+187402	famille	Boraginaceae	Boraginacées	seed-2026-06-23	
+186209	famille	Bovidae	Bovidés	inat-relu	
+185170	famille	Braconidae	Braconides	inat-relu	
+187230	famille	Brassicaceae	Brassicacées	seed-2026-06-23	
+185951	famille	Bufonidae	Bufonidés	seed-2026-06-23	
+184718	famille	Buprestidae	Buprestes	taxref-relu	
+185998	famille	Burhinidae	Œdicnèmes	inat-relu	Burhinidés
+819791	famille	Cacatuidae	Cacatoès	taxref-relu	
+185369	famille	Calopterygidae	Caloptérygidés	seed-2026-06-23	
+187425	famille	Campanulaceae	Campanulacées	seed-2026-06-23	
+186214	famille	Canidae	Canidés	seed-2026-06-23	
+184732	famille	Cantharidae	Téléphores	editorial	
+186173	famille	Caprimulgidae	Engoulevents	inat-relu	
+185934	famille	Caproidae	Poissons-sangliers	inat-relu	
+184615	famille	Carabidae	Carabidés	inat-relu	
+187285	famille	Caryophyllaceae	Caryophyllacées	seed-2026-06-23	
+186257	famille	Castoridae	Castors	taxref-relu	Castoridés
+184914	famille	Cecidomyiidae	Cécidomyies	taxref-relu	Cécidomyidés
+184643	famille	Cerambycidae	Capricornes	inat-relu	Cérambycidés
+184925	famille	Ceratopogonidae	Brûlots	inat-relu	Cératopogonidés
+186121	famille	Certhiidae	Grimpereaux	taxref-relu	
+186210	famille	Cervidae	Cervidés	seed-2026-06-23	
+186000	famille	Charadriidae	Charadriidés	seed-2026-06-23	
+186269	famille	Cheloniidae	Chéloniidés	taxref-relu	
+199206	famille	Chelydridae	Chélydridés	taxref-relu	
+184926	famille	Chironomidae	Chironomidés	taxref-relu	
+184644	famille	Chrysomelidae	Chrysomèles	taxref-relu	
+184992	famille	Cicadellidae	Cicadelles	taxref-relu	
+184988	famille	Cicadidae	Cigales	taxref-relu	
+186124	famille	Cinclidae	Cincles	taxref-relu	Cinclidés
+185759	famille	Cobitidae	Loches	editorial	Cobitidés
+184660	famille	Coccinellidae	Coccinelles	taxref-relu	Coccinellidés
+186346	famille	Cochlostomatidae	Cochlostomes	inat-relu	
+185371	famille	Coenagrionidae	Cœnagrionidés	seed-2026-06-23	
+186292	famille	Colubridae	Colubridés	seed-2026-06-23	
+186076	famille	Columbidae	Columbidés	seed-2026-06-23	
+185364	famille	Corduliidae	Corduliidés	seed-2026-06-23	
+185076	famille	Coreidae	Coréidés	inat-relu	
+185049	famille	Corixidae	Corises	taxref-relu	Corixidés
+186107	famille	Corvidae	Corvidés	seed-2026-06-23	
+187304	famille	Crassulaceae	Crassulacées	seed-2026-06-23	
+655502	famille	Cricetidae	Cricétidés	seed-2026-06-23	
+184931	famille	Culicidae	Moustiques	taxref-relu	Culicidés
+184685	famille	Curculionidae	Charançons	taxref-relu	Curculionidés
+187488	famille	Cyperaceae	Cypéracées	seed-2026-06-23	
+186227	famille	Delphinidae	Delphinidés	inat-relu	
+184636	famille	Dermestidae	Dermestidés	inat-relu	
+1019606	famille	Dermochelyidae	Dermochélyidés	taxref-relu	
+186036	famille	Diomedeidae	Albatros	taxref-relu	
+184837	famille	Drosophilidae	Drosophiles	taxref-relu	
+184616	famille	Dytiscidae	Dytiques	inat-relu	
+184735	famille	Elateridae	Taupins	taxref-relu	
+186129	famille	Emberizidae	Embérizidés	seed-2026-06-23	
+186274	famille	Emydidae	Émydidés	seed-2026-06-23	
+602182	famille	Erebidae	Érébidés	seed-2026-06-23	
+187379	famille	Ericaceae	Éricacées	seed-2026-06-23	
+186241	famille	Erinaceidae	Érinacéidés	seed-2026-06-23	
+185770	famille	Esocidae	Brochets	inat-relu	
+184736	famille	Eucnemidae	Faux-taupins	inat-relu	Eucnémidés
+187320	famille	Euphorbiaceae	Euphorbiacées	seed-2026-06-23	
+187235	famille	Fabaceae	Fabacées	seed-2026-06-23	
+187257	famille	Fagaceae	Fagacées	seed-2026-06-23	
+186058	famille	Falconidae	Falconidés	seed-2026-06-23	
+186221	famille	Felidae	Félins	inat-relu	Félidés
+185188	famille	Formicidae	Fourmis	taxref-relu	
+186130	famille	Fringillidae	Fringillidés	seed-2026-06-23	
+184463	famille	Gammaridae	Gammares	inat-relu	Gammaridés
+186038	famille	Gaviidae	Plongeons	taxref-relu	
+187393	famille	Gentianaceae	Gentianacées	seed-2026-06-23	
+185259	famille	Geometridae	Géométridés	seed-2026-06-23	
+184752	famille	Geotrupidae	Géotrupes	taxref-relu	
+187316	famille	Geraniaceae	Géraniacées	seed-2026-06-23	
+185360	famille	Gomphidae	Gomphidés	seed-2026-06-23	
+186062	famille	Gruidae	Grues	inat-relu	Gruidés
+185388	famille	Gryllidae	Grillons	inat-relu	Gryllidés
+184617	famille	Gyrinidae	Gyrins	inat-relu	
+186004	famille	Haematopodidae	Huîtriers	inat-relu	
+184618	famille	Haliplidae	Haliples	inat-relu	
+185346	famille	Hemerobiidae	Hémérobes	inat-relu	Hémérobiidés
+185266	famille	Hepialidae	Hépiales	inat-relu	
+185268	famille	Hesperiidae	Hespéridés	inat-relu	Hespériidés
+184846	famille	Hippoboscidae	Hippoboscidés	inat-relu	
+186135	famille	Hirundinidae	Hirondelles	taxref-relu	Hirundinidés
+184766	famille	Histeridae	Escarbots	inat-relu	Histeridés
+185952	famille	Hylidae	Hylidés	seed-2026-06-23	
+185171	famille	Ichneumonidae	Ichneumonides	inat-relu	
+184273	famille	Ixodidae	Tiques dures	inat-relu	Ixodidés
+187471	famille	Juncaceae	Joncacées	seed-2026-06-23	
+186286	famille	Lacertidae	Lacertidés	seed-2026-06-23	
+187240	famille	Lamiaceae	Lamiacées	seed-2026-06-23	
+186006	famille	Laridae	Laridés	seed-2026-06-23	
+188497	famille	Lepadidae	Anatifes	inat-relu	
+186245	famille	Leporidae	Léporidés	seed-2026-06-23	
+185374	famille	Lestidae	Lestes	editorial	Lestidés
+185365	famille	Libellulidae	Libellulidés	seed-2026-06-23	
+187464	famille	Liliaceae	Liliacées	seed-2026-06-23	
+186406	famille	Limacidae	Limacidés	editorial	
+184756	famille	Lucanidae	Lucanes	taxref-relu	
+185290	famille	Lycaenidae	Lycénidés	seed-2026-06-23	
+184368	famille	Lycosidae	Araignées-loups	taxref-relu	
+186374	famille	Lymnaeidae	Limnées	inat-relu	
+187344	famille	Malvaceae	Malvacées	seed-2026-06-23	
+184994	famille	Membracidae	Membracides	taxref-relu	
+186094	famille	Meropidae	Guêpiers	inat-relu	Méropidés
+184369	famille	Mimetidae	Araignées cannibales	taxref-relu	
+185028	famille	Miridae	Miridés	taxref-relu	
+186145	famille	Motacillidae	Motacillidés	seed-2026-06-23	
+186259	famille	Muridae	Muridés	seed-2026-06-23	
+186137	famille	Muscicapidae	Muscicapidés	seed-2026-06-23	
+186215	famille	Mustelidae	Mustélidés	seed-2026-06-23	
+185189	famille	Mutillidae	Mutilles	inat-relu	
+699191	famille	Natricidae	Natricidés	seed-2026-06-23	
+184672	famille	Nitidulidae	Nitidules	inat-relu	
+185285	famille	Noctuidae	Noctuelles	taxref-relu	Noctuidés
+185286	famille	Nolidae	Nolidés	editorial	
+185066	famille	Notonectidae	Notonectes	inat-relu	
+185291	famille	Nymphalidae	Nymphalidés	seed-2026-06-23	
+187367	famille	Onagraceae	Onagracées	seed-2026-06-23	
+187494	famille	Orchidaceae	Orchidacées	seed-2026-06-23	
+187866	famille	Ostreidae	Huîtres	inat-relu	Ostréidés
+186064	famille	Otididae	Outardes	taxref-relu	
+184374	famille	Oxyopidae	Araignées-lynx	taxref-relu	
+186055	famille	Pandionidae	Balbuzards	inat-relu	Pandionidés
+187296	famille	Papaveraceae	Papavéracées	seed-2026-06-23	
+185292	famille	Papilionidae	Papilionidés	seed-2026-06-23	
+186141	famille	Paridae	Mésanges	taxref-relu	Paridés
+186146	famille	Passeridae	Passéridés	seed-2026-06-23	
+186023	famille	Pelecanidae	Pélicans	inat-relu	
+185945	famille	Pelobatidae	Pélobatidés	taxref-relu	
+185946	famille	Pelodytidae	Pélodytes	inat-relu	Pélodytidés
+185832	famille	Percidae	Percidés	editorial	
+186047	famille	Phalacrocoracidae	Cormorans	taxref-relu	
+185979	famille	Phasianidae	Phasianidés	seed-2026-06-23	
+186217	famille	Phocidae	Phoques	taxref-relu	Phocidés
+186230	famille	Phocoenidae	Marsouins	inat-relu	Phocœnidés
+186025	famille	Phoenicopteridae	Flamants	inat-relu	
+618462	famille	Phyllodactylidae	Phyllodactylidés	taxref-relu	
+885360	famille	Phylloscopidae	Pouillots	inat-relu	Phylloscopidés
+186376	famille	Physidae	Physes	inat-relu	
+186168	famille	Picidae	Picidés	seed-2026-06-23	
+714314	famille	Pieridae	Piéridés	seed-2026-06-23	
+187213	famille	Pinaceae	Pinacées	seed-2026-06-23	
+185948	famille	Pipidae	Pipidés	taxref-relu	
+187418	famille	Plantaginaceae	Plantaginacées	seed-2026-06-23	
+185372	famille	Platycnemididae	Platycnémididés	seed-2026-06-23	
+187444	famille	Poaceae	Poacées	seed-2026-06-23	
+351923	famille	Podicipedidae	Grèbes	taxref-relu	
+187274	famille	Polygonaceae	Polygonacées	seed-2026-06-23	
+185190	famille	Pompilidae	Pompiles	inat-relu	Pompilidés
+187383	famille	Primulaceae	Primulacées	seed-2026-06-23	
+186218	famille	Procyonidae	Procyonidés	inat-relu	
+186148	famille	Prunellidae	Accenteurs	inat-relu	
+443079	famille	Psathyrellaceae	Psathyrellacées	inat-relu	
+185308	famille	Psychidae	Psychés	inat-relu	
+186067	famille	Rallidae	Rallidés	seed-2026-06-23	
+185954	famille	Ranidae	Ranidés	seed-2026-06-23	
+187290	famille	Ranunculaceae	Renonculacées	seed-2026-06-23	
+185030	famille	Reduviidae	Réduves	inat-relu	
+186152	famille	Regulidae	Roitelets	inat-relu	
+186238	famille	Rhinolophidae	Rhinolophes	inat-relu	Rhinolophidés
+187311	famille	Rosaceae	Rosacées	seed-2026-06-23	
+187397	famille	Rubiaceae	Rubiacées	seed-2026-06-23	
+185960	famille	Salamandridae	Salamandridés	seed-2026-06-23	
+187249	famille	Salicaceae	Salicacées	seed-2026-06-23	
+185896	famille	Salmonidae	Salmonidés	editorial	
+184381	famille	Salticidae	Saltiques	inat-relu	Salticides
+655482	famille	Sciuridae	Sciuridés	seed-2026-06-23	
+186010	famille	Scolopacidae	Scolopacidés	seed-2026-06-23	
+187408	famille	Scrophulariaceae	Scrofulariacées	seed-2026-06-23	
+186182	famille	Scyliorhinidae	Roussettes	inat-relu	
+185302	famille	Sesiidae	Sésies	inat-relu	
+186154	famille	Sittidae	Sittelles	inat-relu	
+186242	famille	Soricidae	Musaraignes	taxref-relu	Soricidés
+185224	famille	Sphingidae	Sphinx	taxref-relu	Sphingidés
+186012	famille	Stercorariidae	Labbes	taxref-relu	Stercorariidés
+186176	famille	Strigidae	Strigidés	seed-2026-06-23	
+186158	famille	Sturnidae	Sturnidés	seed-2026-06-23	
+186211	famille	Suidae	Suidés	seed-2026-06-23	
+186049	famille	Sulidae	Fous	inat-relu	Sulidés
+186160	famille	Sylviidae	Sylviidés	seed-2026-06-23	
+184888	famille	Syrphidae	Syrphes	taxref-relu	
+184889	famille	Tabanidae	Taons	taxref-relu	
+186243	famille	Talpidae	Talpidés	seed-2026-06-23	
+184714	famille	Tenebrionidae	Ténébrions	taxref-relu	Ténébrionidés
+185211	famille	Tenthredinidae	Tenthrèdes	inat-relu	
+186275	famille	Testudinidae	Tortues terrestres	inat-relu	Testudinidés
+185399	famille	Tettigoniidae	Sauterelles	inat-relu	
+184390	famille	Thomisidae	Araignées-crabes	taxref-relu	
+184950	famille	Tipulidae	Tipules	inat-relu	
+185313	famille	Tortricidae	Tordeuses	taxref-relu	
+186122	famille	Troglodytidae	Troglodytes	inat-relu	
+186139	famille	Turdidae	Turdidés	seed-2026-06-23	
+185990	famille	Upupidae	Huppes	taxref-relu	Upupidés
+187262	famille	Urticaceae	Urticacées	taxref-relu	
+186239	famille	Vespertilionidae	Vespertilionidés	seed-2026-06-23	
+185194	famille	Vespidae	Vespidés	inat-relu	
+187351	famille	Violaceae	Violacées	seed-2026-06-23	
+186293	famille	Viperidae	Vipéridés	seed-2026-06-23	
+185330	famille	Zygaenidae	Zygénidés	seed-2026-06-23	
+222189	espece	Byturus tomentosus	Ver des framboises	taxref-relu	
+54762	espece	Eriogaster catax	Bombyx Evérie	inat-relu	
+10502	espece	Lucanus cervus	Lucane cerf-volant	taxref-relu	
+223164	espece	Stictoleptura rubra	Lepture rouge	taxref-relu	

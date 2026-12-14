@@ -1,0 +1,73 @@
+# SPDX-FileCopyrightText: 2026 Mathias Broutin (NatureEnLigne)
+# SPDX-License-Identifier: AGPL-3.0-only
+
+name: Build (type-check prod)
+
+# Gate de build de PRODUCTION avant merge sur `main`. Rejoue la commande EXACTE
+# lancée par Netlify (`npm run build:prod`), donc tout ce qui casserait le
+# déploiement casse ici, en amont.
+#
+# Pourquoi ce job existe (incident 2026-07-09) :
+#   Le déploiement Netlify de prod (`main`) a échoué sur une erreur de type d'un
+#   route handler App Router — `export async function GET(req?: Request)` : Next.js
+#   rejette un 1er argument optionnel (`Request | undefined`). La suite E2E
+#   lance l'app avec `npm run dev` (playwright.config.ts) ; or
+#   `next dev` NE synthétise PAS les validateurs de type des route handlers —
+#   seul `next build` le fait. La CI ne pouvait donc structurellement pas voir
+#   l'erreur. Ce job referme l'écart « ça tourne en dev / ça casse au build prod ».
+#
+# AUCUNE base de données : les routes API sont `force-dynamic` (non pré-rendues),
+# le build ne touche pas Postgres. `AUTH_SECRET` factice pour l'init NextAuth v5
+# (valeur jetable et non sensible, JAMAIS le secret de prod).
+#
+# Lecture seule : ce flux n'écrit rien dans le dépôt et ne lit aucun secret.
+# `paths-ignore` et `concurrency` économisent le temps de CI : une poussée qui ne touche
+# que la documentation ne reconstruit pas, et une poussée plus récente annule la précédente.
+# Sur `main` seulement : une branche de travail se construit par sa proposition vers `main`.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '_*/**'
+      - 'docs/**'
+      - '**.md'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: npm run build:prod (identique Netlify)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build production (remove-debug-logs + lint:style + next build)
+        # Commande identique à `build.command` de netlify.toml. Un échec ici =
+        # un échec de déploiement Netlify garanti → on bloque AVANT le merge.
+        env:
+          # AUTH_SECRET factice : NextAuth v5 refuse de s'initialiser sans secret.
+          # Valeur JETABLE, non sensible (pas de DB, pas de session réelle en CI) —
+          # ce n'est PAS le secret de prod (Netlify/Coolify), qui ne vit jamais ici.
+          AUTH_SECRET: 'ci-build-dummy-auth-secret-no-prod-no-db'
+          CI: 'true'
+        run: npm run build:prod

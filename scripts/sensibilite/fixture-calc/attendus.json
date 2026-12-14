@@ -1,0 +1,448 @@
+{
+  "observations": [
+    {
+      "cas": "CAS-01",
+      "id_synthese": 1,
+      "cd_ref": 9001001,
+      "niveau_strict": "2",
+      "niveau_prudent": "2",
+      "niveau": "2",
+      "origine": "referentiel",
+      "motif": "15 février dans la période 01-01..03-31 de la règle",
+      "couche": {
+        "grain": "maille10",
+        "origine": "referentiel",
+        "escalade": false,
+        "motif": "niveau 2, P1 dans la maille E60N690"
+      }
+    },
+    {
+      "cas": "CAS-02",
+      "id_synthese": 2,
+      "cd_ref": 9001001,
+      "niveau_strict": "0",
+      "niveau_prudent": "0",
+      "niveau": "0",
+      "origine": "non_sensible",
+      "motif": "15 juillet hors période, même taxon, même lieu",
+      "couche": {
+        "grain": "precis",
+        "origine": "non_sensible",
+        "escalade": false,
+        "motif": "niveau 0 : diffusée au précis"
+      }
+    },
+    {
+      "cas": "CAS-03",
+      "id_synthese": 3,
+      "cd_ref": 9001002,
+      "niveau_strict": "2",
+      "niveau_prudent": "2",
+      "niveau": "2",
+      "origine": "referentiel",
+      "motif": "15 décembre dans la période 11-01..12-31 de la première moitié de la règle scindée",
+      "couche": {
+        "grain": "maille10",
+        "origine": "referentiel",
+        "escalade": false,
+        "motif": "niveau 2, P1 dans la maille E60N690"
+      }
+    },
+    {
+      "cas": "CAS-03",
+      "id_synthese": 4,
+      "cd_ref": 9001002,
+      "niveau_strict": "2",
+      "niveau_prudent": "2",
+      "niveau": "2",
+      "origine": "referentiel",
+      "motif": "15 janvier dans la période 01-01..02-28 de la seconde moitié de la règle scindée",
+      "couche": {
+        "grain": "maille10",
+        "origine": "referentiel",
+        "escalade": false,
+        "motif": "niveau 2, P1 dans la maille E60N690"
+      }
+    },
+    {
+      "cas": "CAS-04",
+      "id_synthese": 5,
+      "cd_ref": 9001003,
+      "niveau_strict": "0",
+      "niveau_prudent": "0",
+      "niveau": "0",
+      "origine": "non_sensible",
+      "motif": "1990 : année courante − 20 > 1990, la durée est expirée",
+      "couche": {
+        "grain": "precis",
+        "origine": "non_sensible",
+        "escalade": false,
+        "motif": "niveau 0 : diffusée au précis"
+      }
+    },
+    {
+      "cas": "CAS-05",
+      "id_synthese": 6,
+      "cd_ref": 9001003,
+      "niveau_strict": "1",
+      "niveau_prudent": "1",
+      "niveau": "1",
+      "origine": "referentiel",
+      "motif": "2020 : dans les 20 ans",
+      "couche": {
+        "grain": "commune",
+        "origine": "referentiel",
+        "escalade": false,
+        "motif": "niveau 1, P1 dans la commune C1"
+      }
+    },
+    {
+      "cas": "CAS-06",
+      "id_synthese": 7,
+      "cd_ref": 9001010,
+      "niveau_strict": "3",
+      "niveau_prudent": "3",
+      "niveau": "3",
+      "origine": "referentiel",
+      "motif": "observation au rang du genre qui porte la règle",
+      "couche": {
+        "grain": "departement",
+        "origine": "referentiel",
+        "escalade": false,
+        "motif": "niveau 3, P1 dans le département J1"
+      }
+    },
+    {
+      "cas": "CAS-07",
+      "id_synthese": 8,
+      "cd_ref": 9001011,
+      "niveau_strict": null,
+      "niveau_prudent": null,
+      "niveau": "0",
+      "origine": "non_sensible",
+      "motif": "la vue des règles du moteur ne descend pas aux fils : l’espèce n’a aucune règle, le moteur n’est pas appelé",
+      "couche": {
+        "grain": "precis",
+        "origine": "non_sensible",
+        "escalade": false,
+        "motif": "niveau 0 : diffusée au précis"
+      }
+    },
+    {
+      "cas": "CAS-08",
+      "id_synthese": 9,
+      "cd_ref": 9001020,
+      "niveau_strict": "1b",
+      "niveau_prudent": "1b",
+      "niveau": "1b",
+      "origine": "referentiel",
+      "motif": "règle posée sur le synonyme, ramenée au cd_ref par la vue",
+      "couche": {
+        "grain": "maille10",
+        "origine": "referentiel",
+        "escalade": true,
+        "motif": "niveau 1b, aucune maille 5 km : monte à la maille 10 km, l’origine reste referentiel"
+      }
+    },
+    {
+      "cas": "CAS-09",
+      "id_synthese": 10,
+      "cd_ref": 9001020,
+      "niveau_strict": "1b",
+      "niveau_prudent": "1b",
+      "niveau": "1b",
+      "origine": "referentiel",
+      "motif": "saisie sous le synonyme, regroupée sur le cd_ref",
+      "couche": {
+        "grain": "maille10",
+        "origine": "referentiel",
+        "escalade": true,
+        "motif": "idem, saisie sous le synonyme"
+      }
+    },
+    {
+      "cas": "CAS-10",
+      "id_synthese": 11,
+      "cd_ref": 9001030,
+      "niveau_strict": "2",
+      "niveau_prudent": "2",
+      "niveau": "2",
+      "origine": "referentiel",
+      "motif": "polygone à cheval : il touche J1, la règle s’applique (st_intersects)",
+      "couche": {
+        "grain": "non_diffuse",
+        "origine": "referentiel",
+        "escalade": true,
+        "motif": "polygone à cheval sur deux mailles et deux départements : aucune unité ne le contient"
+      }
+    },
+    {
+      "cas": "CAS-11",
+      "id_synthese": 12,
+      "cd_ref": 9001030,
+      "niveau_strict": "0",
+      "niveau_prudent": "0",
+      "niveau": "0",
+      "origine": "non_sensible",
+      "motif": "entièrement dans J2, la règle ne vise que J1",
+      "couche": {
+        "grain": "precis",
+        "origine": "non_sensible",
+        "escalade": false,
+        "motif": "niveau 0 : diffusée au précis"
+      }
+    },
+    {
+      "cas": "CAS-12",
+      "id_synthese": 13,
+      "cd_ref": 9001030,
+      "niveau_strict": "2",
+      "niveau_prudent": "2",
+      "niveau": "2",
+      "origine": "referentiel",
+      "motif": "un contact de bord suffit (§15)",
+      "couche": {
+        "grain": "non_diffuse",
+        "origine": "referentiel",
+        "escalade": true,
+        "motif": "point au coin de quatre mailles et sur la frontière J1/J2 : aucune cellule ne le contient"
+      }
+    },
+    {
+      "cas": "CAS-13",
+      "id_synthese": 14,
+      "cd_ref": 9001040,
+      "niveau_strict": "1b",
+      "niveau_prudent": "1b",
+      "niveau": "1b",
+      "origine": "referentiel",
+      "motif": "maximum par tri de texte : 1b passe devant 1",
+      "couche": {
+        "grain": "maille10",
+        "origine": "referentiel",
+        "escalade": true,
+        "motif": "niveau 1b, aucune maille 5 km"
+      }
+    },
+    {
+      "cas": "CAS-14",
+      "id_synthese": 15,
+      "cd_ref": 9001041,
+      "niveau_strict": "2",
+      "niveau_prudent": "2",
+      "niveau": "2",
+      "origine": "referentiel",
+      "motif": "maximum par tri de texte : 2 passe devant 1b",
+      "couche": {
+        "grain": "maille10",
+        "origine": "referentiel",
+        "escalade": false,
+        "motif": "niveau 2"
+      }
+    },
+    {
+      "cas": "CAS-15",
+      "id_synthese": 16,
+      "cd_ref": 9001050,
+      "niveau_strict": "0",
+      "niveau_prudent": "2",
+      "niveau": "2",
+      "origine": "referentiel_prudent",
+      "motif": "statut biologique NULL : le moteur ignore la règle, le repli prudent la rend candidate",
+      "couche": {
+        "grain": "maille10",
+        "origine": "referentiel_prudent",
+        "escalade": false,
+        "motif": "niveau 2 par repli prudent : l’escalade n’y est pour rien, l’origine le dit"
+      }
+    },
+    {
+      "cas": "CAS-16",
+      "id_synthese": 17,
+      "cd_ref": 9001050,
+      "niveau_strict": "2",
+      "niveau_prudent": "2",
+      "niveau": "2",
+      "origine": "referentiel",
+      "motif": "Hibernation figure dans les critères",
+      "couche": {
+        "grain": "maille10",
+        "origine": "referentiel",
+        "escalade": false,
+        "motif": "niveau 2"
+      }
+    },
+    {
+      "cas": "CAS-17",
+      "id_synthese": 18,
+      "cd_ref": 9001050,
+      "niveau_strict": "0",
+      "niveau_prudent": "0",
+      "niveau": "0",
+      "origine": "non_sensible",
+      "motif": "Reproduction est renseignée et absente des critères : pas de prudence sur une valeur connue",
+      "couche": {
+        "grain": "precis",
+        "origine": "non_sensible",
+        "escalade": false,
+        "motif": "niveau 0 : diffusée au précis"
+      }
+    },
+    {
+      "cas": "CAS-18",
+      "id_synthese": 19,
+      "cd_ref": 9001050,
+      "niveau_strict": "2",
+      "niveau_prudent": "2",
+      "niveau": "2",
+      "origine": "referentiel",
+      "motif": "Non renseigné figure dans les critères, comme à l’import du référentiel (§15)",
+      "couche": {
+        "grain": "maille10",
+        "origine": "referentiel",
+        "escalade": false,
+        "motif": "niveau 2"
+      }
+    },
+    {
+      "cas": "CAS-19",
+      "id_synthese": 20,
+      "cd_ref": 9001060,
+      "niveau_strict": "0",
+      "niveau_prudent": "2",
+      "niveau": "2",
+      "origine": "referentiel_prudent",
+      "motif": "méthode NULL, cas du Grand rhinolophe SiRF",
+      "couche": {
+        "grain": "maille10",
+        "origine": "referentiel_prudent",
+        "escalade": false,
+        "motif": "le cas du Grand rhinolophe SiRF : maille 10 km, repli prudent"
+      }
+    },
+    {
+      "cas": "CAS-20",
+      "id_synthese": 21,
+      "cd_ref": 9001060,
+      "niveau_strict": "0",
+      "niveau_prudent": "0",
+      "niveau": "0",
+      "origine": "non_sensible",
+      "motif": "Entendu n’est pas un critère de la règle",
+      "couche": {
+        "grain": "precis",
+        "origine": "non_sensible",
+        "escalade": false,
+        "motif": "niveau 0 : diffusée au précis"
+      }
+    },
+    {
+      "cas": "CAS-21",
+      "id_synthese": 22,
+      "cd_ref": 9001060,
+      "niveau_strict": "2",
+      "niveau_prudent": "2",
+      "niveau": "2",
+      "origine": "referentiel",
+      "motif": "Nid/Gîte est un critère de la règle",
+      "couche": {
+        "grain": "maille10",
+        "origine": "referentiel",
+        "escalade": false,
+        "motif": "niveau 2"
+      }
+    },
+    {
+      "cas": "CAS-22",
+      "id_synthese": 23,
+      "cd_ref": 9001070,
+      "niveau_strict": "0",
+      "niveau_prudent": "1",
+      "niveau": "1",
+      "origine": "referentiel_prudent",
+      "motif": "statut biologique renseigné, comportement NULL : seul le type manquant est élargi",
+      "couche": {
+        "grain": "commune",
+        "origine": "referentiel_prudent",
+        "escalade": false,
+        "motif": "niveau 1 par repli prudent, commune C1"
+      }
+    },
+    {
+      "cas": "CAS-23",
+      "id_synthese": 24,
+      "cd_ref": 9001080,
+      "niveau_strict": "1",
+      "niveau_prudent": "3",
+      "niveau": "3",
+      "origine": "referentiel_prudent",
+      "motif": "la règle sans critère donne 1, la règle à méthode manquante donne 3 ; on retient 3",
+      "couche": {
+        "grain": "departement",
+        "origine": "referentiel_prudent",
+        "escalade": false,
+        "motif": "niveau 3 par repli prudent"
+      }
+    },
+    {
+      "cas": "CAS-24",
+      "id_synthese": 25,
+      "cd_ref": 9001090,
+      "niveau_strict": null,
+      "niveau_prudent": null,
+      "niveau": "0",
+      "origine": "non_sensible",
+      "motif": "aucune règle : niveau 0 sans appeler le moteur",
+      "couche": {
+        "grain": "precis",
+        "origine": "non_sensible",
+        "escalade": false,
+        "motif": "niveau 0 : diffusée au précis"
+      }
+    },
+    {
+      "cas": "CAS-25",
+      "id_synthese": 26,
+      "cd_ref": null,
+      "niveau_strict": null,
+      "niveau_prudent": null,
+      "niveau": null,
+      "origine": "defaut",
+      "motif": "taxon absent de TaxRef : rien n’est évaluable, jamais non_sensible",
+      "couche": null
+    },
+    {
+      "cas": "CAS-26",
+      "id_synthese": 27,
+      "cd_ref": 9001050,
+      "niveau_strict": null,
+      "niveau_prudent": null,
+      "niveau": null,
+      "origine": "defaut",
+      "motif": "géométrie absente : aucune zone ne peut être testée",
+      "couche": {
+        "grain": "non_diffuse",
+        "origine": "defaut",
+        "escalade": false,
+        "motif": "niveau calculé en defaut (géométrie absente) : non diffusée, jamais 0"
+      }
+    },
+    {
+      "cas": "CAS-27",
+      "id_synthese": 28,
+      "cd_ref": 9001030,
+      "niveau_strict": "0",
+      "niveau_prudent": "0",
+      "niveau": "0",
+      "origine": "non_sensible",
+      "motif": "commune leurre de code J1 dans J2 : la zone de la règle est le DÉPARTEMENT J1",
+      "couche": {
+        "grain": "precis",
+        "origine": "non_sensible",
+        "escalade": false,
+        "motif": "niveau 0 : diffusée au précis"
+      }
+    }
+  ],
+  "couche_absente": "couche = null : l’observation n’entre pas dans la couche (taxon absent de TaxRef, l’adaptateur web joint taxref) ; son niveau est écrit en defaut mais jamais lu"
+}

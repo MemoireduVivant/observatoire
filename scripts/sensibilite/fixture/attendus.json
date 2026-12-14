@@ -1,0 +1,856 @@
+{
+  "_lisez_moi": "Attendus de la fixture F-diff, ÉCRITS À LA MAIN depuis le croquis de donnees.sql, jamais générés en exécutant la couche. Une entrée par observation. zones : liste EXHAUSTIVE des zones publiques où l'observation apparaît, sur les types de zone_types_publics ; toute autre zone de ces types ne doit jamais la montrer. unite : la cellule de diffusion, null pour precis et non_diffuse. comptee : l'observation entre dans les totaux (nombre d'observations et d'espèces). origine : sensi_origine, l'origine du niveau (cadrage §9.2). escalade : la géométrie a fait monter le grain au-dessus du plancher. Grilles M1, M2, M20 et M50 (story backlog-sensibilite-5b) : seules les cellules de donnees.sql existent ; une observation n'apparaît jamais dans une grille plus fine que son grain (commune et maille5 : à partir de M5 ; maille10 : à partir de M10 ; departement : aucune grille).",
+  "version": 4,
+  "date_reference": "2026-06-15",
+  "types_zone_publics": ["COM", "EPCI", "ZNIEFF1", "M10", "ENS", "PNR", "RNN", "M1", "M2", "M20", "M50"],
+  "observations": [
+    {
+      "cas": "CAS-01", "id_synthese": 1, "cd_ref": 9000001, "grain": "precis", "unite": null, "comptee": true, "origine": "moteur_base", "escalade": false,
+      "motif": "niveau 0 : diffusée par sa propre géométrie, rattachée aux seules zones qu'elle touche",
+      "zones": [
+        { "type_code": "COM", "area_code": "J0001", "appartenance": "exacte" },
+        { "type_code": "EPCI", "area_code": "J-EPCI-1", "appartenance": "exacte" },
+        { "type_code": "M10", "area_code": "10kmL93E060N690", "appartenance": "exacte" },
+        { "type_code": "M1", "area_code": "1kmL93E0603N6903", "appartenance": "exacte" },
+        { "type_code": "M2", "area_code": "2kmL93E0602N6902", "appartenance": "exacte" },
+        { "type_code": "M20", "area_code": "20kmL93E060N690", "appartenance": "exacte" },
+        { "type_code": "M50", "area_code": "50kmL93E060N690", "appartenance": "exacte" }
+      ]
+    },
+    {
+      "cas": "CAS-02", "id_synthese": 2, "cd_ref": 9000002, "grain": "commune", "unite": { "type_code": "COM", "area_code": "J0002" }, "comptee": true, "origine": "moteur_base", "escalade": false,
+      "motif": "niveau 1 : unité = commune B, diluée à tout ce qui partage une surface avec B, pas aux communes qui ne la touchent que par un bord",
+      "zones": [
+        { "type_code": "COM", "area_code": "J0002", "appartenance": "diluee" },
+        { "type_code": "EPCI", "area_code": "J-EPCI-1", "appartenance": "diluee" },
+        { "type_code": "ZNIEFF1", "area_code": "J-ZN-1", "appartenance": "diluee" },
+        { "type_code": "M10", "area_code": "10kmL93E060N690", "appartenance": "diluee" },
+        { "type_code": "M10", "area_code": "10kmL93E061N690", "appartenance": "diluee" },
+        { "type_code": "M10", "area_code": "10kmL93E060N691", "appartenance": "diluee" },
+        { "type_code": "M10", "area_code": "10kmL93E061N691", "appartenance": "diluee" },
+        { "type_code": "M20", "area_code": "20kmL93E060N690", "appartenance": "diluee" },
+        { "type_code": "M50", "area_code": "50kmL93E060N690", "appartenance": "diluee" }
+      ]
+    },
+    {
+      "cas": "CAS-03", "id_synthese": 3, "cd_ref": 9000002, "grain": "maille5", "unite": { "type_code": "M5", "area_code": "5kmL93E0610N6900" }, "comptee": true, "origine": "moteur_base", "escalade": false,
+      "motif": "niveau 1b : unité = la maille 5 km qui la contient, diluée à B, à l'EPCI et à la maille 10 km mère",
+      "zones": [
+        { "type_code": "COM", "area_code": "J0002", "appartenance": "diluee" },
+        { "type_code": "EPCI", "area_code": "J-EPCI-1", "appartenance": "diluee" },
+        { "type_code": "M10", "area_code": "10kmL93E061N690", "appartenance": "diluee" },
+        { "type_code": "M20", "area_code": "20kmL93E060N690", "appartenance": "diluee" },
+        { "type_code": "M50", "area_code": "50kmL93E060N690", "appartenance": "diluee" }
+      ]
+    },
+    {
+      "cas": "CAS-04", "id_synthese": 4, "cd_ref": 9000002, "grain": "maille10", "unite": { "type_code": "M10", "area_code": "10kmL93E060N690" }, "comptee": true, "origine": "moteur_base", "escalade": false,
+      "motif": "niveau 2 : observée dans A, diluée à toute sa maille 10 km, donc aussi à B et à la ZNIEFF",
+      "zones": [
+        { "type_code": "COM", "area_code": "J0001", "appartenance": "diluee" },
+        { "type_code": "COM", "area_code": "J0002", "appartenance": "diluee" },
+        { "type_code": "EPCI", "area_code": "J-EPCI-1", "appartenance": "diluee" },
+        { "type_code": "ZNIEFF1", "area_code": "J-ZN-1", "appartenance": "diluee" },
+        { "type_code": "M10", "area_code": "10kmL93E060N690", "appartenance": "diluee" },
+        { "type_code": "M20", "area_code": "20kmL93E060N690", "appartenance": "diluee" },
+        { "type_code": "M50", "area_code": "50kmL93E060N690", "appartenance": "diluee" }
+      ]
+    },
+    {
+      "cas": "CAS-05", "id_synthese": 5, "cd_ref": 9000002, "grain": "departement", "unite": { "type_code": "DEP", "area_code": "J1" }, "comptee": true, "origine": "moteur_base", "escalade": false,
+      "motif": "niveau 3 : contenance, aucune zone publique ne contient le département, elle ne compte que dans les totaux",
+      "zones": []
+    },
+    {
+      "cas": "CAS-06", "id_synthese": 6, "cd_ref": 9000004, "grain": "non_diffuse", "unite": null, "comptee": false, "origine": "moteur_base", "escalade": false,
+      "motif": "niveau 4 : exclue partout, totaux compris ; son taxon n'a aucune autre observation, il n'a pas de fiche",
+      "zones": []
+    },
+    {
+      "cas": "CAS-07", "id_synthese": 7, "cd_ref": 9000002, "grain": "maille10", "unite": { "type_code": "M10", "area_code": "10kmL93E060N690" }, "comptee": true, "origine": "source", "escalade": false,
+      "motif": "1b combiné au floutage 10 km déjà fait par la source : le plus large l'emporte",
+      "zones": [
+        { "type_code": "COM", "area_code": "J0001", "appartenance": "diluee" },
+        { "type_code": "COM", "area_code": "J0002", "appartenance": "diluee" },
+        { "type_code": "EPCI", "area_code": "J-EPCI-1", "appartenance": "diluee" },
+        { "type_code": "ZNIEFF1", "area_code": "J-ZN-1", "appartenance": "diluee" },
+        { "type_code": "M10", "area_code": "10kmL93E060N690", "appartenance": "diluee" },
+        { "type_code": "M20", "area_code": "20kmL93E060N690", "appartenance": "diluee" },
+        { "type_code": "M50", "area_code": "50kmL93E060N690", "appartenance": "diluee" }
+      ]
+    },
+    {
+      "cas": "CAS-08", "id_synthese": 8, "cd_ref": 9000002, "grain": "maille10", "unite": { "type_code": "M10", "area_code": "10kmL93E060N690" }, "comptee": true, "origine": "source", "escalade": false,
+      "motif": "niveau vide d'une source « au précis » mais floutée à 10 km par la source : la composante vide n'efface pas le plancher",
+      "zones": [
+        { "type_code": "COM", "area_code": "J0001", "appartenance": "diluee" },
+        { "type_code": "COM", "area_code": "J0002", "appartenance": "diluee" },
+        { "type_code": "EPCI", "area_code": "J-EPCI-1", "appartenance": "diluee" },
+        { "type_code": "ZNIEFF1", "area_code": "J-ZN-1", "appartenance": "diluee" },
+        { "type_code": "M10", "area_code": "10kmL93E060N690", "appartenance": "diluee" },
+        { "type_code": "M20", "area_code": "20kmL93E060N690", "appartenance": "diluee" },
+        { "type_code": "M50", "area_code": "50kmL93E060N690", "appartenance": "diluee" }
+      ]
+    },
+    {
+      "cas": "CAS-09", "id_synthese": 9, "cd_ref": 9000005, "grain": "precis", "unite": null, "comptee": true, "origine": "moteur_base", "escalade": false,
+      "motif": "taxon mixte, observation libre : présence exacte dans B, jamais rétrogradée par sa voisine sensible",
+      "zones": [
+        { "type_code": "COM", "area_code": "J0002", "appartenance": "exacte" },
+        { "type_code": "EPCI", "area_code": "J-EPCI-1", "appartenance": "exacte" },
+        { "type_code": "M10", "area_code": "10kmL93E061N690", "appartenance": "exacte" },
+        { "type_code": "M20", "area_code": "20kmL93E060N690", "appartenance": "exacte" },
+        { "type_code": "M50", "area_code": "50kmL93E060N690", "appartenance": "exacte" }
+      ]
+    },
+    {
+      "cas": "CAS-09", "id_synthese": 10, "cd_ref": 9000005, "grain": "maille10", "unite": { "type_code": "M10", "area_code": "10kmL93E061N690" }, "comptee": true, "origine": "moteur_base", "escalade": false,
+      "motif": "taxon mixte, observation de niveau 2 dans la même commune : présence diluée, jamais promue en exacte",
+      "zones": [
+        { "type_code": "COM", "area_code": "J0002", "appartenance": "diluee" },
+        { "type_code": "EPCI", "area_code": "J-EPCI-1", "appartenance": "diluee" },
+        { "type_code": "M10", "area_code": "10kmL93E061N690", "appartenance": "diluee" },
+        { "type_code": "M20", "area_code": "20kmL93E060N690", "appartenance": "diluee" },
+        { "type_code": "M50", "area_code": "50kmL93E060N690", "appartenance": "diluee" }
+      ]
+    },
+    {
+      "cas": "CAS-10", "id_synthese": 11, "cd_ref": 9000001, "grain": "commune", "unite": { "type_code": "COM", "area_code": "J0001" }, "comptee": true, "origine": "moteur_base", "escalade": false,
+      "motif": "niveau 1 dans A : diluée à la ZNIEFF à cheval sur A et B, pas à B",
+      "zones": [
+        { "type_code": "COM", "area_code": "J0001", "appartenance": "diluee" },
+        { "type_code": "EPCI", "area_code": "J-EPCI-1", "appartenance": "diluee" },
+        { "type_code": "ZNIEFF1", "area_code": "J-ZN-1", "appartenance": "diluee" },
+        { "type_code": "M10", "area_code": "10kmL93E060N690", "appartenance": "diluee" },
+        { "type_code": "M10", "area_code": "10kmL93E060N691", "appartenance": "diluee" },
+        { "type_code": "M20", "area_code": "20kmL93E060N690", "appartenance": "diluee" },
+        { "type_code": "M50", "area_code": "50kmL93E060N690", "appartenance": "diluee" }
+      ]
+    },
+    {
+      "cas": "CAS-11", "id_synthese": 12, "cd_ref": 9000002, "grain": "departement", "unite": { "type_code": "DEP", "area_code": "J1" }, "comptee": true, "origine": "moteur_base", "escalade": true,
+      "motif": "niveau 2 mais à cheval sur deux mailles 10 km : aucune ne la couvre, elle monte au département",
+      "zones": []
+    },
+    {
+      "cas": "CAS-12", "id_synthese": 13, "cd_ref": 9000002, "grain": "maille10", "unite": { "type_code": "M10", "area_code": "10kmL93E060N690" }, "comptee": true, "origine": "moteur_base", "escalade": true,
+      "motif": "niveau 1b dans A mais à cheval sur deux mailles 5 km : elle monte à la maille 10 km, jamais ne redescend à la commune",
+      "zones": [
+        { "type_code": "COM", "area_code": "J0001", "appartenance": "diluee" },
+        { "type_code": "COM", "area_code": "J0002", "appartenance": "diluee" },
+        { "type_code": "EPCI", "area_code": "J-EPCI-1", "appartenance": "diluee" },
+        { "type_code": "ZNIEFF1", "area_code": "J-ZN-1", "appartenance": "diluee" },
+        { "type_code": "M10", "area_code": "10kmL93E060N690", "appartenance": "diluee" },
+        { "type_code": "M20", "area_code": "20kmL93E060N690", "appartenance": "diluee" },
+        { "type_code": "M50", "area_code": "50kmL93E060N690", "appartenance": "diluee" }
+      ]
+    },
+    {
+      "cas": "CAS-13", "id_synthese": 14, "cd_ref": 9000002, "grain": "maille5", "unite": { "type_code": "M5", "area_code": "5kmL93E0605N6900" }, "comptee": true, "origine": "moteur_base", "escalade": true,
+      "motif": "niveau 1, point sur la frontière A et B : deux communes le couvrent, aucune n'est son unité, il monte à la maille 5 km",
+      "zones": [
+        { "type_code": "COM", "area_code": "J0001", "appartenance": "diluee" },
+        { "type_code": "COM", "area_code": "J0002", "appartenance": "diluee" },
+        { "type_code": "EPCI", "area_code": "J-EPCI-1", "appartenance": "diluee" },
+        { "type_code": "ZNIEFF1", "area_code": "J-ZN-1", "appartenance": "diluee" },
+        { "type_code": "M10", "area_code": "10kmL93E060N690", "appartenance": "diluee" },
+        { "type_code": "M20", "area_code": "20kmL93E060N690", "appartenance": "diluee" },
+        { "type_code": "M50", "area_code": "50kmL93E060N690", "appartenance": "diluee" }
+      ]
+    },
+    {
+      "cas": "CAS-14", "id_synthese": 15, "cd_ref": 9000002, "grain": "non_diffuse", "unite": null, "comptee": false, "origine": "moteur_base", "escalade": true,
+      "motif": "niveau 3 à cheval sur deux départements : aucun ne la contient, rien au-delà, elle n'est pas diffusée",
+      "zones": []
+    },
+    {
+      "cas": "CAS-15", "id_synthese": 16, "cd_ref": 9000002, "grain": "maille10", "unite": { "type_code": "M10", "area_code": "10kmL93E063N690" }, "comptee": true, "origine": "moteur_base", "escalade": true,
+      "motif": "niveau 1 hors de toute commune, sans maille 5 km : elle monte à la maille 10 km, diluée à D qui partage cette maille",
+      "zones": [
+        { "type_code": "COM", "area_code": "J0004", "appartenance": "diluee" },
+        { "type_code": "M10", "area_code": "10kmL93E063N690", "appartenance": "diluee" },
+        { "type_code": "M20", "area_code": "20kmL93E062N690", "appartenance": "diluee" },
+        { "type_code": "M50", "area_code": "50kmL93E060N690", "appartenance": "diluee" }
+      ]
+    },
+    {
+      "cas": "CAS-16", "id_synthese": 17, "cd_ref": 9000002, "grain": "maille10", "unite": { "type_code": "M10", "area_code": "10kmL93E062N690" }, "comptee": true, "origine": "moteur_base", "escalade": true,
+      "motif": "niveau 1b là où la grille 5 km n'existe pas : maille 10 km",
+      "zones": [
+        { "type_code": "COM", "area_code": "J0004", "appartenance": "diluee" },
+        { "type_code": "M10", "area_code": "10kmL93E062N690", "appartenance": "diluee" },
+        { "type_code": "M20", "area_code": "20kmL93E062N690", "appartenance": "diluee" },
+        { "type_code": "M50", "area_code": "50kmL93E060N690", "appartenance": "diluee" }
+      ]
+    },
+    {
+      "cas": "CAS-17", "id_synthese": 18, "cd_ref": 9000003, "grain": "precis", "unite": null, "comptee": true, "origine": "moteur_base", "escalade": false,
+      "motif": "saisie sous le synonyme 9000013 : regroupée sous son cd_ref 9000003",
+      "zones": [
+        { "type_code": "COM", "area_code": "J0004", "appartenance": "exacte" },
+        { "type_code": "M10", "area_code": "10kmL93E062N691", "appartenance": "exacte" },
+        { "type_code": "M20", "area_code": "20kmL93E062N690", "appartenance": "exacte" },
+        { "type_code": "M50", "area_code": "50kmL93E060N690", "appartenance": "exacte" }
+      ]
+    },
+    {
+      "cas": "CAS-17", "id_synthese": 19, "cd_ref": 9000003, "grain": "precis", "unite": null, "comptee": true, "origine": "moteur_base", "escalade": false,
+      "motif": "saisie sous le nom valide : même cd_ref que la précédente, un seul taxon",
+      "zones": [
+        { "type_code": "COM", "area_code": "J0004", "appartenance": "exacte" },
+        { "type_code": "M10", "area_code": "10kmL93E062N691", "appartenance": "exacte" },
+        { "type_code": "M20", "area_code": "20kmL93E062N690", "appartenance": "exacte" },
+        { "type_code": "M50", "area_code": "50kmL93E060N690", "appartenance": "exacte" }
+      ]
+    },
+    {
+      "cas": "CAS-18", "id_synthese": 20, "cd_ref": 9000001, "grain": "maille10", "unite": { "type_code": "M10", "area_code": "10kmL93E060N691" }, "comptee": true, "origine": "source", "escalade": false,
+      "motif": "niveau 0 mais déjà floutée à 10 km par la source : le plancher l'emporte sur le niveau",
+      "zones": [
+        { "type_code": "COM", "area_code": "J0001", "appartenance": "diluee" },
+        { "type_code": "COM", "area_code": "J0002", "appartenance": "diluee" },
+        { "type_code": "COM", "area_code": "J0003", "appartenance": "diluee" },
+        { "type_code": "EPCI", "area_code": "J-EPCI-1", "appartenance": "diluee" },
+        { "type_code": "M10", "area_code": "10kmL93E060N691", "appartenance": "diluee" },
+        { "type_code": "M20", "area_code": "20kmL93E060N690", "appartenance": "diluee" },
+        { "type_code": "M50", "area_code": "50kmL93E060N690", "appartenance": "diluee" }
+      ]
+    },
+    {
+      "cas": "CAS-19", "id_synthese": 21, "cd_ref": 9000001, "grain": "non_diffuse", "unite": null, "comptee": false, "origine": "declaration_ne_pas_diffuser", "escalade": false,
+      "motif": "niveau vide, source déclarée ne_pas_diffuser",
+      "zones": []
+    },
+    {
+      "cas": "CAS-20", "id_synthese": 22, "cd_ref": 9000001, "grain": "precis", "unite": null, "comptee": true, "origine": "declaration_diffuser_au_precis", "escalade": false,
+      "motif": "niveau vide, source déclarée diffuser_au_precis",
+      "zones": [
+        { "type_code": "COM", "area_code": "J0002", "appartenance": "exacte" },
+        { "type_code": "EPCI", "area_code": "J-EPCI-1", "appartenance": "exacte" },
+        { "type_code": "M10", "area_code": "10kmL93E061N690", "appartenance": "exacte" },
+        { "type_code": "M20", "area_code": "20kmL93E060N690", "appartenance": "exacte" },
+        { "type_code": "M50", "area_code": "50kmL93E060N690", "appartenance": "exacte" }
+      ]
+    },
+    {
+      "cas": "CAS-21", "id_synthese": 23, "cd_ref": 9000001, "grain": "precis", "unite": null, "comptee": true, "origine": "declaration_publique_deja_diffusable", "escalade": false,
+      "motif": "niveau vide, source déclarée publique_deja_diffusable : sa géométrie est diffusée telle quelle",
+      "zones": [
+        { "type_code": "COM", "area_code": "J0003", "appartenance": "exacte" },
+        { "type_code": "M10", "area_code": "10kmL93E061N691", "appartenance": "exacte" },
+        { "type_code": "M20", "area_code": "20kmL93E060N690", "appartenance": "exacte" },
+        { "type_code": "M50", "area_code": "50kmL93E060N690", "appartenance": "exacte" }
+      ]
+    },
+    {
+      "cas": "CAS-22", "id_synthese": 24, "cd_ref": 9000001, "grain": "non_diffuse", "unite": null, "comptee": false, "origine": "non_declaree", "escalade": false,
+      "motif": "niveau vide, source sans déclaration : non diffusée",
+      "zones": []
+    },
+    {
+      "cas": "CAS-23", "id_synthese": 25, "cd_ref": 9000001, "grain": "non_diffuse", "unite": null, "comptee": false, "origine": "non_declaree", "escalade": false,
+      "motif": "niveau 0 mais source sans déclaration : la source entière n'est pas diffusée (D-R5)",
+      "zones": []
+    },
+    {
+      "cas": "CAS-24", "id_synthese": 26, "cd_ref": 9000001, "grain": "non_diffuse", "unite": null, "comptee": false, "origine": "code_inconnu", "escalade": false,
+      "motif": "code 5, absent de la correspondance : inconnu, donc non diffusé",
+      "zones": []
+    },
+    {
+      "cas": "CAS-25", "id_synthese": 27, "cd_ref": 9000002, "grain": "maille10", "unite": { "type_code": "M10", "area_code": "10kmL93E060N691" }, "comptee": true, "origine": "referentiel_prudent", "escalade": false,
+      "motif": "source déclarée niveau_calcule, niveau calculé 2 en repli prudent : maille 10 km, origine reprise du calcul",
+      "zones": [
+        { "type_code": "COM", "area_code": "J0001", "appartenance": "diluee" },
+        { "type_code": "COM", "area_code": "J0002", "appartenance": "diluee" },
+        { "type_code": "COM", "area_code": "J0003", "appartenance": "diluee" },
+        { "type_code": "EPCI", "area_code": "J-EPCI-1", "appartenance": "diluee" },
+        { "type_code": "M10", "area_code": "10kmL93E060N691", "appartenance": "diluee" },
+        { "type_code": "M20", "area_code": "20kmL93E060N690", "appartenance": "diluee" },
+        { "type_code": "M50", "area_code": "50kmL93E060N690", "appartenance": "diluee" }
+      ]
+    },
+    {
+      "cas": "CAS-26", "id_synthese": 28, "cd_ref": 9000002, "grain": "non_diffuse", "unite": null, "comptee": false, "origine": "defaut", "escalade": false,
+      "motif": "source déclarée niveau_calcule, ligne de calcul en defaut (aucun code) : non diffusée, jamais niveau 0",
+      "zones": []
+    },
+    {
+      "cas": "CAS-27", "id_synthese": 29, "cd_ref": 9000002, "grain": "non_diffuse", "unite": null, "comptee": false, "origine": "defaut", "escalade": false,
+      "motif": "source déclarée niveau_calcule, aucune ligne de calcul pour cette observation : non diffusée, origine defaut",
+      "zones": []
+    },
+    {
+      "cas": "CAS-28", "id_synthese": 30, "cd_ref": 9000001, "grain": "precis", "unite": null, "comptee": true, "origine": "moteur_base", "escalade": false,
+      "motif": "niveau 0 dans la RNN, elle-même dans le PNR : présence exacte dans les deux zones protégées",
+      "zones": [
+        { "type_code": "COM", "area_code": "J0004", "appartenance": "exacte" },
+        { "type_code": "M10", "area_code": "10kmL93E063N691", "appartenance": "exacte" },
+        { "type_code": "PNR", "area_code": "J-PNR-1", "appartenance": "exacte" },
+        { "type_code": "RNN", "area_code": "J-RNN-1", "appartenance": "exacte" },
+        { "type_code": "M20", "area_code": "20kmL93E062N690", "appartenance": "exacte" },
+        { "type_code": "M50", "area_code": "50kmL93E060N690", "appartenance": "exacte" }
+      ]
+    },
+    {
+      "cas": "CAS-29", "id_synthese": 31, "cd_ref": 9000003, "grain": "precis", "unite": null, "comptee": true, "origine": "moteur_base", "escalade": false,
+      "motif": "niveau 0 dans l'ENS, statuts renseignés présent et certain : présence exacte, rien ne l'exclut",
+      "zones": [
+        { "type_code": "COM", "area_code": "J0004", "appartenance": "exacte" },
+        { "type_code": "ENS", "area_code": "J-ENS-1", "appartenance": "exacte" },
+        { "type_code": "M10", "area_code": "10kmL93E062N691", "appartenance": "exacte" },
+        { "type_code": "M20", "area_code": "20kmL93E062N690", "appartenance": "exacte" },
+        { "type_code": "M50", "area_code": "50kmL93E060N690", "appartenance": "exacte" }
+      ]
+    },
+    {
+      "cas": "CAS-30", "id_synthese": 32, "cd_ref": 9000005, "grain": "maille5", "unite": { "type_code": "M5", "area_code": "5kmL93E0605N6905" }, "comptee": true, "origine": "moteur_base", "escalade": false,
+      "motif": "niveau 1b : unité = la maille 5 km à cheval sur A et B, diluée à A, B, l'EPCI, la ZNIEFF et la maille 10 km mère",
+      "zones": [
+        { "type_code": "COM", "area_code": "J0001", "appartenance": "diluee" },
+        { "type_code": "COM", "area_code": "J0002", "appartenance": "diluee" },
+        { "type_code": "EPCI", "area_code": "J-EPCI-1", "appartenance": "diluee" },
+        { "type_code": "ZNIEFF1", "area_code": "J-ZN-1", "appartenance": "diluee" },
+        { "type_code": "M10", "area_code": "10kmL93E060N690", "appartenance": "diluee" },
+        { "type_code": "M20", "area_code": "20kmL93E060N690", "appartenance": "diluee" },
+        { "type_code": "M50", "area_code": "50kmL93E060N690", "appartenance": "diluee" }
+      ]
+    },
+    {
+      "cas": "CAS-31", "id_synthese": 33, "cd_ref": 9000006, "grain": "precis", "unite": null, "comptee": true, "origine": "moteur_base", "escalade": false,
+      "motif": "niveau 0, une plante : la couche ne connaît pas le périmètre de règnes",
+      "zones": [
+        { "type_code": "COM", "area_code": "J0003", "appartenance": "exacte" },
+        { "type_code": "M10", "area_code": "10kmL93E060N691", "appartenance": "exacte" },
+        { "type_code": "M20", "area_code": "20kmL93E060N690", "appartenance": "exacte" },
+        { "type_code": "M50", "area_code": "50kmL93E060N690", "appartenance": "exacte" }
+      ]
+    },
+    {
+      "cas": "CAS-32", "id_synthese": 34, "cd_ref": 9000001, "grain": "precis", "unite": null, "comptee": true, "origine": "moteur_base", "escalade": false,
+      "motif": "niveau 0, statut No : la couche la diffuse telle quelle, les VMs l'écartent",
+      "zones": [
+        { "type_code": "COM", "area_code": "J0004", "appartenance": "exacte" },
+        { "type_code": "M10", "area_code": "10kmL93E062N691", "appartenance": "exacte" },
+        { "type_code": "M20", "area_code": "20kmL93E062N690", "appartenance": "exacte" },
+        { "type_code": "M50", "area_code": "50kmL93E060N690", "appartenance": "exacte" }
+      ]
+    },
+    {
+      "cas": "CAS-33", "id_synthese": 35, "cd_ref": 9000001, "grain": "precis", "unite": null, "comptee": true, "origine": "moteur_base", "escalade": false,
+      "motif": "niveau 0, validation 4 : la couche la diffuse telle quelle, les VMs l'écartent",
+      "zones": [
+        { "type_code": "COM", "area_code": "J0004", "appartenance": "exacte" },
+        { "type_code": "M10", "area_code": "10kmL93E062N691", "appartenance": "exacte" },
+        { "type_code": "M20", "area_code": "20kmL93E062N690", "appartenance": "exacte" },
+        { "type_code": "M50", "area_code": "50kmL93E060N690", "appartenance": "exacte" }
+      ]
+    },
+    {
+      "cas": "CAS-34", "id_synthese": 36, "cd_ref": 9000002, "grain": "departement", "unite": { "type_code": "DEP", "area_code": "J1" }, "comptee": true, "origine": "moteur_base", "escalade": false,
+      "motif": "niveau 3 posé dans la ZNIEFF et dans A : la source la rattache aux deux, la couche à aucune zone publique (critère négatif 6)",
+      "zones": []
+    },
+    {
+      "cas": "CAS-34", "id_synthese": 37, "cd_ref": 9000002, "grain": "departement", "unite": { "type_code": "DEP", "area_code": "J2" }, "comptee": true, "origine": "moteur_base", "escalade": false,
+      "motif": "niveau 3, polygone dans D qui recoupe le PNR, la RNN et deux mailles 10 km : contenu dans J2, aucune zone publique (critère négatif 6). L'ENS n'est pas touchée : elle est la zone témoin du refus de première bascule (harnais_vms.ts, AC3)",
+      "zones": []
+    },
+    {
+      "cas": "CAS-35", "id_synthese": 38, "cd_ref": 9000006, "grain": "maille5", "unite": { "type_code": "M5", "area_code": "5kmL93E0605N6910" }, "comptee": true, "origine": "moteur_base", "escalade": true,
+      "motif": "niveau 1, précision 10 m, dans A à 10,001 unités de Lambert 93 de la limite avec B, soit 9,9985 m sur l'ellipsoïde : la précision atteint la limite, la commune ne la contient plus, elle monte à la maille 5 km qui la contient (le calcul plan la laissait dans A, story backlog-territoires-9) ; validation 4 : hors des VMs zonales et temporelles",
+      "zones": [
+        { "type_code": "COM", "area_code": "J0001", "appartenance": "diluee" },
+        { "type_code": "COM", "area_code": "J0002", "appartenance": "diluee" },
+        { "type_code": "COM", "area_code": "J0003", "appartenance": "diluee" },
+        { "type_code": "EPCI", "area_code": "J-EPCI-1", "appartenance": "diluee" },
+        { "type_code": "M10", "area_code": "10kmL93E060N691", "appartenance": "diluee" },
+        { "type_code": "M20", "area_code": "20kmL93E060N690", "appartenance": "diluee" },
+        { "type_code": "M50", "area_code": "50kmL93E060N690", "appartenance": "diluee" }
+      ]
+    }
+  ],
+  "vms": {
+    "_lisez_moi": "Valeurs des VMs (story backlog-sensibilite-4), ÉCRITES À LA MAIN depuis les zones par observation ci-dessus, jamais lues dans une VM construite. Une entrée par VM : les colonnes comparées et la liste EXHAUSTIVE des lignes, triées. Règles appliquées : une observation compte là où la couche la rattache (exacte ou diluée) ; les VMs zonales écartent le grain departement, les statuts No (absence) et 3, 4, 5 (validation), et les observations sur plusieurs mois ; les VMs temporelles comptent une observation une fois, si elle a au moins une commune ; le calendrier compte toutes les observations diffusées, sans autre filtre ; les agrégats d'accueil et du catalogue comptent l'observation diluée dans N communes une seule fois (total_obs_distinct, nb_obs_distinct), et N fois en rattachements (total_obs, nb_obs). grains_signales (story backlog-diffusion-etiquette-compte) : OU des bits commune = 1, maille5 = 2, maille10 = 4 des seules observations signalées de la ligne, l'unité de diffusion débordant de la zone (une unité que la zone couvre entière ne compte pas) ; 0 sans signalée.",
+    "taxref_species_map": {
+      "colonnes": ["cd_ref", "cd_ref_sp"],
+      "lignes": [
+        [9000001, 9000001],
+        [9000002, 9000002],
+        [9000003, 9000003],
+        [9000004, 9000004],
+        [9000005, 9000005],
+        [9000006, 9000006]
+      ]
+    },
+    "observatoire_commune": {
+      "colonnes": ["insee", "an_obs", "mois_obs", "cd_ref", "nb_obs", "nb_obs_diluees", "nb_obs_signalees", "grain_dilue", "grains_signales"],
+      "lignes": [
+        ["J0001", 2024, 3, 9000001, 3, 2, 1, "commune", 4],
+        ["J0001", 2024, 3, 9000002, 5, 5, 5, "maille5", 6],
+        ["J0001", 2024, 4, 9000002, 1, 1, 1, "maille10", 4],
+        ["J0001", 2024, 5, 9000005, 1, 1, 1, "maille5", 2],
+        ["J0002", 2024, 1, 9000005, 2, 1, 0, "maille10", 0],
+        ["J0002", 2024, 3, 9000001, 1, 1, 1, "maille10", 4],
+        ["J0002", 2024, 3, 9000002, 7, 7, 5, "commune", 6],
+        ["J0002", 2024, 4, 9000001, 1, 0, 0, null, 0],
+        ["J0002", 2024, 4, 9000002, 1, 1, 1, "maille10", 4],
+        ["J0002", 2024, 5, 9000005, 1, 1, 1, "maille5", 2],
+        ["J0003", 2024, 3, 9000001, 1, 1, 1, "maille10", 4],
+        ["J0003", 2024, 4, 9000001, 1, 0, 0, null, 0],
+        ["J0003", 2024, 4, 9000002, 1, 1, 1, "maille10", 4],
+        ["J0003", 2024, 5, 9000006, 1, 0, 0, null, 0],
+        ["J0004", 2024, 3, 9000002, 2, 2, 1, "maille10", 4],
+        ["J0004", 2024, 3, 9000003, 2, 0, 0, null, 0],
+        ["J0004", 2024, 5, 9000001, 1, 0, 0, null, 0],
+        ["J0004", 2024, 5, 9000003, 1, 0, 0, null, 0]
+      ]
+    },
+    "observatoire_znieff": {
+      "colonnes": ["code_zone", "an_obs", "mois_obs", "cd_ref", "nb_obs", "nb_obs_diluees", "nb_obs_signalees", "grain_dilue", "grains_signales"],
+      "lignes": [
+        ["J-ZN-1", 2024, 3, 9000001, 1, 1, 1, "commune", 1],
+        ["J-ZN-1", 2024, 3, 9000002, 6, 6, 6, "commune", 7],
+        ["J-ZN-1", 2024, 5, 9000005, 1, 1, 1, "maille5", 2]
+      ]
+    },
+    "observatoire_ens": {
+      "colonnes": ["code_zone", "an_obs", "mois_obs", "cd_ref", "nb_obs", "nb_obs_diluees", "nb_obs_signalees", "grain_dilue", "grains_signales"],
+      "lignes": [
+        ["J-ENS-1", 2024, 5, 9000003, 1, 0, 0, null, 0]
+      ]
+    },
+    "observatoire_protection": {
+      "colonnes": ["code_zone", "type_zone", "an_obs", "mois_obs", "cd_ref", "nb_obs", "nb_obs_diluees", "nb_obs_signalees", "grain_dilue", "grains_signales"],
+      "lignes": [
+        ["J-PNR-1", "PNR", 2024, 5, 9000001, 1, 0, 0, null, 0],
+        ["J-RNN-1", "RNN", 2024, 5, 9000001, 1, 0, 0, null, 0]
+      ]
+    },
+    "observatoire_epci": {
+      "colonnes": ["code_zone", "an_obs", "mois_obs", "cd_ref", "nb_obs", "nb_obs_diluees", "nb_obs_signalees", "grain_dilue", "grains_signales"],
+      "lignes": [
+        ["J-EPCI-1", 2024, 1, 9000005, 2, 1, 0, "maille10", 0],
+        ["J-EPCI-1", 2024, 3, 9000001, 3, 2, 1, "commune", 4],
+        ["J-EPCI-1", 2024, 3, 9000002, 7, 7, 0, "commune", 0],
+        ["J-EPCI-1", 2024, 4, 9000001, 1, 0, 0, null, 0],
+        ["J-EPCI-1", 2024, 4, 9000002, 1, 1, 1, "maille10", 4],
+        ["J-EPCI-1", 2024, 5, 9000005, 1, 1, 0, "maille5", 0]
+      ]
+    },
+    "observatoire_mailles": {
+      "colonnes": ["code_zone", "an_obs", "mois_obs", "cd_ref", "nb_obs", "nb_obs_diluees", "nb_obs_signalees", "grain_dilue", "grains_signales"],
+      "lignes": [
+        ["10kmL93E060N690", 2024, 3, 9000001, 2, 1, 1, "commune", 1],
+        ["10kmL93E060N690", 2024, 3, 9000002, 6, 6, 1, "commune", 1],
+        ["10kmL93E060N690", 2024, 5, 9000005, 1, 1, 0, "maille5", 0],
+        ["10kmL93E060N691", 2024, 3, 9000001, 2, 2, 1, "commune", 1],
+        ["10kmL93E060N691", 2024, 3, 9000002, 1, 1, 1, "commune", 1],
+        ["10kmL93E060N691", 2024, 4, 9000002, 1, 1, 0, "maille10", 0],
+        ["10kmL93E060N691", 2024, 5, 9000006, 1, 0, 0, null, 0],
+        ["10kmL93E061N690", 2024, 1, 9000005, 2, 1, 0, "maille10", 0],
+        ["10kmL93E061N690", 2024, 3, 9000002, 2, 2, 1, "commune", 1],
+        ["10kmL93E061N690", 2024, 4, 9000001, 1, 0, 0, null, 0],
+        ["10kmL93E061N691", 2024, 3, 9000002, 1, 1, 1, "commune", 1],
+        ["10kmL93E061N691", 2024, 4, 9000001, 1, 0, 0, null, 0],
+        ["10kmL93E062N690", 2024, 3, 9000002, 1, 1, 0, "maille10", 0],
+        ["10kmL93E062N691", 2024, 3, 9000003, 2, 0, 0, null, 0],
+        ["10kmL93E062N691", 2024, 5, 9000003, 1, 0, 0, null, 0],
+        ["10kmL93E063N690", 2024, 3, 9000002, 1, 1, 0, "maille10", 0],
+        ["10kmL93E063N691", 2024, 5, 9000001, 1, 0, 0, null, 0]
+      ]
+    },
+    "observatoire_zonage": {
+      "colonnes": ["type_zone", "code_zone", "nom_zone", "an_obs", "mois_obs", "cd_ref", "nb_obs", "nb_obs_diluees", "nb_obs_signalees", "grain_dilue", "grains_signales"],
+      "lignes": []
+    },
+    "geom_simplified": {
+      "colonnes": ["area_type_code", "area_code"],
+      "lignes": [
+        ["COM", "J0001"],
+        ["COM", "J0002"],
+        ["COM", "J0003"],
+        ["COM", "J0004"],
+        ["ENS", "J-ENS-1"],
+        ["EPCI", "J-EPCI-1"],
+        ["M10", "10kmL93E060N690"],
+        ["M10", "10kmL93E060N691"],
+        ["M10", "10kmL93E061N690"],
+        ["M10", "10kmL93E061N691"],
+        ["M10", "10kmL93E062N690"],
+        ["M10", "10kmL93E062N691"],
+        ["M10", "10kmL93E063N690"],
+        ["M10", "10kmL93E063N691"],
+        ["PNR", "J-PNR-1"],
+        ["RNN", "J-RNN-1"],
+        ["ZNIEFF1", "J-ZN-1"]
+      ]
+    },
+    "contours_paliers": {
+      "colonnes": ["area_type_code", "area_code", "palier", "id_tuile", "methode"],
+      "lignes": [
+        ["COM", "J0001", 3, 1, "polygone"],
+        ["COM", "J0001", 4, 1, "polygone"],
+        ["COM", "J0001", 5, 1, "polygone"],
+        ["COM", "J0001", 6, 1, "polygone"],
+        ["COM", "J0001", 7, 1, "polygone"],
+        ["COM", "J0001", 8, 1, "polygone"],
+        ["COM", "J0001", 9, 1, "polygone"],
+        ["COM", "J0001", 10, 1, "polygone"],
+        ["COM", "J0001", 11, 1, "polygone"],
+        ["COM", "J0001", 12, 1, "polygone"],
+        ["COM", "J0002", 3, 2, "polygone"],
+        ["COM", "J0002", 4, 2, "polygone"],
+        ["COM", "J0002", 5, 2, "polygone"],
+        ["COM", "J0002", 6, 2, "polygone"],
+        ["COM", "J0002", 7, 2, "polygone"],
+        ["COM", "J0002", 8, 2, "polygone"],
+        ["COM", "J0002", 9, 2, "polygone"],
+        ["COM", "J0002", 10, 2, "polygone"],
+        ["COM", "J0002", 11, 2, "polygone"],
+        ["COM", "J0002", 12, 2, "polygone"],
+        ["COM", "J0003", 3, 3, "polygone"],
+        ["COM", "J0003", 4, 3, "polygone"],
+        ["COM", "J0003", 5, 3, "polygone"],
+        ["COM", "J0003", 6, 3, "polygone"],
+        ["COM", "J0003", 7, 3, "polygone"],
+        ["COM", "J0003", 8, 3, "polygone"],
+        ["COM", "J0003", 9, 3, "polygone"],
+        ["COM", "J0003", 10, 3, "polygone"],
+        ["COM", "J0003", 11, 3, "polygone"],
+        ["COM", "J0003", 12, 3, "polygone"],
+        ["COM", "J0004", 3, 4, "polygone"],
+        ["COM", "J0004", 4, 4, "polygone"],
+        ["COM", "J0004", 5, 4, "polygone"],
+        ["COM", "J0004", 6, 4, "polygone"],
+        ["COM", "J0004", 7, 4, "polygone"],
+        ["COM", "J0004", 8, 4, "polygone"],
+        ["COM", "J0004", 9, 4, "polygone"],
+        ["COM", "J0004", 10, 4, "polygone"],
+        ["COM", "J0004", 11, 4, "polygone"],
+        ["COM", "J0004", 12, 4, "polygone"],
+        ["ENS", "J-ENS-1", 3, 1, "couverture"],
+        ["ENS", "J-ENS-1", 4, 1, "couverture"],
+        ["ENS", "J-ENS-1", 5, 1, "couverture"],
+        ["ENS", "J-ENS-1", 6, 1, "couverture"],
+        ["ENS", "J-ENS-1", 7, 1, "couverture"],
+        ["ENS", "J-ENS-1", 8, 1, "couverture"],
+        ["ENS", "J-ENS-1", 9, 1, "couverture"],
+        ["ENS", "J-ENS-1", 10, 1, "couverture"],
+        ["ENS", "J-ENS-1", 11, 1, "couverture"],
+        ["ENS", "J-ENS-1", 12, 1, "couverture"],
+        ["EPCI", "J-EPCI-1", 3, 1, "couverture"],
+        ["EPCI", "J-EPCI-1", 4, 1, "couverture"],
+        ["EPCI", "J-EPCI-1", 5, 1, "couverture"],
+        ["EPCI", "J-EPCI-1", 6, 1, "couverture"],
+        ["EPCI", "J-EPCI-1", 7, 1, "couverture"],
+        ["EPCI", "J-EPCI-1", 8, 1, "couverture"],
+        ["EPCI", "J-EPCI-1", 9, 1, "couverture"],
+        ["EPCI", "J-EPCI-1", 10, 1, "couverture"],
+        ["EPCI", "J-EPCI-1", 11, 1, "couverture"],
+        ["EPCI", "J-EPCI-1", 12, 1, "couverture"],
+        ["M10", "10kmL93E060N690", 3, 1, "couverture"],
+        ["M10", "10kmL93E060N690", 4, 1, "couverture"],
+        ["M10", "10kmL93E060N690", 5, 1, "couverture"],
+        ["M10", "10kmL93E060N690", 6, 1, "couverture"],
+        ["M10", "10kmL93E060N690", 7, 1, "couverture"],
+        ["M10", "10kmL93E060N690", 8, 1, "couverture"],
+        ["M10", "10kmL93E060N690", 9, 1, "couverture"],
+        ["M10", "10kmL93E060N690", 10, 1, "couverture"],
+        ["M10", "10kmL93E060N690", 11, 1, "couverture"],
+        ["M10", "10kmL93E060N690", 12, 1, "couverture"],
+        ["M10", "10kmL93E060N691", 3, 2, "couverture"],
+        ["M10", "10kmL93E060N691", 4, 2, "couverture"],
+        ["M10", "10kmL93E060N691", 5, 2, "couverture"],
+        ["M10", "10kmL93E060N691", 6, 2, "couverture"],
+        ["M10", "10kmL93E060N691", 7, 2, "couverture"],
+        ["M10", "10kmL93E060N691", 8, 2, "couverture"],
+        ["M10", "10kmL93E060N691", 9, 2, "couverture"],
+        ["M10", "10kmL93E060N691", 10, 2, "couverture"],
+        ["M10", "10kmL93E060N691", 11, 2, "couverture"],
+        ["M10", "10kmL93E060N691", 12, 2, "couverture"],
+        ["M10", "10kmL93E061N690", 3, 3, "couverture"],
+        ["M10", "10kmL93E061N690", 4, 3, "couverture"],
+        ["M10", "10kmL93E061N690", 5, 3, "couverture"],
+        ["M10", "10kmL93E061N690", 6, 3, "couverture"],
+        ["M10", "10kmL93E061N690", 7, 3, "couverture"],
+        ["M10", "10kmL93E061N690", 8, 3, "couverture"],
+        ["M10", "10kmL93E061N690", 9, 3, "couverture"],
+        ["M10", "10kmL93E061N690", 10, 3, "couverture"],
+        ["M10", "10kmL93E061N690", 11, 3, "couverture"],
+        ["M10", "10kmL93E061N690", 12, 3, "couverture"],
+        ["M10", "10kmL93E061N691", 3, 4, "couverture"],
+        ["M10", "10kmL93E061N691", 4, 4, "couverture"],
+        ["M10", "10kmL93E061N691", 5, 4, "couverture"],
+        ["M10", "10kmL93E061N691", 6, 4, "couverture"],
+        ["M10", "10kmL93E061N691", 7, 4, "couverture"],
+        ["M10", "10kmL93E061N691", 8, 4, "couverture"],
+        ["M10", "10kmL93E061N691", 9, 4, "couverture"],
+        ["M10", "10kmL93E061N691", 10, 4, "couverture"],
+        ["M10", "10kmL93E061N691", 11, 4, "couverture"],
+        ["M10", "10kmL93E061N691", 12, 4, "couverture"],
+        ["M10", "10kmL93E062N690", 3, 5, "couverture"],
+        ["M10", "10kmL93E062N690", 4, 5, "couverture"],
+        ["M10", "10kmL93E062N690", 5, 5, "couverture"],
+        ["M10", "10kmL93E062N690", 6, 5, "couverture"],
+        ["M10", "10kmL93E062N690", 7, 5, "couverture"],
+        ["M10", "10kmL93E062N690", 8, 5, "couverture"],
+        ["M10", "10kmL93E062N690", 9, 5, "couverture"],
+        ["M10", "10kmL93E062N690", 10, 5, "couverture"],
+        ["M10", "10kmL93E062N690", 11, 5, "couverture"],
+        ["M10", "10kmL93E062N690", 12, 5, "couverture"],
+        ["M10", "10kmL93E062N691", 3, 6, "couverture"],
+        ["M10", "10kmL93E062N691", 4, 6, "couverture"],
+        ["M10", "10kmL93E062N691", 5, 6, "couverture"],
+        ["M10", "10kmL93E062N691", 6, 6, "couverture"],
+        ["M10", "10kmL93E062N691", 7, 6, "couverture"],
+        ["M10", "10kmL93E062N691", 8, 6, "couverture"],
+        ["M10", "10kmL93E062N691", 9, 6, "couverture"],
+        ["M10", "10kmL93E062N691", 10, 6, "couverture"],
+        ["M10", "10kmL93E062N691", 11, 6, "couverture"],
+        ["M10", "10kmL93E062N691", 12, 6, "couverture"],
+        ["M10", "10kmL93E063N690", 3, 7, "couverture"],
+        ["M10", "10kmL93E063N690", 4, 7, "couverture"],
+        ["M10", "10kmL93E063N690", 5, 7, "couverture"],
+        ["M10", "10kmL93E063N690", 6, 7, "couverture"],
+        ["M10", "10kmL93E063N690", 7, 7, "couverture"],
+        ["M10", "10kmL93E063N690", 8, 7, "couverture"],
+        ["M10", "10kmL93E063N690", 9, 7, "couverture"],
+        ["M10", "10kmL93E063N690", 10, 7, "couverture"],
+        ["M10", "10kmL93E063N690", 11, 7, "couverture"],
+        ["M10", "10kmL93E063N690", 12, 7, "couverture"],
+        ["M10", "10kmL93E063N691", 3, 8, "couverture"],
+        ["M10", "10kmL93E063N691", 4, 8, "couverture"],
+        ["M10", "10kmL93E063N691", 5, 8, "couverture"],
+        ["M10", "10kmL93E063N691", 6, 8, "couverture"],
+        ["M10", "10kmL93E063N691", 7, 8, "couverture"],
+        ["M10", "10kmL93E063N691", 8, 8, "couverture"],
+        ["M10", "10kmL93E063N691", 9, 8, "couverture"],
+        ["M10", "10kmL93E063N691", 10, 8, "couverture"],
+        ["M10", "10kmL93E063N691", 11, 8, "couverture"],
+        ["M10", "10kmL93E063N691", 12, 8, "couverture"],
+        ["PNR", "J-PNR-1", 3, 1, "couverture"],
+        ["PNR", "J-PNR-1", 4, 1, "couverture"],
+        ["PNR", "J-PNR-1", 5, 1, "couverture"],
+        ["PNR", "J-PNR-1", 6, 1, "couverture"],
+        ["PNR", "J-PNR-1", 7, 1, "couverture"],
+        ["PNR", "J-PNR-1", 8, 1, "couverture"],
+        ["PNR", "J-PNR-1", 9, 1, "couverture"],
+        ["PNR", "J-PNR-1", 10, 1, "couverture"],
+        ["PNR", "J-PNR-1", 11, 1, "couverture"],
+        ["PNR", "J-PNR-1", 12, 1, "couverture"],
+        ["RNN", "J-RNN-1", 3, 1, "couverture"],
+        ["RNN", "J-RNN-1", 4, 1, "couverture"],
+        ["RNN", "J-RNN-1", 5, 1, "couverture"],
+        ["RNN", "J-RNN-1", 6, 1, "couverture"],
+        ["RNN", "J-RNN-1", 7, 1, "couverture"],
+        ["RNN", "J-RNN-1", 8, 1, "couverture"],
+        ["RNN", "J-RNN-1", 9, 1, "couverture"],
+        ["RNN", "J-RNN-1", 10, 1, "couverture"],
+        ["RNN", "J-RNN-1", 11, 1, "couverture"],
+        ["RNN", "J-RNN-1", 12, 1, "couverture"],
+        ["ZNIEFF1", "J-ZN-1", 3, 1, "couverture"],
+        ["ZNIEFF1", "J-ZN-1", 4, 1, "couverture"],
+        ["ZNIEFF1", "J-ZN-1", 5, 1, "couverture"],
+        ["ZNIEFF1", "J-ZN-1", 6, 1, "couverture"],
+        ["ZNIEFF1", "J-ZN-1", 7, 1, "couverture"],
+        ["ZNIEFF1", "J-ZN-1", 8, 1, "couverture"],
+        ["ZNIEFF1", "J-ZN-1", 9, 1, "couverture"],
+        ["ZNIEFF1", "J-ZN-1", 10, 1, "couverture"],
+        ["ZNIEFF1", "J-ZN-1", 11, 1, "couverture"],
+        ["ZNIEFF1", "J-ZN-1", 12, 1, "couverture"]
+      ]
+    },
+    "home_global_stats": {
+      "colonnes": ["area_type", "total_obs", "total_obs_distinct", "total_esp"],
+      "lignes": [
+        ["com", 33, 23, 5],
+        ["ens", 1, 1, 1],
+        ["epci", 15, 15, 3],
+        ["mailles", 27, 23, 5],
+        ["pnr", 1, 1, 1],
+        ["rnn", 1, 1, 1],
+        ["znieff", 8, 8, 3]
+      ]
+    },
+    "territoire_stats_summary": {
+      "colonnes": ["area_type", "code", "nb_obs", "nb_esp"],
+      "lignes": [
+        ["com", "J0001", 10, 3],
+        ["com", "J0002", 13, 3],
+        ["com", "J0003", 4, 3],
+        ["com", "J0004", 6, 3],
+        ["ens", "J-ENS-1", 1, 1],
+        ["epci", "J-EPCI-1", 15, 3],
+        ["mailles", "10kmL93E060N690", 9, 3],
+        ["mailles", "10kmL93E060N691", 5, 3],
+        ["mailles", "10kmL93E061N690", 5, 3],
+        ["mailles", "10kmL93E061N691", 2, 2],
+        ["mailles", "10kmL93E062N690", 1, 1],
+        ["mailles", "10kmL93E062N691", 3, 1],
+        ["mailles", "10kmL93E063N690", 1, 1],
+        ["mailles", "10kmL93E063N691", 1, 1],
+        ["pnr", "J-PNR-1", 1, 1],
+        ["rnn", "J-RNN-1", 1, 1],
+        ["znieff", "J-ZN-1", 8, 3]
+      ]
+    },
+    "home_emprise": {
+      "colonnes": ["code_source", "total_obs_distinct", "total_esp"],
+      "lignes": []
+    },
+    "home_commune_stats": {
+      "colonnes": ["insee", "nb_obs", "nb_especes"],
+      "lignes": [
+        ["J0001", 10, 3],
+        ["J0002", 13, 3],
+        ["J0003", 4, 3],
+        ["J0004", 6, 3]
+      ]
+    },
+    "observatoire_espece_temporel": {
+      "colonnes": ["cd_ref", "an_obs", "mois_obs", "nb_obs_distinct"],
+      "lignes": [
+        [9000001, 2024, 3, 3],
+        [9000001, 2024, 4, 2],
+        [9000001, 2024, 5, 1],
+        [9000002, 2024, 3, 9],
+        [9000002, 2024, 4, 1],
+        [9000003, 2024, 3, 2],
+        [9000003, 2024, 5, 1],
+        [9000005, 2024, 1, 2],
+        [9000005, 2024, 5, 1],
+        [9000006, 2024, 5, 1]
+      ]
+    },
+    "observatoire_taxon_temporel_distinct": {
+      "colonnes": ["rang", "nom_taxon", "an_obs", "mois_obs", "nb_obs_distinct"],
+      "lignes": [
+        ["classe", "Aves", 2024, 3, 2],
+        ["classe", "Aves", 2024, 5, 1],
+        ["classe", "Magnoliopsida", 2024, 5, 1],
+        ["classe", "Mammalia", 2024, 1, 2],
+        ["classe", "Mammalia", 2024, 3, 12],
+        ["classe", "Mammalia", 2024, 4, 3],
+        ["classe", "Mammalia", 2024, 5, 2],
+        ["famille", "Avijouetidae", 2024, 3, 2],
+        ["famille", "Avijouetidae", 2024, 5, 1],
+        ["famille", "Jouetaceae", 2024, 5, 1],
+        ["famille", "Jouetidae", 2024, 1, 2],
+        ["famille", "Jouetidae", 2024, 3, 12],
+        ["famille", "Jouetidae", 2024, 4, 3],
+        ["famille", "Jouetidae", 2024, 5, 2],
+        ["ordre", "Avijouetiformes", 2024, 3, 2],
+        ["ordre", "Avijouetiformes", 2024, 5, 1],
+        ["ordre", "Jouetales", 2024, 5, 1],
+        ["ordre", "Jouetiformes", 2024, 1, 2],
+        ["ordre", "Jouetiformes", 2024, 3, 12],
+        ["ordre", "Jouetiformes", 2024, 4, 3],
+        ["ordre", "Jouetiformes", 2024, 5, 2],
+        ["phylum", "Chordata", 2024, 1, 2],
+        ["phylum", "Chordata", 2024, 3, 14],
+        ["phylum", "Chordata", 2024, 4, 3],
+        ["phylum", "Chordata", 2024, 5, 3],
+        ["phylum", "Tracheophyta", 2024, 5, 1],
+        ["regne", "Animalia", 2024, 1, 2],
+        ["regne", "Animalia", 2024, 3, 14],
+        ["regne", "Animalia", 2024, 4, 3],
+        ["regne", "Animalia", 2024, 5, 3],
+        ["regne", "Plantae", 2024, 5, 1]
+      ]
+    },
+    "observatoire_taxon_rangs": {
+      "colonnes": ["rang", "nom_taxon", "nb_obs", "nb_especes", "nb_zones", "nb_obs_distinct"],
+      "lignes": [
+        ["classe", "Aves", 3, 1, 1, 3],
+        ["classe", "Magnoliopsida", 1, 1, 1, 1],
+        ["classe", "Mammalia", 29, 3, 4, 19],
+        ["famille", "Avijouetidae", 3, 1, 1, 3],
+        ["famille", "Jouetaceae", 1, 1, 1, 1],
+        ["famille", "Jouetidae", 29, 3, 4, 19],
+        ["ordre", "Avijouetiformes", 3, 1, 1, 3],
+        ["ordre", "Jouetales", 1, 1, 1, 1],
+        ["ordre", "Jouetiformes", 29, 3, 4, 19],
+        ["phylum", "Chordata", 32, 4, 4, 22],
+        ["phylum", "Tracheophyta", 1, 1, 1, 1],
+        ["regne", "Animalia", 32, 4, 4, 22],
+        ["regne", "Plantae", 1, 1, 1, 1]
+      ]
+    },
+    "observatoire_taxon_especes": {
+      "colonnes": ["rang", "nom_taxon", "cd_ref", "an_obs", "nb_obs", "nb_obs_distinct"],
+      "lignes": [
+        ["classe", "Aves", 9000003, 2024, 3, 3],
+        ["classe", "Magnoliopsida", 9000006, 2024, 1, 1],
+        ["classe", "Mammalia", 9000001, 2024, 8, 6],
+        ["classe", "Mammalia", 9000002, 2024, 17, 10],
+        ["classe", "Mammalia", 9000005, 2024, 4, 3],
+        ["famille", "Avijouetidae", 9000003, 2024, 3, 3],
+        ["famille", "Jouetaceae", 9000006, 2024, 1, 1],
+        ["famille", "Jouetidae", 9000001, 2024, 8, 6],
+        ["famille", "Jouetidae", 9000002, 2024, 17, 10],
+        ["famille", "Jouetidae", 9000005, 2024, 4, 3],
+        ["ordre", "Avijouetiformes", 9000003, 2024, 3, 3],
+        ["ordre", "Jouetales", 9000006, 2024, 1, 1],
+        ["ordre", "Jouetiformes", 9000001, 2024, 8, 6],
+        ["ordre", "Jouetiformes", 9000002, 2024, 17, 10],
+        ["ordre", "Jouetiformes", 9000005, 2024, 4, 3],
+        ["phylum", "Chordata", 9000001, 2024, 8, 6],
+        ["phylum", "Chordata", 9000002, 2024, 17, 10],
+        ["phylum", "Chordata", 9000003, 2024, 3, 3],
+        ["phylum", "Chordata", 9000005, 2024, 4, 3],
+        ["phylum", "Tracheophyta", 9000006, 2024, 1, 1],
+        ["regne", "Animalia", 9000001, 2024, 8, 6],
+        ["regne", "Animalia", 9000002, 2024, 17, 10],
+        ["regne", "Animalia", 9000003, 2024, 3, 3],
+        ["regne", "Animalia", 9000005, 2024, 4, 3],
+        ["regne", "Plantae", 9000006, 2024, 1, 1]
+      ]
+    },
+    "observatoire_calendrier_densite": {
+      "colonnes": ["cd_ref", "date_iso", "nb_obs"],
+      "lignes": [
+        [9000001, "2024-03-10", 1],
+        [9000001, "2024-03-20", 1],
+        [9000001, "2024-03-29", 1],
+        [9000001, "2024-04-02", 1],
+        [9000001, "2024-04-03", 1],
+        [9000001, "2024-05-02", 1],
+        [9000001, "2024-05-06", 1],
+        [9000001, "2024-05-07", 1],
+        [9000002, "2024-03-11", 1],
+        [9000002, "2024-03-12", 1],
+        [9000002, "2024-03-13", 1],
+        [9000002, "2024-03-14", 1],
+        [9000002, "2024-03-16", 1],
+        [9000002, "2024-03-17", 1],
+        [9000002, "2024-03-21", 1],
+        [9000002, "2024-03-22", 1],
+        [9000002, "2024-03-23", 1],
+        [9000002, "2024-03-25", 1],
+        [9000002, "2024-03-26", 1],
+        [9000002, "2024-03-30", 1],
+        [9000002, "2024-03-31", 1],
+        [9000002, "2024-04-07", 1],
+        [9000003, "2024-03-27", 1],
+        [9000003, "2024-03-28", 1],
+        [9000003, "2024-05-03", 1],
+        [9000005, "2024-01-18", 1],
+        [9000005, "2024-01-19", 1],
+        [9000005, "2024-05-04", 1],
+        [9000006, "2024-05-05", 1],
+        [9000006, "2024-05-08", 1]
+      ]
+    },
+    "observatoire_especes_catalogue": {
+      "colonnes": ["cd_ref", "nb_obs", "nb_obs_distinct", "nb_communes"],
+      "lignes": [
+        [9000001, 8, 6, 4],
+        [9000002, 17, 10, 4],
+        [9000003, 3, 3, 1],
+        [9000005, 4, 3, 2],
+        [9000006, 1, 1, 1]
+      ]
+    }
+  }
+}

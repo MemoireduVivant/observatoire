@@ -1,0 +1,4 @@
+# Les adresses de lancement des visites guidées (/visite/<parcours>/) posent un cookie et
+# redirigent : rien à indexer. Story backlog-visites-1-moteur.
+User-agent: *
+Disallow: /visite/
